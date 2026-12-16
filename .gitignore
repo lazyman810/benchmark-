@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+# 临时工作目录（Agent 运行产物，不应提交）
+tmp/
+workspaces/
+*.tmp

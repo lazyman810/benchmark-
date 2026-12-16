@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Benchmark Task Metadata",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "category",
+    "capabilities",
+    "difficulty",
+    "author",
+    "reviewer",
+    "status",
+    "input_files",
+    "requires",
+    "expected_output",
+    "verify_cmd",
+    "version"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^T[0-9]{3}$" },
+    "title": { "type": "string", "minLength": 1 },
+    "category": {
+      "type": "string",
+      "enum": [
+        "software-dev",
+        "terminal-ops",
+        "web-dev-browser",
+        "deep-research",
+        "multi-doc-reasoning",
+        "tool-use-multistep",
+        "other"
+      ]
+    },
+    "capabilities": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+    "author": { "type": "string", "minLength": 1 },
+    "reviewer": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": ["draft", "reviewed", "baseline-tested", "revised", "final"]
+    },
+    "input_files": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "requires": {
+      "type": "object",
+      "required": ["network", "os", "runtime", "timeout_sec"],
+      "properties": {
+        "network": { "type": "boolean" },
+        "os": { "type": "string", "enum": ["any", "windows", "linux", "macos"] },
+        "runtime": { "type": "string", "minLength": 1 },
+        "timeout_sec": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "expected_output": { "type": "string", "minLength": 1 },
+    "verify_cmd": { "type": "string", "minLength": 1 },
+    "design_rationale": { "type": "string" },
+    "baseline": {
+      "type": "object",
+      "properties": {
+        "model": { "type": "string" },
+        "framework": { "type": "string" },
+        "passed": { "type": ["boolean", "null"] },
+        "score": { "type": ["number", "null"] },
+        "date": { "type": "string" },
+        "trajectory": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "version": { "type": "integer", "minimum": 1 }
+  }
+}

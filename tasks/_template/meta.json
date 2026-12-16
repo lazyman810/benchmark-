@@ -1,0 +1,30 @@
+{
+  "id": "T000",
+  "title": "题目中文标题",
+  "category": "software-dev",
+  "capabilities": ["能力点1", "能力点2"],
+  "difficulty": "medium",
+  "author": "",
+  "reviewer": "",
+  "status": "draft",
+  "input_files": ["input/example.txt"],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 600
+  },
+  "expected_output": "任务完成后产出的文件或状态描述",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "出题动机：希望考察什么能力缺口，现有 benchmark 的不足是什么",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "notes": ""
+  },
+  "version": 1
+}
