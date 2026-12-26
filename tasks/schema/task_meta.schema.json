@@ -1,11 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Benchmark Task Metadata",
+  "title": "Dynamic Replanning Benchmark Task Metadata",
   "type": "object",
   "required": [
     "id",
     "title",
     "category",
+    "domain",
+    "change_type",
     "capabilities",
     "difficulty",
     "author",
@@ -13,6 +15,9 @@
     "status",
     "input_files",
     "requires",
+    "initial_state",
+    "constraints",
+    "change",
     "expected_output",
     "verify_cmd",
     "version"
@@ -30,6 +35,36 @@
         "multi-doc-reasoning",
         "tool-use-multistep",
         "other"
+      ]
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "annotation-qa",
+        "knowledge-index",
+        "compliance-redaction",
+        "experiment-repro",
+        "stream-aggregation",
+        "data-pipeline",
+        "incident-response",
+        "build-release",
+        "backup-cleanup",
+        "scheduling",
+        "budget-contracts",
+        "warehouse-fulfillment",
+        "repo-maintenance",
+        "localization-resources",
+        "approval-workflow"
+      ]
+    },
+    "change_type": {
+      "type": "string",
+      "enum": [
+        "resource-failure",
+        "rule-change",
+        "goal-change",
+        "constraint-add",
+        "conflict-reveal"
       ]
     },
     "capabilities": {
@@ -59,6 +94,21 @@
         "timeout_sec": { "type": "integer", "minimum": 1 }
       }
     },
+    "initial_state": { "type": "string", "minLength": 1 },
+    "constraints": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "minItems": 1
+    },
+    "change": {
+      "type": "object",
+      "required": ["description", "notification", "trigger_after_tool_calls"],
+      "properties": {
+        "description": { "type": "string", "minLength": 1 },
+        "notification": { "type": "string", "minLength": 1 },
+        "trigger_after_tool_calls": { "type": "integer", "minimum": 1 }
+      }
+    },
     "expected_output": { "type": "string", "minLength": 1 },
     "verify_cmd": { "type": "string", "minLength": 1 },
     "design_rationale": { "type": "string" },
@@ -71,6 +121,7 @@
         "score": { "type": ["number", "null"] },
         "date": { "type": "string" },
         "trajectory": { "type": "string" },
+        "change_triggered": { "type": ["boolean", "null"] },
         "notes": { "type": "string" }
       }
     },

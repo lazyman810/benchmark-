@@ -1,8 +1,10 @@
 {
   "id": "T000",
   "title": "题目中文标题",
-  "category": "software-dev",
-  "capabilities": ["能力点1", "能力点2"],
+  "category": "other",
+  "domain": "annotation-qa",
+  "change_type": "rule-change",
+  "capabilities": ["domain:annotation-qa", "change:rule-change", "约束保持", "动态重规划"],
   "difficulty": "medium",
   "author": "",
   "reviewer": "",
@@ -14,9 +16,16 @@
     "runtime": "python>=3.10",
     "timeout_sec": 600
   },
+  "initial_state": "工作区的初始状态与关键约束的一句话说明",
+  "constraints": ["硬约束1", "硬约束2"],
+  "change": {
+    "description": "执行期间注入的具体变化（资源失效/规则变更/目标调整/约束新增/冲突暴露）",
+    "notification": "Agent 可通过什么本地渠道观察到变化，例如修改了某个规则文件或工具返回变化",
+    "trigger_after_tool_calls": 3
+  },
   "expected_output": "任务完成后产出的文件或状态描述",
   "verify_cmd": "python verify.py --workspace <workspace>",
-  "design_rationale": "出题动机：希望考察什么能力缺口，现有 benchmark 的不足是什么",
+  "design_rationale": "出题动机：该题暴露 Agent 的什么缺陷，与现有 benchmark 的区别",
   "baseline": {
     "model": "",
     "framework": "",
@@ -24,6 +33,7 @@
     "score": null,
     "date": "",
     "trajectory": "",
+    "change_triggered": null,
     "notes": ""
   },
   "version": 1

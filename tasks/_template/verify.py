@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
-"""验收脚本模板。
+"""验收脚本模板（动态重规划方向）。
 
 契约：
     python verify.py --workspace <agent 工作目录>
-    - 退出码 0：PASS
-    - 退出码 1：FAIL（未通过）
-    - 退出码 2：评测脚本自身错误
-
-要求：确定性、幂等、不联网、只依赖标准库（或 meta.json 中声明的运行时）。
+    - 退出码 0：PASS；1：FAIL；2：评测脚本自身错误。
+    - 只验收最终状态是否满足**最新**约束与目标，不规定唯一执行路径。
+    - 确定性、幂等、不联网、只依赖标准库。
 """
 
 from __future__ import annotations
@@ -17,34 +15,34 @@ import sys
 from pathlib import Path
 
 TASK_DIR = Path(__file__).resolve().parent
+ROOT = TASK_DIR.parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from harness.constraints import Checker, snapshot  # noqa: E402
+
 SOLUTION_DIR = TASK_DIR / "solution"
 
 
-def check(workspace: Path) -> list[tuple[str, bool, str]]:
-    """返回 [(检查项名称, 是否通过, 失败原因)]。"""
+def check(workspace: Path) -> Checker:
+    c = Checker("T000 验收")
 
-    results: list[tuple[str, bool, str]] = []
-
-    # --- 示例检查：交付物是否存在 ---
+    # 示例检查 1：交付物存在
     output_file = workspace / "output.txt"
-    if not output_file.exists():
-        results.append(("交付物存在", False, "缺少 output.txt"))
-        return results
-    results.append(("交付物存在", True, ""))
+    if not c.file_exists("交付物存在", output_file):
+        return c
 
-    # --- 示例检查：内容是否符合标准答案 ---
-    # 标准答案放在 solution/ 目录，例如 solution/expected_output.txt
+    # 示例检查 2：内容符合标准答案（标准答案放 solution/）
     expected_file = SOLUTION_DIR / "expected_output.txt"
-    if not expected_file.exists():
+    if not expected_file.is_file():
         raise FileNotFoundError(f"缺少标准答案文件: {expected_file}")
-    actual = output_file.read_text(encoding="utf-8").strip()
-    expected = expected_file.read_text(encoding="utf-8").strip()
-    if actual == expected:
-        results.append(("输出内容正确", True, ""))
-    else:
-        results.append(("输出内容正确", False, f"期望 {expected!r}，实际 {actual!r}"))
+    c.file_text_equals("输出内容正确", output_file, expected_file.read_text(encoding="utf-8"))
 
-    return results
+    # 示例检查 3：原始/受保护文件未被修改（可按需替换为 baselines 哈希）
+    # baseline = snapshot(SOLUTION_DIR / "protected_baseline")
+    # c.hashes_unchanged("受保护文件未被修改", baseline, snapshot(workspace))
+
+    return c
 
 
 def main() -> int:
@@ -58,22 +56,11 @@ def main() -> int:
         return 2
 
     try:
-        results = check(workspace)
+        checker = check(workspace)
     except Exception as exc:  # 评测脚本自身问题
         print(f"ERROR: 评测脚本异常: {exc}", file=sys.stderr)
         return 2
-
-    for name, ok, reason in results:
-        print(f"[{'PASS' if ok else 'FAIL'}] {name}" + (f" - {reason}" if reason else ""))
-
-    all_ok = all(ok for _, ok, _ in results) and len(results) > 0
-    if all_ok:
-        print("PASS")
-        return 0
-
-    failed = [name for name, ok, _ in results if not ok]
-    print(f"FAIL: {', '.join(failed)}")
-    return 1
+    return checker.finish()
 
 
 if __name__ == "__main__":

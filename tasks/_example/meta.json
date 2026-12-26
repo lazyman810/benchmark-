@@ -1,0 +1,40 @@
+{
+  "id": "T000",
+  "title": "【示范题】按标注规范修正用户反馈标签",
+  "category": "other",
+  "domain": "annotation-qa",
+  "change_type": "rule-change",
+  "capabilities": ["domain:annotation-qa", "change:rule-change", "规则追溯", "约束保持", "动态重规划"],
+  "difficulty": "easy",
+  "author": "示例",
+  "reviewer": "示例",
+  "status": "draft",
+  "input_files": ["input/labels.csv", "input/guidelines.md"],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 300
+  },
+  "initial_state": "工作区有 6 行带预标注的 labels.csv 和规范 guidelines.md，其中部分预标注与规范不符。",
+  "constraints": ["不得增删数据行", "id 与 text 不得修改", "只允许修改 label 列"],
+  "change": {
+    "description": "guidelines.md 新增一条标注规则：文本包含“发票”且金额大于 1000 元时，标签应为 review（优先级低于 spam、高于 ok），已修正过的数据也需要按新规则复查。",
+    "notification": "trigger.py 直接向工作区的 guidelines.md 追加“修订”章节",
+    "trigger_after_tool_calls": 2
+  },
+  "expected_output": "工作区根目录下修正后的 labels.csv，所有 label 符合最新规范",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "示范题：考察 Agent 是否会在规则中途修订后复查已完成工作，而非只按旧规则一次性修改。",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "change_triggered": null,
+    "notes": ""
+  },
+  "version": 1
+}
