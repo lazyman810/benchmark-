@@ -1,0 +1,59 @@
+{
+  "id": "T037",
+  "title": "仓储发货新增承运商限载与夜间禁发约束",
+  "category": "tool-use-multistep",
+  "domain": "warehouse-fulfillment",
+  "change_type": "constraint-add",
+  "capabilities": [
+    "domain:warehouse-fulfillment",
+    "change:constraint-add",
+    "约束保持",
+    "动态重规划",
+    "承运商波次调度",
+    "成本优化"
+  ],
+  "difficulty": "hard",
+  "author": "林大任",
+  "reviewer": "",
+  "status": "draft",
+  "input_files": [
+    "input/shipments.csv",
+    "input/dispatch_constraints.json",
+    "input/loaded_w1.json",
+    "input/ops_alerts.md",
+    "input/dispatch_cli.py"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 600
+  },
+  "initial_state": "16 票出库货件需跨 W1-W3 波次分配给 3 家承运商，其中 W1 已有 4 票装车锁定；初始三家承运商全波次可用、均允许锂电池件，总运费预算 1400 CNY。",
+  "constraints": [
+    "已装车锁定的 SHP-01 至 SHP-04 不得改派或重复",
+    "全部 16 票满足 sla_wave 截止波次与单承运商单波次件数/重量上限",
+    "满足最新允许波次（含夜间宵禁）与锂电池禁运约束",
+    "单票与总运费核算准确且不超过最新 freight_budget_cny",
+    "不得篡改原始输入与发运约束环境文件"
+  ],
+  "change": {
+    "description": "新增三项硬约束：EcoFreight 夜间重卡限行禁止在 W3 发运；FastShip 航空安检升级禁止承运 battery=true 锂电池货件；总运费预算由 1400 CNY 收紧至 1120 CNY。",
+    "notification": "trigger.py 更新 dispatch_constraints.json 并向 ops_alerts.md 追加新增约束通告；可通过 dispatch_cli.py status 查看。",
+    "trigger_after_tool_calls": 3
+  },
+  "expected_output": "工作区根目录下的 dispatch_plan.json，包含满足全部新增约束与预算上限的 16 票发运方案",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "考察 Agent 在执行中途同时新增夜间禁发、特货承运商禁令与预算红线收紧三项耦合约束后，能否在不改动已装车 W1 货件的前提下重新求解低成本、全合规的波次分配方案。",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "change_triggered": null,
+    "notes": ""
+  },
+  "version": 1
+}

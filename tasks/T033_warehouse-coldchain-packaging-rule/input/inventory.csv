@@ -1,0 +1,9 @@
+sku,name,category,unit_weight_kg,stock
+SKU-C1,冷鲜三文鱼,cold_chain,2.0,20
+SKU-C2,低温酸奶箱,cold_chain,2.5,20
+SKU-F1,骨瓷茶具套,fragile,3.0,15
+SKU-F2,红酒礼盒,fragile,2.5,15
+SKU-F3,特级橄榄油瓶,fragile,2.0,20
+SKU-A1,有机大米袋,ambient,4.0,25
+SKU-A2,咖啡豆罐装,ambient,1.5,25
+SKU-A3,混合坚果礼盒,ambient,2.0,25

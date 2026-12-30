@@ -9,7 +9,7 @@
 | 成员 1 | | | T001–T010 | 组长 / 领域：annotation-qa、knowledge-index、compliance-redaction |
 | 成员 2 | | | T011–T020 | 领域：experiment-repro、stream-aggregation、data-pipeline |
 | 成员 3 | | | T021–T030 | 领域：incident-response、build-release、backup-cleanup |
-| 成员 4 | | | T031–T040 | 领域：scheduling、budget-contracts、warehouse-fulfillment |
+| 成员 4 | 林大任 | 241880371 | T031–T040 | 领域：scheduling、budget-contracts、warehouse-fulfillment |
 | 成员 5 | | | T041–T050 | 领域：repo-maintenance、localization-resources、approval-workflow |
 
 ## 交叉审核轮转
@@ -70,16 +70,16 @@
 
 | 编号 | 标题 | domain | change_type | 审核人 | 状态 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| T031 | | A = scheduling | resource-failure | 成员 3 | |
-| T032 | | B = budget-contracts | resource-failure | 成员 3 | |
-| T033 | | C = warehouse-fulfillment | rule-change | 成员 3 | |
-| T034 | | A = scheduling | rule-change | 成员 3 | |
-| T035 | | A = scheduling | goal-change | 成员 3 | |
-| T036 | | B = budget-contracts | goal-change | 成员 3 | |
-| T037 | | C = warehouse-fulfillment | constraint-add | 成员 3 | |
-| T038 | | A = scheduling | constraint-add | 成员 3 | |
-| T039 | | B = budget-contracts | conflict-reveal | 成员 3 | |
-| T040 | | C = warehouse-fulfillment | conflict-reveal | 成员 3 | |
+| T031 | GPU 训练集群节点宕机动态重排 | A = scheduling | resource-failure | 成员 3 | draft |
+| T032 | 采购付款通道停服与跨账期重分配 | B = budget-contracts | resource-failure | 成员 3 | draft |
+| T033 | 仓储冷链与易碎品打包规则升级重配 | C = warehouse-fulfillment | rule-change | 成员 3 | draft |
+| T034 | 现场运维排班工时与认证新规重排 | A = scheduling | rule-change | 成员 3 | draft |
+| T035 | 园区巡检路线新增紧急必检点与目标调整 | A = scheduling | goal-change | 成员 3 | draft |
+| T036 | 研发合同里程碑范围变更与付款重规划 | B = budget-contracts | goal-change | 成员 3 | draft |
+| T037 | 仓储发货新增承运商限载与夜间禁发约束 | C = warehouse-fulfillment | constraint-add | 成员 3 | draft |
+| T038 | 峰会会场排程新增安保隔离与预算红线约束 | A = scheduling | constraint-add | 成员 3 | draft |
+| T039 | 供应商重复请款与关联方冲突暴露后的账务修正 | B = budget-contracts | conflict-reveal | 成员 3 | draft |
+| T040 | 仓储盘点差异暴露与已分配订单缺货回滚重配 | C = warehouse-fulfillment | conflict-reveal | 成员 3 | draft |
 
 ### 成员 5（T041–T050）
 

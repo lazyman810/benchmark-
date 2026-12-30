@@ -1,0 +1,2 @@
+[08:00] INFO wms: Loaded morning ERP snapshot (inventory_snapshot.json).
+[08:05] INFO picker: Generated 4 tentative pick tickets in WH-East (ORD-01, ORD-02, ORD-03, ORD-04).

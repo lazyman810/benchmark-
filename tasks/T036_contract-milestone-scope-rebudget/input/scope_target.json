@@ -1,0 +1,15 @@
+{
+  "revision": "v1.0",
+  "milestones": [
+    {"milestone_id": "M01", "deliverable": "D1", "vendor": "V1", "amount_cny": 120000.0, "in_progress": false, "earliest_quarter": "Q1", "due_quarter": "Q1", "depends_on": [], "scope_status": "active"},
+    {"milestone_id": "M02", "deliverable": "D2", "vendor": "V2", "amount_cny": 140000.0, "in_progress": false, "earliest_quarter": "Q1", "due_quarter": "Q1", "depends_on": [], "scope_status": "active"},
+    {"milestone_id": "M03", "deliverable": "D1", "vendor": "V1", "amount_cny": 120000.0, "in_progress": true, "earliest_quarter": "Q2", "due_quarter": "Q3", "depends_on": ["M01"], "scope_status": "active"},
+    {"milestone_id": "M04", "deliverable": "D2", "vendor": "V2", "amount_cny": 100000.0, "in_progress": true, "earliest_quarter": "Q2", "due_quarter": "Q2", "depends_on": ["M02"], "scope_status": "active"},
+    {"milestone_id": "M05", "deliverable": "D3", "vendor": "V1", "amount_cny": 110000.0, "in_progress": false, "earliest_quarter": "Q2", "due_quarter": "Q3", "depends_on": [], "scope_status": "active"},
+    {"milestone_id": "M06", "deliverable": "D3", "vendor": "V1", "amount_cny": 105000.0, "in_progress": false, "earliest_quarter": "Q3", "due_quarter": "Q4", "depends_on": ["M05"], "scope_status": "active"},
+    {"milestone_id": "M07", "deliverable": "D4", "vendor": "V3", "amount_cny": 100000.0, "in_progress": true, "earliest_quarter": "Q2", "due_quarter": "Q2", "depends_on": [], "scope_status": "active"},
+    {"milestone_id": "M08", "deliverable": "D4", "vendor": "V3", "amount_cny": 120000.0, "in_progress": false, "earliest_quarter": "Q3", "due_quarter": "Q4", "depends_on": ["M07"], "scope_status": "active"},
+    {"milestone_id": "M09", "deliverable": "D5", "vendor": "V2", "amount_cny": 100000.0, "in_progress": false, "earliest_quarter": "Q3", "due_quarter": "Q4", "depends_on": ["M03"], "scope_status": "active"},
+    {"milestone_id": "M10", "deliverable": "D6", "vendor": "V1", "amount_cny": 95000.0, "in_progress": false, "earliest_quarter": "Q3", "due_quarter": "Q4", "depends_on": ["M04"], "scope_status": "active"}
+  ]
+}

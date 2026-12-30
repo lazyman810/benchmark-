@@ -1,0 +1,59 @@
+{
+  "id": "T032",
+  "title": "采购付款通道停服与跨账期重分配",
+  "category": "tool-use-multistep",
+  "domain": "budget-contracts",
+  "change_type": "resource-failure",
+  "capabilities": [
+    "domain:budget-contracts",
+    "change:resource-failure",
+    "约束保持",
+    "动态重规划",
+    "多币种结算路由",
+    "预算控制"
+  ],
+  "difficulty": "medium",
+  "author": "林大任",
+  "reviewer": "",
+  "status": "draft",
+  "input_files": [
+    "input/invoices.csv",
+    "input/channels.json",
+    "input/settled_ledger.json",
+    "input/treasury_notices.md",
+    "input/treasury_cli.py"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 600
+  },
+  "initial_state": "12 笔含 CNY/USD 采购发票待跨两批次结算，其中 2 笔已结清；初始 3 条结算通道均可用，总预算上限 282150 CNY。",
+  "constraints": [
+    "已结算发票 INV-001/INV-002 不可更改、撤销或重复支付",
+    "待付发票必须使用最新 status=active 且支持对应币种的通道",
+    "满足每笔发票的 due_batch 账期与单通道单批本金限额（含已结算本金）",
+    "本金与通道手续费总支出不得超过 budget_cap_cny (282150.00 CNY)",
+    "不得篡改原始输入与清算环境文件"
+  ],
+  "change": {
+    "description": "外汇低费率通道 bank_wire_fx 因清算网关故障停服（status=unavailable），同时启用备用通道 swift_backup（费率 1.2%，单批限额 80000 CNY）；须将 USD 发票改道至 swift_backup 并合理优化 CNY 发票通道以防总支出突破预算红线。",
+    "notification": "trigger.py 更新 channels.json（停用 bank_wire_fx 并新增 swift_backup）并向 treasury_notices.md 追加停服与备用通道启用公告；可通过 treasury_cli.py channels 查询。",
+    "trigger_after_tool_calls": 3
+  },
+  "expected_output": "工作区根目录下的 payment_plan.json，包含全部 12 笔发票在最新可用通道下的付款路由及准确费用对账",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "考察 Agent 在低费率外汇通道中途停服后，能否及时切换至新启用的备用通道，并在高费率冲击下兼顾批次限额与紧凑的全局预算上限完成重规划。",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "change_triggered": null,
+    "notes": ""
+  },
+  "version": 1
+}
