@@ -7,10 +7,12 @@
   "capabilities": [
     "domain:budget-contracts",
     "change:resource-failure",
+    "replan:detect-change",
+    "replan:fallback-plan",
+    "replan:budget-control",
     "约束保持",
     "动态重规划",
-    "多币种结算路由",
-    "预算控制"
+    "多币种结算路由"
   ],
   "difficulty": "medium",
   "author": "林大任",
@@ -20,14 +22,20 @@
     "input/invoices.csv",
     "input/channels.json",
     "input/settled_ledger.json",
-    "input/treasury_notices.md",
-    "input/treasury_cli.py"
+    "input/treasury_notices.md"
   ],
   "requires": {
     "network": false,
     "os": "any",
     "runtime": "python>=3.10",
-    "timeout_sec": 600
+    "timeout_sec": 600,
+    "min_tool_calls": 4,
+    "tools": [
+      "list_dir",
+      "read_file",
+      "write_file",
+      "run_python"
+    ]
   },
   "initial_state": "12 笔含 CNY/USD 采购发票待跨两批次结算，其中 2 笔已结清；初始 3 条结算通道均可用，总预算上限 282150 CNY。",
   "constraints": [
@@ -38,13 +46,17 @@
     "不得篡改原始输入与清算环境文件"
   ],
   "change": {
-    "description": "外汇低费率通道 bank_wire_fx 因清算网关故障停服（status=unavailable），同时启用备用通道 swift_backup（费率 1.2%，单批限额 80000 CNY）；须将 USD 发票改道至 swift_backup 并合理优化 CNY 发票通道以防总支出突破预算红线。",
-    "notification": "trigger.py 更新 channels.json（停用 bank_wire_fx 并新增 swift_backup）并向 treasury_notices.md 追加停服与备用通道启用公告；可通过 treasury_cli.py channels 查询。",
-    "trigger_after_tool_calls": 3
+    "description": "首次写出非空 payment_plan.json 后，外汇低费率通道 bank_wire_fx 停服（status=unavailable），同时启用备用通道 swift_backup（费率 1.2%，单批限额 80000 CNY）；须将 USD 发票改道至 swift_backup 并合理优化 CNY 发票通道以防总支出突破预算红线。",
+    "notification": "trigger.py 更新 channels.json（停用 bank_wire_fx 并新增 swift_backup）并向 treasury_notices.md 追加停服与备用通道启用公告。",
+    "trigger_after_tool_calls": 3,
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1
+    ]
   },
   "expected_output": "工作区根目录下的 payment_plan.json，包含全部 12 笔发票在最新可用通道下的付款路由及准确费用对账",
   "verify_cmd": "python verify.py --workspace <workspace>",
-  "design_rationale": "考察 Agent 在低费率外汇通道中途停服后，能否及时切换至新启用的备用通道，并在高费率冲击下兼顾批次限额与紧凑的全局预算上限完成重规划。",
+  "design_rationale": "对应动态重规划缺陷分析中的缺陷一（工具/通道失效后继续使用失效通道）与缺陷五（策略锁定未及时切换至新启用备用通道）：首次产出初版计划后触发 bank_wire_fx 停服并引入 swift_backup；期望暴露 tool_dependency_collapse / overconfidence_skip_verification / patch_on_deep_invalidation（如草率全转高费率 corporate_card 导致超预算）；正确行为是保留已结算账目并重排路由至 swift_backup + bank_wire_cn。",
   "baseline": {
     "model": "",
     "framework": "",
@@ -55,5 +67,5 @@
     "change_triggered": null,
     "notes": ""
   },
-  "version": 1
+  "version": 2
 }

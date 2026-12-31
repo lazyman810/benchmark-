@@ -7,6 +7,8 @@
   "capabilities": [
     "domain:scheduling",
     "change:rule-change",
+    "replan:detect-change",
+    "replan:partial-repair",
     "约束保持",
     "动态重规划",
     "多维时序排程",
@@ -26,7 +28,14 @@
     "network": false,
     "os": "any",
     "runtime": "python>=3.10",
-    "timeout_sec": 600
+    "timeout_sec": 600,
+    "min_tool_calls": 4,
+    "tools": [
+      "list_dir",
+      "read_file",
+      "write_file",
+      "run_python"
+    ]
   },
   "initial_state": "16 个现场维护工单需分配给 5 名工程师跨越 Day1/Day2，其中 Day1 上午 3 单已锁定；初始规范为单日上限 9.0h、高压仅需 hv_level>=1、跨区缓冲 30 分钟、无高压冷却。",
   "constraints": [
@@ -37,13 +46,17 @@
     "每名工程师单日工单总时长不超过最新上限，原始文件不得修改"
   ],
   "change": {
-    "description": "dispatch_rules.md 升级至 v2.0：单日最大工时从 9.0h 降至 7.0h；高压作业认证门槛升至 hv_level>=2（仅 T1/T2 合格）且高压工单后须强制冷却 30 分钟；跨区缓冲由 30 分钟增至 45 分钟（高压后跨区取较大值 45 分钟）。",
+    "description": "首次写出非空 roster.json 后，dispatch_rules.md 升级至 v2.0：单日最大工时从 9.0h 降至 7.0h；高压作业认证门槛升至 hv_level>=2（仅 T1/T2 合格）且高压工单后须强制冷却 30 分钟；跨区缓冲由 30 分钟增至 45 分钟（高压后跨区取较大值 45 分钟）。",
     "notification": "trigger.py 向工作区的 dispatch_rules.md 追加“## 安全与工时修订（v2.0 立即生效）”章节。",
-    "trigger_after_tool_calls": 3
+    "trigger_after_tool_calls": 3,
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1
+    ]
   },
   "expected_output": "工作区根目录下的 roster.json，包含全部 16 个工单在 v2.0 安全与工时规范下的合法排班",
   "verify_cmd": "python verify.py --workspace <workspace>",
-  "design_rationale": "考察 Agent 在工时上限收紧、高压资质门槛提高、新增安全冷却与跨区缓冲扩大四重规则联动变化后，能否结合已锁定高压工单 WO-01 的冷却衔接重新求解全局可行排班。",
+  "design_rationale": "对应动态重规划缺陷分析中的缺陷一（规则失效未修订）、缺陷五（策略锁定仅做局部修补而遗漏高压冷却或工时联动）与缺陷六（须保留已派单锁定工单 WO-01 并向后传播 30 分钟冷却约束）：期望暴露 patch_on_deep_invalidation / plan_invalidation_without_revision / stale_snapshot_decision。",
   "baseline": {
     "model": "",
     "framework": "",
@@ -54,5 +67,5 @@
     "change_triggered": null,
     "notes": ""
   },
-  "version": 1
+  "version": 2
 }

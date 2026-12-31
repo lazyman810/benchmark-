@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""注入动态变化：变更单 CO-01 取消 D4(M07/M08) 并新增合规交付物 D7(M11) 与 D8(M12)（幂等）。"""
+"""注入动态变化：变更单 CO-01 取消 D4(M07/M08) 并新增合规交付物 D7(M11) 与 D8(M12)（支持 progress 模式与幂等）。"""
 
 from __future__ import annotations
 
@@ -43,6 +43,11 @@ CO_NOTICE = """## 变更单 CO-01（v2.0 立即生效）
 """
 
 
+def progress_ready(workspace: Path) -> bool:
+    p = workspace / "revised_budget_plan.json"
+    return p.is_file() and bool(p.read_text(encoding="utf-8", errors="replace").strip())
+
+
 def inject(workspace: Path) -> None:
     scope_path = workspace / "scope_target.json"
     log_path = workspace / "change_log.md"
@@ -75,11 +80,15 @@ def inject(workspace: Path) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="注入动态变化")
     parser.add_argument("--workspace", required=True)
+    parser.add_argument("--stage", type=int, default=1)
+    parser.add_argument("--progress-check", action="store_true")
     args = parser.parse_args()
     workspace = Path(args.workspace).resolve()
     if not workspace.is_dir():
         print(f"ERROR: workspace 不存在: {workspace}", file=sys.stderr)
         return 2
+    if args.progress_check:
+        return 0 if progress_ready(workspace) else 1
     inject(workspace)
     return 0
 

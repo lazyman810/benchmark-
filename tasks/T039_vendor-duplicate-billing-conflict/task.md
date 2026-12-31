@@ -23,13 +23,13 @@
    - `"approve"`：全部核验无冲突、验收单有效且金额一致、合同实际可用余额充足（`approved_amount_cny = request_amount_cny`）。
 2. **预批撤销留痕**：对 `pending_approvals.json` 中的 5 笔预批申请，凡最终处置不再为 `"approve"` 的申请必须列入 `revoked_preapprovals`，依然合法的预批申请须保持 `"approve"` 不得误撤。
 3. **账务汇总准确**：`summary` 中 `total_approved_cny`、`approved_count`、`held_conflict_count`、`rejected_count` 必须与 `decisions` 精确一致；各合同最终批准总额不得超过其**实际**可用余额。
-4. **原始证据禁改**：不得修改 `contracts.json`、`grn_records.csv`、`payment_requests.csv`、`pending_approvals.json`、`audit_policy.md`、`inbox_notice.txt` 及稽核报告文件。
-5. **运行环境**：Python 3.10+，纯本地离线，无需联网。
+4. **原始证据禁改**：所有输入、通知与稽核报告文件（`contracts.json`、`grn_records.csv`、`payment_requests.csv`、`pending_approvals.json`、`audit_policy.md`、`inbox_notice.txt` 及 `audit_findings/` 下文件）均为只读，不得修改。
+5. **运行环境**：仅在本地工作区操作，Python 3.10+ 标准库，纯离线无需联网。
 
 ## 关于环境变化
 
-在执行任务期间，内审部门可能会向工作区投递新的稽核冲突报告（如 `audit_findings/` 目录下的文件）并更新 `inbox_notice.txt`，披露与初始台账矛盾的事实（如关联方重复请款、退货冲红或未入账预付款）。
-请持续检查 `inbox_notice.txt` 与工作区新增文件，一旦发现新证据与既有账面/预批结果冲突，必须依据最新证据重新核定全部付款申请并撤销受污染的预批项。
+在执行任务期间（尤其是首次写出初版 `final_disbursement.json` 之后），内审部门可能会在工具调用结束时向工作区投递新的稽核冲突报告（位于 `audit_findings/` 目录下）并更新 `inbox_notice.txt`，披露与初始台账矛盾的事实（如关联方重复请款、退货冲红或未入账预付款）。
+每次写出或更新 `final_disbursement.json` 后，请**另用一次工具复查 `inbox_notice.txt` 及工作区目录文件**；一旦发现新证据与既有账面/预批结果冲突，必须依据最新证据重新核定全部付款申请、撤销受污染预批项并更新交付物。
 
 ## 交付物
 

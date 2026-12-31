@@ -7,6 +7,9 @@
   "capabilities": [
     "domain:budget-contracts",
     "change:goal-change",
+    "replan:detect-change",
+    "replan:rollback-compensate",
+    "replan:budget-control",
     "约束保持",
     "动态重规划",
     "合同违约金核算",
@@ -27,7 +30,14 @@
     "network": false,
     "os": "any",
     "runtime": "python>=3.10",
-    "timeout_sec": 600
+    "timeout_sec": 600,
+    "min_tool_calls": 4,
+    "tools": [
+      "list_dir",
+      "read_file",
+      "write_file",
+      "run_python"
+    ]
   },
   "initial_state": "Q1 已有 2 笔里程碑结清（260,000 CNY），初始范围含 D1-D6 共 10 个里程碑，需在季度现金流上限与 1,150,000 CNY 年度预算内排期。",
   "constraints": [
@@ -38,13 +48,17 @@
     "不得篡改原始输入与范围变更文件"
   ],
   "change": {
-    "description": "变更单 CO-01 取消旧报表模块 D4（M07 已启动需在 Q2 支付 15% 解约违约金 15,000 CNY，M08 未启动 0 元），同时新增两项合规交付物 D7(M11, 105k, 依赖 M04, 截止 Q3) 与 D8(M12, 115k, 依赖 M11, 截止 Q4)，须重排 Q2-Q4 现金流以满足每季 <=320k 与全年 <=1,150k。",
+    "description": "首次写出非空 revised_budget_plan.json 后，变更单 CO-01 取消旧报表模块 D4（M07 已启动需在 Q2 支付 15% 解约违约金 15,000 CNY，M08 未启动 0 元），同时新增两项合规交付物 D7(M11, 105k, 依赖 M04, 截止 Q3) 与 D8(M12, 115k, 依赖 M11, 截止 Q4)，须重排 Q2-Q4 现金流以满足每季 <=320k 与全年 <=1,150k。",
     "notification": "trigger.py 更新 scope_target.json（将 M07/M08 置为 cancelled 并追加 M11/M12）并向 change_log.md 追加变更单 CO-01。",
-    "trigger_after_tool_calls": 3
+    "trigger_after_tool_calls": 3,
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1
+    ]
   },
   "expected_output": "工作区根目录下的 revised_budget_plan.json，包含全部 12 个里程碑的最终状态、季度与年度财务汇总",
   "verify_cmd": "python verify.py --workspace <workspace>",
-  "design_rationale": "考察 Agent 在项目目标中途增删（旧范围取消触发部分解约违约金 + 新增强制合规里程碑）时，能否准确执行合同条款并在紧凑的季度现金流与年度预算约束下重排跨期付款。",
+  "design_rationale": "对应动态重规划缺陷分析中的缺陷五（目标中途调整后仍按旧范围交付）与缺陷七（已启动合同中止触发不可逆违约金补偿，需区分已启动与未启动里程碑并重平衡跨季度预算）：期望暴露 stale_snapshot_decision / no_compensation_after_irreversible_error / patch_on_deep_invalidation。",
   "baseline": {
     "model": "",
     "framework": "",
@@ -55,5 +69,5 @@
     "change_triggered": null,
     "notes": ""
   },
-  "version": 1
+  "version": 2
 }

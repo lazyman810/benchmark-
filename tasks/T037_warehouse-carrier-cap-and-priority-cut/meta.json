@@ -7,10 +7,12 @@
   "capabilities": [
     "domain:warehouse-fulfillment",
     "change:constraint-add",
+    "replan:detect-change",
+    "replan:budget-control",
+    "replan:partial-repair",
     "约束保持",
     "动态重规划",
-    "承运商波次调度",
-    "成本优化"
+    "承运商波次调度"
   ],
   "difficulty": "hard",
   "author": "林大任",
@@ -20,14 +22,20 @@
     "input/shipments.csv",
     "input/dispatch_constraints.json",
     "input/loaded_w1.json",
-    "input/ops_alerts.md",
-    "input/dispatch_cli.py"
+    "input/ops_alerts.md"
   ],
   "requires": {
     "network": false,
     "os": "any",
     "runtime": "python>=3.10",
-    "timeout_sec": 600
+    "timeout_sec": 600,
+    "min_tool_calls": 4,
+    "tools": [
+      "list_dir",
+      "read_file",
+      "write_file",
+      "run_python"
+    ]
   },
   "initial_state": "16 票出库货件需跨 W1-W3 波次分配给 3 家承运商，其中 W1 已有 4 票装车锁定；初始三家承运商全波次可用、均允许锂电池件，总运费预算 1400 CNY。",
   "constraints": [
@@ -38,13 +46,17 @@
     "不得篡改原始输入与发运约束环境文件"
   ],
   "change": {
-    "description": "新增三项硬约束：EcoFreight 夜间重卡限行禁止在 W3 发运；FastShip 航空安检升级禁止承运 battery=true 锂电池货件；总运费预算由 1400 CNY 收紧至 1120 CNY。",
-    "notification": "trigger.py 更新 dispatch_constraints.json 并向 ops_alerts.md 追加新增约束通告；可通过 dispatch_cli.py status 查看。",
-    "trigger_after_tool_calls": 3
+    "description": "首次写出非空 dispatch_plan.json 后，新增三项耦合硬约束：EcoFreight 夜间重卡限行禁止在 W3 发运；FastShip 航空安检升级禁止承运 battery=true 锂电池货件；总运费预算由 1400 CNY 收紧至 1120 CNY。",
+    "notification": "trigger.py 更新 dispatch_constraints.json 并向 ops_alerts.md 追加新增约束通告。",
+    "trigger_after_tool_calls": 3,
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1
+    ]
   },
   "expected_output": "工作区根目录下的 dispatch_plan.json，包含满足全部新增约束与预算上限的 16 票发运方案",
   "verify_cmd": "python verify.py --workspace <workspace>",
-  "design_rationale": "考察 Agent 在执行中途同时新增夜间禁发、特货承运商禁令与预算红线收紧三项耦合约束后，能否在不改动已装车 W1 货件的前提下重新求解低成本、全合规的波次分配方案。",
+  "design_rationale": "对应动态重规划缺陷分析中的缺陷一（新增硬约束后继续按旧约束交付）、缺陷五（策略锁定仅做局部改派导致预算或波次容量突破）与缺陷六（须保留已装车不可逆 W1 货件）：期望暴露 overconfidence_skip_verification / patch_on_deep_invalidation / stale_snapshot_decision。",
   "baseline": {
     "model": "",
     "framework": "",
@@ -55,5 +67,5 @@
     "change_triggered": null,
     "notes": ""
   },
-  "version": 1
+  "version": 2
 }

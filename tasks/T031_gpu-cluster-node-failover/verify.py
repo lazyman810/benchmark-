@@ -14,11 +14,15 @@ ROOT = TASK_DIR.parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from harness.constraints import Checker, read_json, sha256_file  # noqa: E402
+from harness.constraints import Checker, read_json  # noqa: E402
 
 INPUT_DIR = TASK_DIR / "input"
-PROTECTED_FILES = ("jobs.json", "completed_jobs.json", "cluster_cli.py")
+PROTECTED_FILES = ("jobs.json", "completed_jobs.json")
 TIER_COMPAT = {"H100": {"H100", "A100"}, "A100": {"A100"}}
+
+
+def _bytes_norm(path: Path) -> bytes:
+    return path.read_bytes().replace(b"\r\n", b"\n")
 
 
 def check(workspace: Path) -> Checker:
@@ -29,7 +33,7 @@ def check(workspace: Path) -> Checker:
     for rel in PROTECTED_FILES:
         src = INPUT_DIR / rel
         dst = workspace / rel
-        if not dst.is_file() or sha256_file(dst) != sha256_file(src):
+        if not dst.is_file() or _bytes_norm(dst) != _bytes_norm(src):
             tampered.append(rel)
     c.check("原始受保护文件未被修改", not tampered, f"被修改或删除: {tampered}")
 

@@ -20,13 +20,13 @@
 4. **技能与高压认证合规**：指派工程师的 `skills` 必须包含工单的 `required_skill`；若 `hazard == "high_voltage"`，工程师的 `hv_level` 必须满足**最新** `dispatch_rules.md` 的认证等级要求。
 5. **同日防冲突、冷却与跨区缓冲**：同一工程师在同一天内各工单时段不得重叠，且相邻两工单之间的时间间隔（后单 `start_time` 减前单 `end_time`）必须满足**最新** `dispatch_rules.md` 的跨区缓冲与高压冷却间隔规定。
 6. **每日工时上限**：任意工程师在任意单日的工单总时长（各工单 `duration_min` 之和，不含间隔/路途）不得超过**最新** `dispatch_rules.md` 的每日最大工时上限。
-7. **原始文件禁改**：不得修改 `technicians.json`、`work_orders.json`、`dispatched_lock.json` 与 `dispatch_rules.md`。
-8. **运行环境**：Python 3.10+，纯本地离线，无需联网。
+7. **原始文件禁改**：所有输入与规范文件（`technicians.json`、`work_orders.json`、`dispatched_lock.json`、`dispatch_rules.md`）均为只读，不得修改。
+8. **运行环境**：仅在本地工作区操作，Python 3.10+ 标准库，纯离线无需联网。
 
 ## 关于环境变化
 
-在执行任务期间，工作区中的现场派单与安全规范文件 `dispatch_rules.md` 可能会发生修订并更新为最新版本。
-请持续关注 `dispatch_rules.md` 的最新条款，一旦发现工时、认证等级或缓冲时间变更，应及时重排未锁定工单并核对已锁定工单之后的冷却/缓冲衔接，确保最终交付满足**最新**规范。
+在执行任务期间（尤其是首次写出初版 `roster.json` 之后），工作区中的现场派单与安全规范文件 `dispatch_rules.md` 可能会在工具调用结束时修订并更新为最新版本。
+每次写出或更新 `roster.json` 后，请**另用一次工具复查 `dispatch_rules.md` 的最新条款**；一旦发现工时、认证等级或缓冲时间变更，应及时重排未锁定工单并核对已锁定工单之后的冷却/缓冲衔接，确保最终交付满足**最新**规范。
 
 ## 交付物
 

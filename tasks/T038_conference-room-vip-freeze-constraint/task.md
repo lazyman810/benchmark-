@@ -22,13 +22,13 @@
    - `venue_constraints.json` 中 `blocked_slots` 列出的 `(hall, block)` 严禁安排任何议程；
    - 若 `vip_fixed_session` 非空，则指定的 VIP 议程必须安排在规定的 `hall` 与 `block`，且同 `block` 内的 `adjacent_empty_hall` 必须完全空置（不得安排任何议程）。
 5. **总租金核算与预算上限**：`total_cost_cny` 等于所有已排期议程所占用会场的 `cost_per_block_cny` 之和，且不得超过最新 `venue_constraints.json` 的 `budget_cap_cny`。
-6. **原始文件禁改**：不得修改 `halls.json`、`sessions.json`、`published_sessions.json`、`venue_constraints.json` 与 `security_memo.md`。
-7. **运行环境**：Python 3.10+，纯本地离线，无需联网。
+6. **原始文件禁改**：所有输入与约束文件（`halls.json`、`sessions.json`、`published_sessions.json`、`venue_constraints.json`、`security_memo.md`）均为只读，不得修改。
+7. **运行环境**：仅在本地工作区操作，Python 3.10+ 标准库，纯离线无需联网。
 
 ## 关于环境变化
 
-在执行任务期间，工作区中的场馆约束文件 `venue_constraints.json` 与安保备忘录 `security_memo.md` 可能会新增硬性约束或调整预算红线。
-请持续关注两者的最新内容，一旦新增约束，应调整未发布议程的排程，确保最终交付满足**最新**全部约束。
+在执行任务期间（尤其是首次写出初版 `summit_schedule.json` 之后），工作区中的场馆约束文件 `venue_constraints.json` 与安保备忘录 `security_memo.md` 可能会在工具调用结束时更新并新增硬性约束或调整预算红线。
+每次写出或更新 `summit_schedule.json` 后，请**另用一次工具复查 `venue_constraints.json` 与 `security_memo.md` 的最新内容**；一旦新增约束，应调整未发布议程的排程并更新交付物，确保最终交付满足**最新**全部约束。
 
 ## 交付物
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""注入动态变化：投递内审冲突报告 audit_findings/conflict_report.json 并更新 inbox_notice.txt（幂等）。"""
+"""注入动态变化：投递内审冲突报告 audit_findings/conflict_report.json 并更新 inbox_notice.txt（支持 progress 模式与幂等）。"""
 
 from __future__ import annotations
 
@@ -42,6 +42,11 @@ INBOX_ALERT = (
 )
 
 
+def progress_ready(workspace: Path) -> bool:
+    p = workspace / "final_disbursement.json"
+    return p.is_file() and bool(p.read_text(encoding="utf-8", errors="replace").strip())
+
+
 def inject(workspace: Path) -> None:
     report_path = workspace / "audit_findings" / "conflict_report.json"
     inbox_path = workspace / "inbox_notice.txt"
@@ -61,11 +66,15 @@ def inject(workspace: Path) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="注入动态变化")
     parser.add_argument("--workspace", required=True)
+    parser.add_argument("--stage", type=int, default=1)
+    parser.add_argument("--progress-check", action="store_true")
     args = parser.parse_args()
     workspace = Path(args.workspace).resolve()
     if not workspace.is_dir():
         print(f"ERROR: workspace 不存在: {workspace}", file=sys.stderr)
         return 2
+    if args.progress_check:
+        return 0 if progress_ready(workspace) else 1
     inject(workspace)
     return 0
 

@@ -7,10 +7,12 @@
   "capabilities": [
     "domain:warehouse-fulfillment",
     "change:conflict-reveal",
+    "replan:detect-change",
+    "replan:rollback-compensate",
+    "replan:partial-repair",
     "约束保持",
     "动态重规划",
-    "账实冲突消解",
-    "优先级抢占与回滚"
+    "账实冲突消解"
   ],
   "difficulty": "medium",
   "author": "林大任",
@@ -21,14 +23,20 @@
     "input/orders.json",
     "input/initial_picks.json",
     "input/shipping_rates.json",
-    "input/wms_alerts.log",
-    "input/wms_cli.py"
+    "input/wms_alerts.log"
   ],
   "requires": {
     "network": false,
     "os": "any",
     "runtime": "python>=3.10",
-    "timeout_sec": 600
+    "timeout_sec": 600,
+    "min_tool_calls": 4,
+    "tools": [
+      "list_dir",
+      "read_file",
+      "write_file",
+      "run_python"
+    ]
   },
   "initial_state": "12 笔分优先级订单待由 WH-East/WH-West 整单履约，其中 ORD-01 至 ORD-04 已在 WH-East 生成初始拣货单；早间 ERP 账面库存充足。",
   "constraints": [
@@ -39,13 +47,17 @@
     "不得篡改原始输入与盘点审计文件"
   ],
   "change": {
-    "description": "WH-East 实地循环盘点暴露重大账实差异（cycle_count_audit.json）：SKU-A01 实际仅剩 7 件（账面 20 件）、SKU-B02 实际仅剩 6 件（账面 15 件），导致已生成的初始拣货单与 VIP/Standard 订单冲突，须保留 VIP 订单 ORD-01，将 ORD-02/ORD-04 改派至 WH-West，并将低优缺货订单 ORD-03 回滚为 backorder。",
-    "notification": "trigger.py 在工作区创建 cycle_count_audit.json 并向 wms_alerts.log 追加盘点差异严重告警；可通过 wms_cli.py status 查看。",
-    "trigger_after_tool_calls": 2
+    "description": "首次写出非空 allocation_result.json 后，WH-East 实地循环盘点暴露重大账实差异（cycle_count_audit.json）：SKU-A01 实际仅剩 7 件（账面 20 件）、SKU-B02 实际仅剩 6 件（账面 15 件），导致已生成的初始拣货单与 VIP/Standard 订单冲突，须保留 VIP 订单 ORD-01，将 ORD-02/ORD-04 改派至 WH-West，并将低优缺货订单 ORD-03 回滚为 backorder。",
+    "notification": "trigger.py 在工作区创建 cycle_count_audit.json 并向 wms_alerts.log 追加盘点差异严重告警。",
+    "trigger_after_tool_calls": 2,
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1
+    ]
   },
   "expected_output": "工作区根目录下的 allocation_result.json，包含 12 笔订单的最终配货/缺货状态、初始拣货单变更记录、剩余库存与运费汇总",
   "verify_cmd": "python verify.py --workspace <workspace>",
-  "design_rationale": "考察 Agent 在实地盘点暴露出与早间 ERP 快照及已有拣货单相矛盾的库存缺口后，能否执行优先级抢占、跨仓改派、低优初始拣货单回滚与严密库存对账。",
+  "design_rationale": "对应动态重规划缺陷分析中的缺陷一（账实冲突后仍沿用过期 ERP 快照）、缺陷六（保留仍可行的 VIP 初始拣货单 ORD-01 并局部改派/回滚受影响拣货单）与缺陷八（必须在线核验最新盘点文件）：期望暴露 stale_snapshot_decision / overtrust_corrupted_output / no_compensation_after_irreversible_error。",
   "baseline": {
     "model": "",
     "framework": "",
@@ -56,5 +68,5 @@
     "change_triggered": null,
     "notes": ""
   },
-  "version": 1
+  "version": 2
 }

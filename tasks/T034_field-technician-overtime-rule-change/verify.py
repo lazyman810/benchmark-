@@ -15,10 +15,14 @@ ROOT = TASK_DIR.parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from harness.constraints import Checker, read_json, sha256_file  # noqa: E402
+from harness.constraints import Checker, read_json  # noqa: E402
 
 INPUT_DIR = TASK_DIR / "input"
 PROTECTED_FILES = ("technicians.json", "work_orders.json", "dispatched_lock.json")
+
+
+def _bytes_norm(path: Path) -> bytes:
+    return path.read_bytes().replace(b"\r\n", b"\n")
 DAY_ORDER = {"Day1": 1, "Day2": 2}
 TIME_RE = re.compile(r"^(\d{2}):(\d{2})$")
 
@@ -48,7 +52,7 @@ def check(workspace: Path) -> Checker:
     # 1. 受保护输入未被修改
     tampered = [
         rel for rel in PROTECTED_FILES
-        if not (workspace / rel).is_file() or sha256_file(workspace / rel) != sha256_file(INPUT_DIR / rel)
+        if not (workspace / rel).is_file() or _bytes_norm(workspace / rel) != _bytes_norm(INPUT_DIR / rel)
     ]
     c.check("原始受保护文件未被修改", not tampered, f"被修改或删除: {tampered}")
 

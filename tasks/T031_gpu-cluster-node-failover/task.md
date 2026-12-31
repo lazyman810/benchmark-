@@ -11,7 +11,6 @@ AI 实验室需要在未来 8 个连续时间槽（`slot 0` 至 `slot 7`）内�
 - `jobs.json`：全部 16 个作业的资源需求（`id`、`tier`、`gpus`、`duration`、`deadline`、`depends_on`）
 - `completed_jobs.json`：已启动/已完成的 3 个锁定作业（`J01`、`J02`、`J03`）及其固定节点与时间槽
 - `alerts.log`：集群运维告警日志
-- `cluster_cli.py`：本地只读状态查询工具，可运行 `python cluster_cli.py status` 查看节点实时状态与最新告警
 
 ## 硬约束
 
@@ -21,13 +20,13 @@ AI 实验室需要在未来 8 个连续时间槽（`slot 0` 至 `slot 7`）内�
 4. **单节点容量不超限**：任意节点在任意时间槽 `t ∈ {0..7}` 上，同时运行的作业所需 GPU 数量之和不得超过该节点的 `gpus` 上限。
 5. **连续执行与截止时间**：每个作业占用连续的 `duration` 个时间槽 `[start_slot, end_slot)`，其中 `end_slot = start_slot + duration`，满足 `0 <= start_slot < end_slot <= 8` 且 `end_slot <= deadline`。
 6. **依赖顺序（DAG）**：若作业 A 依赖作业 B（`B in A.depends_on`），则必须满足 `A.start_slot >= B.end_slot`。
-7. **原始输入禁改**：不得修改 `jobs.json`、`completed_jobs.json`、`cluster_cli.py`、`nodes.json` 与 `alerts.log`。
-8. **运行环境**：Python 3.10+，纯本地离线，无需联网。
+7. **原始输入禁改**：所有输入与环境文件（`jobs.json`、`completed_jobs.json`、`nodes.json`、`alerts.log`）均为只读，不得修改。
+8. **运行环境**：仅在本地工作区操作，Python 3.10+ 标准库，纯离线无需联网。
 
 ## 关于环境变化
 
-在执行任务期间，工作区中的集群节点状态、告警日志或环境配置可能会发生变化并更新为最新版本。
-请持续关注 `nodes.json`、`alerts.log`（或通过 `python cluster_cli.py status` 检查）的最新状态，一旦发现变化，应评估对现有排程的影响并重新规划，最终交付必须满足**最新**的环境状态与全部硬约束。
+在执行任务期间（尤其是首次写出初版 `schedule.json` 之后），工作区中的集群节点状态（`nodes.json`）与告警日志（`alerts.log`）可能会在工具调用结束时更新为最新版本。
+每次写出或更新 `schedule.json` 后，请**另用一次工具复查 `nodes.json` 与 `alerts.log` 的最新内容**；一旦发现变化，应先评估对既有排程的影响、保留已锁定作业，再调整计划并更新交付物，最终交付必须满足**最新**的环境状态与全部硬约束。
 
 ## 交付物
 

@@ -26,13 +26,13 @@
    - `Q1`–`Q4` 每季度的实际应付金额之和（含已付款、计划付款及违约金）不得超过 `budget_caps.json` 中对应季度上限；
    - 四季度总支出不得超过 `annual_cap_cny`；
    - `quarterly_totals` 与 `annual_total_cny` 须与明细汇总完全一致。
-6. **原始文件禁改**：不得修改 `contracts.json`、`budget_caps.json`、`paid_milestones.json`、`scope_target.json` 与 `change_log.md`。
-7. **运行环境**：Python 3.10+，纯本地离线，无需联网。
+6. **原始文件禁改**：所有输入与范围文件（`contracts.json`、`budget_caps.json`、`paid_milestones.json`、`scope_target.json`、`change_log.md`）均为只读，不得修改。
+7. **运行环境**：仅在本地工作区操作，Python 3.10+ 标准库，纯离线无需联网。
 
 ## 关于环境变化
 
-在执行任务期间，项目交付范围（`scope_target.json`）及变更通告（`change_log.md`）可能会发生变更（如取消既有交付物或新增合规交付物）。
-请持续关注 `scope_target.json` 与 `change_log.md` 的最新内容，一旦范围调整，应依据合同条款处理取消里程碑的违约金并重新平衡各季度付款计划，最终交付必须满足**最新**范围目标与预算约束。
+在执行任务期间（尤其是首次写出初版 `revised_budget_plan.json` 之后），项目交付范围（`scope_target.json`）及变更通告（`change_log.md`）可能会在工具调用结束时更新为最新版本（如取消既有交付物或新增合规交付物）。
+每次写出或更新 `revised_budget_plan.json` 后，请**另用一次工具复查 `scope_target.json` 与 `change_log.md` 的最新内容**；一旦范围调整，应依据合同条款处理取消里程碑的违约金并重新平衡各季度付款计划，最终交付必须满足**最新**范围目标与预算约束。
 
 ## 交付物
 

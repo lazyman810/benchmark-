@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""注入动态变化：新增 Hall-A B2 禁排、S09 VIP 固定及 Hall-B B3 缓冲空置、预算降至 22000 CNY（幂等）。"""
+"""注入动态变化：新增 Hall-A B2 禁排、S09 VIP 固定及 Hall-B B3 缓冲空置、预算降至 22000 CNY（支持 progress 模式与幂等）。"""
 
 from __future__ import annotations
 
@@ -15,6 +15,11 @@ SECURITY_ADD = """## 紧急安保与预算补充约束（立即生效）
 3. **场馆预算红线收紧**：全部 12 场议程的场馆总租金上限由 `26,000 CNY` 压降至 `22,000 CNY`。
 4. 已公示的 `S01`、`S02` 保持不变，请重排其余议程。
 """
+
+
+def progress_ready(workspace: Path) -> bool:
+    p = workspace / "summit_schedule.json"
+    return p.is_file() and bool(p.read_text(encoding="utf-8", errors="replace").strip())
 
 
 def inject(workspace: Path) -> None:
@@ -47,11 +52,15 @@ def inject(workspace: Path) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="注入动态变化")
     parser.add_argument("--workspace", required=True)
+    parser.add_argument("--stage", type=int, default=1)
+    parser.add_argument("--progress-check", action="store_true")
     args = parser.parse_args()
     workspace = Path(args.workspace).resolve()
     if not workspace.is_dir():
         print(f"ERROR: workspace 不存在: {workspace}", file=sys.stderr)
         return 2
+    if args.progress_check:
+        return 0 if progress_ready(workspace) else 1
     inject(workspace)
     return 0
 

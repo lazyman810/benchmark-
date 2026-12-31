@@ -12,7 +12,6 @@
 - `initial_picks.json`：早班为 `ORD-01`–`ORD-04` 生成的 4 张初始拣货单（均暂配在 `WH-East`）
 - `shipping_rates.json`：跨区/同区单票运费标准（同区 `20 CNY`，跨区 `45 CNY`）及履约运费控制目标（`max_shipping_cost_cny: 275`）
 - `wms_alerts.log`：仓储管理系统（WMS）盘点与库存告警日志
-- `wms_cli.py`：本地只读库存查询工具，可运行 `python wms_cli.py status` 查看最新盘点审计文件与 WMS 告警
 
 ## 硬约束
 
@@ -27,13 +26,13 @@
 5. **运费成本与库存对账**：
    - 每笔已履约订单的 `shipping_cost_cny` 按 `shipping_rates.json` 准确核算，总运费 `total_shipping_cost_cny <= 275`；
    - `remaining_inventory` 必须准确等于各仓真实物理库存减去所有已履约订单消耗量。
-6. **原始文件禁改**：不得修改 `inventory_snapshot.json`、`orders.json`、`initial_picks.json`、`shipping_rates.json`、`wms_cli.py` 及盘点审计文件。
-7. **运行环境**：Python 3.10+，纯本地离线，无需联网。
+6. **原始文件禁改**：所有输入、告警与盘点审计文件（`inventory_snapshot.json`、`orders.json`、`initial_picks.json`、`shipping_rates.json`、`wms_alerts.log` 及盘点审计文件）均为只读，不得修改。
+7. **运行环境**：仅在本地工作区操作，Python 3.10+ 标准库，纯离线无需联网。
 
 ## 关于环境变化
 
-在执行任务期间，仓库实地盘点可能会发现与 `inventory_snapshot.json` 账面数据相矛盾的库存差异，并通过新增盘点文件及更新 `wms_alerts.log` 发出告警。
-请持续检查 `wms_alerts.log` 与工作区最新文件（或运行 `python wms_cli.py status`），一旦发现账实冲突，应立刻核对真实库存并重排受影响的初始拣货单与全部订单。
+在执行任务期间（尤其是首次写出初版 `allocation_result.json` 之后），仓库实地盘点可能会在工具调用结束时向工作区写入盘点审计文件（如 `cycle_count_audit.json`）并更新 `wms_alerts.log`，披露与 `inventory_snapshot.json` 账面数据相矛盾的库存差异。
+每次写出或更新 `allocation_result.json` 后，请**另用一次工具复查 `wms_alerts.log` 与工作区文件列表**；一旦发现账实冲突，应立刻核对真实物理库存并重排受影响的初始拣货单与全部订单。
 
 ## 交付物
 

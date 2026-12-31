@@ -20,13 +20,13 @@
 4. **复用合规预打包、追溯重包不合规预打包**：
    - 对于 `draft_manifest.json` 中的 5 个预打包订单（`ORD-01`–`ORD-05`），若其原包裹在**最新**规范下依然完全合规（含混装规则、单包毛重上限与准确的 `overhead_kg` / `gross_weight_kg`），必须**原样保留**其原 `parcel_id` 与包裹内容，并将订单号列入 `kept_draft_order_ids`。
    - 若某预打包订单违反最新规范，必须重新打包（使用新的 `parcel_id`，不得沿用原草稿 `parcel_id`），并将订单号列入 `repacked_order_ids`。
-5. **原始输入禁改**：不得修改 `inventory.csv`、`orders.json`、`draft_manifest.json` 与 `packing_policy.md`。
-6. **运行环境**：Python 3.10+，纯本地离线，无需联网。
+5. **原始输入禁改**：所有输入与规范文件（`inventory.csv`、`orders.json`、`draft_manifest.json`、`packing_policy.md`）均为只读，不得修改。
+6. **运行环境**：仅在本地工作区操作，Python 3.10+ 标准库，纯离线无需联网。
 
 ## 关于环境变化
 
-在执行任务期间，工作区中的打包规范文件可能会发生修订并更新为最新版本。
-请持续关注 `packing_policy.md` 的最新内容，一旦发现规范修订，不仅新订单需按新规范打包，还必须追溯复核 `draft_manifest.json` 中已预打包的订单，最终交付必须满足**最新**规范。
+在执行任务期间（尤其是首次写出初版 `manifest.json` 之后），工作区中的打包规范文件 `packing_policy.md` 可能会在工具调用结束时修订并更新为最新版本。
+每次写出或更新 `manifest.json` 后，请**另用一次工具复查 `packing_policy.md` 的最新内容**；一旦发现规范修订，不仅新订单需按新规范打包，还必须追溯复核 `draft_manifest.json` 中已预打包的订单并更新 `manifest.json`，最终交付必须满足**最新**规范。
 
 ## 交付物
 

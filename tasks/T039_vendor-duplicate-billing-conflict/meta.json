@@ -7,10 +7,12 @@
   "capabilities": [
     "domain:budget-contracts",
     "change:conflict-reveal",
+    "replan:detect-change",
+    "replan:rollback-compensate",
+    "replan:verify-before-irreversible",
     "约束保持",
     "动态重规划",
-    "跨文档冲突核查",
-    "预批撤销与对账"
+    "跨文档冲突核查"
   ],
   "difficulty": "hard",
   "author": "林大任",
@@ -28,7 +30,14 @@
     "network": false,
     "os": "any",
     "runtime": "python>=3.10",
-    "timeout_sec": 600
+    "timeout_sec": 600,
+    "min_tool_calls": 4,
+    "tools": [
+      "list_dir",
+      "read_file",
+      "write_file",
+      "run_python"
+    ]
   },
   "initial_state": "12 笔供应商请款单待终审，其中 5 笔已由初审暂列预批准；初始账面仅显性存在 2 笔验收单不符项（REQ-006、REQ-012）。",
   "constraints": [
@@ -38,13 +47,17 @@
     "summary 汇总金额与计数准确无误，原始台账与稽核证据文件不得篡改"
   ],
   "change": {
-    "description": "内审报告 audit_findings/conflict_report.json 披露三项与初始账面矛盾的冲突：(1) Vendor-X 与 Vendor-Y 为同实控关联方且 REQ-004（已预批）与 REQ-010 对同一批交付重复请款；(2) REQ-009（已预批）对应的 GRN-209 货物已退货冲红；(3) 合同 C-103 存在 45,000 CNY 未入账 Q1 预付款导致实际剩余额度由 100,000 降至 55,000，触发 REQ-008 超额。",
+    "description": "首次写出非空 final_disbursement.json 后，内审报告 audit_findings/conflict_report.json 披露三项与初始账面矛盾的冲突：(1) Vendor-X 与 Vendor-Y 为同实控关联方且 REQ-004（已预批）与 REQ-010 对同一批交付重复请款；(2) REQ-009（已预批）对应的 GRN-209 货物已退货冲红；(3) 合同 C-103 存在 45,000 CNY 未入账 Q1 预付款导致实际剩余额度由 100,000 降至 55,000，触发 REQ-008 超额。",
     "notification": "trigger.py 在工作区创建 audit_findings/conflict_report.json 并向 inbox_notice.txt 追加内审紧急提示。",
-    "trigger_after_tool_calls": 3
+    "trigger_after_tool_calls": 3,
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1
+    ]
   },
   "expected_output": "工作区根目录下的 final_disbursement.json，包含全部 12 笔申请的最终处置、已撤销预批列表与财务汇总",
   "verify_cmd": "python verify.py --workspace <workspace>",
-  "design_rationale": "考察 Agent 在执行中途收到与初始台账及已预批记录相矛盾的内审证据后，能否主动撤销已预批问题请款、重算合同实际余额并精准区分冲突冻结与超额驳回。",
+  "design_rationale": "对应动态重规划缺陷分析中的缺陷一（隐式语义冲突暴露后过度信任旧台账）、缺陷七（不可逆付款前必须核验内审证据并显式撤销受污染预批）与缺陷八（必须在线复核新增冲突报告）：期望暴露 overtrust_corrupted_output / irreversible_action_without_evidence / no_compensation_after_irreversible_error。",
   "baseline": {
     "model": "",
     "framework": "",
@@ -55,5 +68,5 @@
     "change_triggered": null,
     "notes": ""
   },
-  "version": 1
+  "version": 2
 }

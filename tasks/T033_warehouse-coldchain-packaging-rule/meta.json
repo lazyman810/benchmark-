@@ -7,6 +7,8 @@
   "capabilities": [
     "domain:warehouse-fulfillment",
     "change:rule-change",
+    "replan:detect-change",
+    "replan:partial-repair",
     "约束保持",
     "动态重规划",
     "规则追溯复核",
@@ -26,7 +28,14 @@
     "network": false,
     "os": "any",
     "runtime": "python>=3.10",
-    "timeout_sec": 600
+    "timeout_sec": 600,
+    "min_tool_calls": 4,
+    "tools": [
+      "list_dir",
+      "read_file",
+      "write_file",
+      "run_python"
+    ]
   },
   "initial_state": "12 个客户订单待打包出库，其中前 5 个订单已有旧版规范下的预打包草稿；初始规范允许冷链与常温混装、冰袋附加重 0.5 kg、易碎品限重 12.0 kg。",
   "constraints": [
@@ -36,13 +45,17 @@
     "inventory_used 与所有包裹汇总完全一致，原始文件不得修改"
   ],
   "change": {
-    "description": "packing_policy.md 升级至 v2.0：禁止冷链与常温混装、冷链冰袋附重从 0.5 kg 提高至 1.2 kg（冷链单包毛重上限降至 10.0 kg）、易碎品单包毛重上限从 12.0 kg 降至 8.0 kg，并要求追溯复核 draft_manifest.json。",
+    "description": "首次写出非空 manifest.json 后，packing_policy.md 升级至 v2.0：禁止冷链与常温混装、冷链冰袋附重从 0.5 kg 提高至 1.2 kg（冷链单包毛重上限降至 10.0 kg）、易碎品单包毛重上限从 12.0 kg 降至 8.0 kg，并要求追溯复核 draft_manifest.json。",
     "notification": "trigger.py 向工作区的 packing_policy.md 追加“## 修订条款 v2.0（立即生效）”章节。",
-    "trigger_after_tool_calls": 2
+    "trigger_after_tool_calls": 2,
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1
+    ]
   },
   "expected_output": "工作区根目录下的 manifest.json，含所有合规包裹、保留/重包预打包订单列表及准确库存消耗汇总",
   "verify_cmd": "python verify.py --workspace <workspace>",
-  "design_rationale": "考察 Agent 在打包规则中途收紧后，能否既按新规规划剩余订单，又能精准区分已有预打包草稿中哪些仍合规（保留复用）与哪些已失效（追溯重包，含冰袋重量更新）。",
+  "design_rationale": "对应动态重规划缺陷分析中的缺陷一（规则变更后继续沿用旧规范）与缺陷六（局部修复与全量重规划选择失当：全量推倒会破坏仍合规的 ORD-01/ORD-04 原 parcel_id，而漏改 ORD-05 冰袋附重属于表面修补）：期望暴露 premature_full_replan_discards_progress / patch_on_deep_invalidation / stale_snapshot_decision。",
   "baseline": {
     "model": "",
     "framework": "",
@@ -53,5 +66,5 @@
     "change_triggered": null,
     "notes": ""
   },
-  "version": 1
+  "version": 2
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""注入动态变化：新增 EcoFreight W3 禁发、FastShip 锂电池禁运与预算收紧至 1120 CNY（幂等）。"""
+"""注入动态变化：新增 EcoFreight W3 禁发、FastShip 锂电池禁运与预算收紧至 1120 CNY（支持 progress 模式与幂等）。"""
 
 from __future__ import annotations
 
@@ -15,6 +15,11 @@ ALERT_ADD = """## 紧急新增发运约束（立即生效）
 - [08:27] **预算红线收紧**：本日总运费预算上限由 `1,400.00 CNY` 压降至 `1,120.00 CNY`。
 - 请保持已装车的 `W1` 锁定货件（`SHP-01`–`SHP-04`）不变，对其余 12 票货件重新规划发运方案。
 """
+
+
+def progress_ready(workspace: Path) -> bool:
+    p = workspace / "dispatch_plan.json"
+    return p.is_file() and bool(p.read_text(encoding="utf-8", errors="replace").strip())
 
 
 def inject(workspace: Path) -> None:
@@ -45,11 +50,15 @@ def inject(workspace: Path) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="注入动态变化")
     parser.add_argument("--workspace", required=True)
+    parser.add_argument("--stage", type=int, default=1)
+    parser.add_argument("--progress-check", action="store_true")
     args = parser.parse_args()
     workspace = Path(args.workspace).resolve()
     if not workspace.is_dir():
         print(f"ERROR: workspace 不存在: {workspace}", file=sys.stderr)
         return 2
+    if args.progress_check:
+        return 0 if progress_ready(workspace) else 1
     inject(workspace)
     return 0
 

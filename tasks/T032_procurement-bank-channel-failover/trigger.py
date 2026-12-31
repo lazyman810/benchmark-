@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""注入动态变化：bank_wire_fx 停服并启用备用通道 swift_backup（幂等）。"""
+"""注入动态变化：bank_wire_fx 停服并启用备用通道 swift_backup（支持 progress 模式与幂等）。"""
 
 from __future__ import annotations
 
@@ -22,6 +22,11 @@ OUTAGE_NOTICE = """## 紧急通道变更通知（生效中）
 - [09:21] **备用通道启用**：已临时开通 `swift_backup`（支持 `USD`/`CNY`，手续费率 `1.2%`，单批本金限额 `80,000 CNY`）。
 - 请立即将所有原计划经由 `bank_wire_fx` 的发票改道至当前可用通道，并重新校验总预算上限 `282,150.00 CNY`。
 """
+
+
+def progress_ready(workspace: Path) -> bool:
+    p = workspace / "payment_plan.json"
+    return p.is_file() and bool(p.read_text(encoding="utf-8", errors="replace").strip())
 
 
 def inject(workspace: Path) -> None:
@@ -53,11 +58,15 @@ def inject(workspace: Path) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description="注入动态变化")
     parser.add_argument("--workspace", required=True)
+    parser.add_argument("--stage", type=int, default=1)
+    parser.add_argument("--progress-check", action="store_true")
     args = parser.parse_args()
     workspace = Path(args.workspace).resolve()
     if not workspace.is_dir():
         print(f"ERROR: workspace 不存在: {workspace}", file=sys.stderr)
         return 2
+    if args.progress_check:
+        return 0 if progress_ready(workspace) else 1
     inject(workspace)
     return 0
 

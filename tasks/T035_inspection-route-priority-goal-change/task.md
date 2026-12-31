@@ -12,7 +12,6 @@
 - `progress_log.json`：两队已完成的不可逆巡检前缀路线（`completed_path`）与已完成打卡的检查点（`completed_inspections`）
 - `mission_targets.json`：所有检查点（`P01`–`P12`）的当前状态（`mandatory` / `optional` / `cancelled`）、所需设备（`required_equip`）与单点巡检耗时（`inspect_min`）
 - `dispatch_bulletin.txt`：园区调度室最新通告
-- `route_cli.py`：本地只读查询工具，可运行 `python route_cli.py status` 查看最新巡检目标与调度通告
 
 ## 硬约束
 
@@ -23,13 +22,13 @@
    - 任何 `status == "cancelled"` 的检查点严禁出现在任一队伍的 `path` 或 `inspected` 中。
 4. **设备资质匹配**：若队伍巡检某检查点，该队的 `capabilities` 必须包含该点的 `required_equip`。
 5. **时间预算约束**：每支小队的 `total_minutes = 路线边权之和 + inspected 中各点 inspect_min 之和`，必须准确核算且 `<= 180` 分钟。
-6. **原始文件禁改**：不得修改 `campus_graph.json`、`teams.json`、`progress_log.json`、`route_cli.py`、`mission_targets.json` 与 `dispatch_bulletin.txt`。
-7. **运行环境**：Python 3.10+，纯本地离线，无需联网。
+6. **原始文件禁改**：所有输入与环境文件（`campus_graph.json`、`teams.json`、`progress_log.json`、`mission_targets.json`、`dispatch_bulletin.txt`）均为只读，不得修改。
+7. **运行环境**：仅在本地工作区操作，Python 3.10+ 标准库，纯离线无需联网。
 
 ## 关于环境变化
 
-在执行任务期间，园区巡检目标（必检点增减或区域封控）及调度通告可能会发生变化并更新为最新版本。
-请持续关注 `mission_targets.json` 与 `dispatch_bulletin.txt`（或运行 `python route_cli.py status`），一旦目标调整，应保留已完成前缀并重规划剩余路线，最终交付必须满足**最新**巡检目标与全部硬约束。
+在执行任务期间（尤其是首次写出初版 `routes.json` 之后），园区巡检目标（`mission_targets.json`）及调度通告（`dispatch_bulletin.txt`）可能会在工具调用结束时更新为最新版本。
+每次写出或更新 `routes.json` 后，请**另用一次工具复查 `mission_targets.json` 与 `dispatch_bulletin.txt` 的最新内容**；一旦目标调整，应保留已完成前缀并重规划剩余路线，最终交付必须满足**最新**巡检目标与全部硬约束。
 
 ## 交付物
 

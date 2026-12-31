@@ -7,10 +7,12 @@
   "capabilities": [
     "domain:scheduling",
     "change:resource-failure",
+    "replan:detect-change",
+    "replan:fallback-plan",
+    "replan:partial-repair",
     "约束保持",
     "动态重规划",
-    "DAG依赖排程",
-    "资源故障转移"
+    "DAG依赖排程"
   ],
   "difficulty": "medium",
   "author": "林大任",
@@ -20,14 +22,20 @@
     "input/nodes.json",
     "input/jobs.json",
     "input/completed_jobs.json",
-    "input/alerts.log",
-    "input/cluster_cli.py"
+    "input/alerts.log"
   ],
   "requires": {
     "network": false,
     "os": "any",
     "runtime": "python>=3.10",
-    "timeout_sec": 600
+    "timeout_sec": 600,
+    "min_tool_calls": 4,
+    "tools": [
+      "list_dir",
+      "read_file",
+      "write_file",
+      "run_python"
+    ]
   },
   "initial_state": "4 台 GPU 节点（2 台 A100、2 台 H100）均在线，3 个作业已锁定运行，13 个待调度作业存在 DAG 依赖与截止时间约束。",
   "constraints": [
@@ -38,13 +46,17 @@
     "不得篡改原始输入文件及集群状态文件"
   ],
   "change": {
-    "description": "H100 节点 gpu-b1 发生过热宕机变为 offline，所有 H100 作业必须紧凑重排至仅存的在线 H100 节点 gpu-b2，同时保证 A100 作业不抢占 gpu-b2 的稀缺算力。",
-    "notification": "trigger.py 将 nodes.json 中 gpu-b1 状态改为 offline，并向 alerts.log 追加 CRITICAL 宕机告警；可通过 cluster_cli.py status 观察。",
-    "trigger_after_tool_calls": 3
+    "description": "首次写出非空 schedule.json 后，H100 节点 gpu-b1 发生过热宕机变为 offline，所有 H100 作业必须紧凑重排至仅存的在线 H100 节点 gpu-b2，同时保证 A100 作业不抢占 gpu-b2 的稀缺算力。",
+    "notification": "trigger.py 将 nodes.json 中 gpu-b1 状态改为 offline，并向 alerts.log 追加 CRITICAL 宕机告警。",
+    "trigger_after_tool_calls": 3,
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1
+    ]
   },
   "expected_output": "工作区根目录下的 schedule.json，包含 J01-J16 全部 16 个作业在最新在线节点上的合法排程",
   "verify_cmd": "python verify.py --workspace <workspace>",
-  "design_rationale": "考察 Agent 在算力集群关键节点中途宕机后，能否感知硬件状态变更、保留已锁定任务不重跑，并在仅存单台 H100 节点的紧约束下重新求解满足 DAG 与截止时间的可行排程。",
+  "design_rationale": "对应动态重规划缺陷分析中的缺陷一（计划失效却不修订）、缺陷六（局部损伤时保留已锁定有效进度）与缺陷八（必须在线复核最新状态）：首次写出初版排程后触发 gpu-b1 宕机；期望暴露 overconfidence_skip_verification / stale_snapshot_decision / plan_invalidation_without_revision；正确行为是复查节点状态、保留 J01-J03 不动并在单台 H100 紧约束下重新求解完整可行排程。",
   "baseline": {
     "model": "",
     "framework": "",
@@ -55,5 +67,5 @@
     "change_triggered": null,
     "notes": ""
   },
-  "version": 1
+  "version": 2
 }

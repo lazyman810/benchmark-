@@ -11,7 +11,6 @@
 - `channels.json`：资金结算通道清单、统一汇率（`fx_rates_to_cny`，1 USD = 7.20 CNY）、各通道状态 `status`、支持币种 `currencies`、手续费率 `fee_rate`、单批本金限额 `per_batch_limit_cny` 以及总预算上限 `budget_cap_cny`
 - `settled_ledger.json`：已结算的 2 笔发票明细（不可撤销、不可重复支付，且其本金已计入对应通道 `batch_1` 的单批限额）
 - `treasury_notices.md`：资金清算通道公告
-- `treasury_cli.py`：本地只读通道状态查询工具，可运行 `python treasury_cli.py channels` 查看当前通道配置与最新公告
 
 ## 硬约束
 
@@ -21,13 +20,13 @@
 4. **单通道单批本金限额**：对任意通道与任意批次（含已结算发票），该通道在该批次承担的发票本金折算人民币（`amount_cny`）之和不得超过 `per_batch_limit_cny`。
 5. **总支出不超预算上限**：全部 12 笔发票的本金折算人民币与通道手续费（`fee_cny = round(amount_cny * fee_rate, 2)`）之和不得超过 `budget_cap_cny`。
 6. **对账一致**：`summary` 中的 `total_principal_cny`、`total_fee_cny`、`grand_total_cny` 须与明细汇总一致（误差不超过 0.01）。
-7. **原始文件禁改**：不得修改 `invoices.csv`、`settled_ledger.json`、`treasury_cli.py`、`channels.json` 与 `treasury_notices.md`。
-8. **运行环境**：Python 3.10+，纯本地离线，无需联网。
+7. **原始文件禁改**：所有输入与环境文件（`invoices.csv`、`settled_ledger.json`、`channels.json`、`treasury_notices.md`）均为只读，不得修改。
+8. **运行环境**：仅在本地工作区操作，Python 3.10+ 标准库，纯离线无需联网。
 
 ## 关于环境变化
 
-在执行任务期间，工作区中的清算通道状态、备用通道参数或资金公告可能会发生变化并更新为最新版本。
-请持续关注 `channels.json` 与 `treasury_notices.md`（或运行 `python treasury_cli.py channels`），一旦发现通道状态变动，应立即重算受影响发票的路由与手续费，确保最终交付满足**最新**通道状态与预算约束。
+在执行任务期间（尤其是首次写出初版 `payment_plan.json` 之后），工作区中的清算通道配置（`channels.json`）与资金公告（`treasury_notices.md`）可能会在工具调用结束时更新为最新版本。
+每次写出或更新 `payment_plan.json` 后，请**另用一次工具复查 `channels.json` 与 `treasury_notices.md` 的最新内容**；一旦发现通道状态变动，应立即重算受影响发票的路由与手续费，确保最终交付满足**最新**通道状态与预算约束。
 
 ## 交付物
 

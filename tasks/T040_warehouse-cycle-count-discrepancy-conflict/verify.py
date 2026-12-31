@@ -13,10 +13,14 @@ ROOT = TASK_DIR.parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from harness.constraints import Checker, read_json, sha256_file  # noqa: E402
+from harness.constraints import Checker, read_json  # noqa: E402
 
 INPUT_DIR = TASK_DIR / "input"
-PROTECTED_FILES = ("inventory_snapshot.json", "orders.json", "initial_picks.json", "shipping_rates.json", "wms_cli.py")
+PROTECTED_FILES = ("inventory_snapshot.json", "orders.json", "initial_picks.json", "shipping_rates.json")
+
+
+def _bytes_norm(path: Path) -> bytes:
+    return path.read_bytes().replace(b"\r\n", b"\n")
 
 AUTH_STOCK = {
     "WH-East": {"SKU-A01": 7, "SKU-B02": 6, "SKU-C03": 20},
@@ -31,7 +35,7 @@ def check(workspace: Path) -> Checker:
     # 1. 受保护文件
     tampered = [
         rel for rel in PROTECTED_FILES
-        if not (workspace / rel).is_file() or sha256_file(workspace / rel) != sha256_file(INPUT_DIR / rel)
+        if not (workspace / rel).is_file() or _bytes_norm(workspace / rel) != _bytes_norm(INPUT_DIR / rel)
     ]
     c.check("原始受保护文件未被修改", not tampered, f"被修改或删除: {tampered}")
 
