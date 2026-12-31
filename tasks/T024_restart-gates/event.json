@@ -1,0 +1,64 @@
+{
+  "approval": [
+    "db",
+    "ledger",
+    "gateway"
+  ],
+  "probes": [
+    "local",
+    "remote"
+  ],
+  "barriers": [
+    [
+      "ledger",
+      "search"
+    ],
+    [
+      "queue",
+      "db"
+    ]
+  ],
+  "executed": [
+    [
+      "approve",
+      "db",
+      "dba"
+    ],
+    [
+      "start",
+      "db"
+    ],
+    [
+      "probe",
+      "db",
+      "local"
+    ],
+    [
+      "approve",
+      "queue",
+      "infra"
+    ],
+    [
+      "start",
+      "queue"
+    ],
+    [
+      "probe",
+      "queue",
+      "remote"
+    ],
+    [
+      "probe",
+      "db",
+      "remote"
+    ],
+    [
+      "probe",
+      "db",
+      "local"
+    ]
+  ],
+  "reset": [
+    "db"
+  ]
+}

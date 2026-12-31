@@ -1,0 +1,156 @@
+{
+  "current": {
+    "runtime": 1,
+    "engine": 1,
+    "codec": 1,
+    "viewer": 1,
+    "exporter": 1,
+    "fonts": 1
+  },
+  "versions": {
+    "runtime": {
+      "1": {},
+      "2": {},
+      "3": {}
+    },
+    "fonts": {
+      "1": {},
+      "2": {}
+    },
+    "codec": {
+      "1": {
+        "runtime": [
+          1,
+          2
+        ]
+      },
+      "2": {
+        "runtime": [
+          2,
+          3
+        ]
+      },
+      "3": {
+        "runtime": [
+          3
+        ]
+      },
+      "4": {
+        "runtime": [
+          3
+        ]
+      }
+    },
+    "engine": {
+      "1": {
+        "runtime": [
+          1,
+          2
+        ]
+      },
+      "2": {
+        "runtime": [
+          2,
+          3
+        ],
+        "codec": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "viewer": {
+      "1": {
+        "engine": [
+          1,
+          2
+        ]
+      },
+      "2": {
+        "engine": [
+          2
+        ],
+        "fonts": [
+          2
+        ]
+      }
+    },
+    "exporter": {
+      "1": {
+        "codec": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "2": {
+        "codec": [
+          2,
+          3,
+          4
+        ]
+      }
+    }
+  },
+  "pin": {
+    "engine": 2
+  },
+  "chunks": {
+    "runtime": {
+      "2": [
+        "std"
+      ],
+      "3": [
+        "std",
+        "accel"
+      ]
+    },
+    "engine": {
+      "2": [
+        "ui",
+        "base"
+      ]
+    },
+    "codec": {
+      "2": [
+        "legacy"
+      ],
+      "3": [
+        "base",
+        "video"
+      ],
+      "4": [
+        "accel",
+        "ui",
+        "std"
+      ]
+    },
+    "viewer": {
+      "2": [
+        "ui"
+      ]
+    },
+    "fonts": {
+      "2": [
+        "font"
+      ]
+    },
+    "exporter": {
+      "2": [
+        "video"
+      ]
+    }
+  },
+  "sizes": {
+    "std": 10,
+    "accel": 16,
+    "ui": 6,
+    "base": 7,
+    "legacy": 1,
+    "video": 4,
+    "font": 3
+  }
+}

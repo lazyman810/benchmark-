@@ -55,16 +55,16 @@
 
 | 编号 | 标题 | domain | change_type | 审核人 | 状态 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| T021 | | A = incident-response | resource-failure | 成员 2 | |
-| T022 | | B = build-release | resource-failure | 成员 2 | |
-| T023 | | C = backup-cleanup | rule-change | 成员 2 | |
-| T024 | | A = incident-response | rule-change | 成员 2 | |
-| T025 | | A = incident-response | goal-change | 成员 2 | |
-| T026 | | B = build-release | goal-change | 成员 2 | |
-| T027 | | C = backup-cleanup | constraint-add | 成员 2 | |
-| T028 | | A = incident-response | constraint-add | 成员 2 | |
-| T029 | | B = build-release | conflict-reveal | 成员 2 | |
-| T030 | | C = backup-cleanup | conflict-reveal | 成员 2 | |
+| T021 | 跨可用区接管交易分片 | A = incident-response | resource-failure | 成员 2 | draft |
+| T022 | 离线镜像切换与依赖构建 | B = build-release | resource-failure | 成员 2 | draft |
+| T023 | 增量快照轮换与空间核算 | C = backup-cleanup | rule-change | 成员 2 | draft |
+| T024 | 故障服务恢复与放行门禁 | A = incident-response | rule-change | 成员 2 | draft |
+| T025 | 积压队列回放与账户对账 | A = incident-response | goal-change | 成员 2 | draft |
+| T026 | 分渠道发布与增量交付 | B = build-release | goal-change | 成员 2 | draft |
+| T027 | 异地备份分卷与容灾校验 | C = backup-cleanup | constraint-add | 成员 2 | draft |
+| T028 | 限流期间的滚动修复窗口 | A = incident-response | constraint-add | 成员 2 | draft |
+| T029 | 兼容性冲突与发布回滚清单 | B = build-release | conflict-reveal | 成员 2 | draft |
+| T030 | 多卷冲突取证与分块恢复 | C = backup-cleanup | conflict-reveal | 成员 2 | draft |
 
 ### 成员 4（T031–T040）
 

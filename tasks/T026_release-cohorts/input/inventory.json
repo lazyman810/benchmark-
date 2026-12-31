@@ -1,0 +1,47 @@
+{
+  "deps": {
+    "core": [],
+    "tls": [
+      "core"
+    ],
+    "cache": [
+      "core"
+    ],
+    "ui": [
+      "tls"
+    ],
+    "sync": [
+      "cache",
+      "tls"
+    ],
+    "metrics": [
+      "core"
+    ],
+    "agent": [
+      "sync",
+      "metrics"
+    ],
+    "console": [
+      "ui",
+      "metrics"
+    ]
+  },
+  "installed": {
+    "store": [
+      "core",
+      "tls",
+      "ui",
+      "console",
+      "metrics"
+    ],
+    "edge": [
+      "core",
+      "cache",
+      "ui"
+    ],
+    "lab": [
+      "tls",
+      "metrics"
+    ]
+  }
+}

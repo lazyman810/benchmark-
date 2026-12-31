@@ -1,0 +1,13 @@
+{
+  "mirrors": [
+    "east",
+    "west",
+    "cache"
+  ],
+  "overrides": {},
+  "quota": {
+    "east": 6,
+    "west": 3,
+    "cache": 3
+  }
+}

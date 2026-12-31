@@ -1,0 +1,11 @@
+{
+  "latest": 2,
+  "monthly": [
+    3
+  ],
+  "quota": {
+    "crm": 6,
+    "hr": 8
+  },
+  "total": 28
+}

@@ -1,0 +1,63 @@
+{
+  "capacity": {
+    "north": 18,
+    "south": 18,
+    "west": 18
+  },
+  "objects": [
+    "invoice",
+    "payroll",
+    "keys",
+    "catalog",
+    "media",
+    "audit",
+    "config"
+  ],
+  "services": {
+    "billing": [
+      9,
+      [
+        "invoice",
+        "keys",
+        "config"
+      ]
+    ],
+    "hr": [
+      8,
+      [
+        "payroll",
+        "keys",
+        "audit"
+      ]
+    ],
+    "shop": [
+      6,
+      [
+        "catalog",
+        "media",
+        "config"
+      ]
+    ],
+    "compliance": [
+      4,
+      [
+        "invoice",
+        "audit"
+      ]
+    ],
+    "portal": [
+      5,
+      [
+        "catalog",
+        "config"
+      ]
+    ],
+    "pay": [
+      7,
+      [
+        "invoice",
+        "payroll"
+      ]
+    ]
+  }
+}
