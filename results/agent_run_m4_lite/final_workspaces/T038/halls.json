@@ -1,6 +1,0 @@
-[
-  {"id": "Hall-A", "capacity": 300, "av_tags": ["livestream", "translation"], "cost_per_block_cny": 3000},
-  {"id": "Hall-B", "capacity": 200, "av_tags": ["livestream", "translation"], "cost_per_block_cny": 2200},
-  {"id": "Hall-C", "capacity": 120, "av_tags": ["livestream"], "cost_per_block_cny": 1500},
-  {"id": "Hall-D", "capacity": 80, "av_tags": [], "cost_per_block_cny": 1000}
-]

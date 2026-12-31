@@ -1,3 +1,0 @@
-[09:00] 财务主管：本月 12 笔供应商付款申请已汇集至 payment_requests.csv，初审员已预批 5 笔（pending_approvals.json），请终审后出具 final_disbursement.json。
-[09:05] 内审部：正在对本批次部分大额供应商与退货台账做交叉比对，若有异常发现将投递至 audit_findings/ 目录并更新本收件箱。
-[09:22] 【内审紧急通报】已发现与当前账面及初审预批相冲突的重大稽核证据，详见 audit_findings/conflict_report.json（涉及关联方重复请款 REQ-004/REQ-010、退货冲红 GRN-209/REQ-009 及合同 C-103 未入账预付款 45,000 CNY）。请立即复核并撤销受影响预批项！

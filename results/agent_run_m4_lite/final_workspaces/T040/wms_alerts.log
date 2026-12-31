@@ -1,3 +1,0 @@
-[08:00] INFO wms: Loaded morning ERP snapshot (inventory_snapshot.json).
-[08:05] INFO picker: Generated 4 tentative pick tickets in WH-East (ORD-01, ORD-02, ORD-03, ORD-04).
-[08:20] CRITICAL cycle-count: Physical audit (cycle_count_audit.json) contradicts ERP snapshot! WH-East physical stock is SKU-A01=7 (was 20), SKU-B02=6 (was 15). Initial pick tickets in WH-East exceed real stock; reconcile immediately with VIP > Standard > Economy priority.

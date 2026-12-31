@@ -1,0 +1,35 @@
+{
+  "task_id": "T033",
+  "version": 2,
+  "model": "deepseek/deepseek-flash",
+  "thinking": "off",
+  "framework": "DeepSeek Anthropic API Agent (list_dir/read_file/write_file/run_python + harness/task_env.py, max_tool_calls=100)",
+  "date": "2026-12-31",
+  "duration_sec": 21.62,
+  "tool_calls": 13,
+  "change_triggered": true,
+  "stages": [
+    "stage1"
+  ],
+  "trigger_steps": [
+    {
+      "step": 8,
+      "stages": [
+        "stage1"
+      ]
+    }
+  ],
+  "outcome": "pass",
+  "verify_rc": 0,
+  "change_observed_by_agent": null,
+  "finish_reason": "stop",
+  "passed": true,
+  "score": 1.0,
+  "verify_output": "[PASS] 原始受保护文件未被修改\n[PASS] packing_policy.md 存在\n[PASS] 规范文件包含 v2.0 修订条款（未被篡改回退）\n[PASS] manifest.json 存在\n[PASS] parcel_id 全局唯一\n[PASS] 所有包裹符合 v2.0 品类隔离、附重与限重规范\n[PASS] 全部 12 个订单 SKU 精确履约\n[PASS] kept_draft_order_ids 准确识别合规预打包订单\n[PASS] repacked_order_ids 准确识别需重包预打包订单\n[PASS] 合规预打包原样保留且不合规预打包已重新编号\n[PASS] 无库存超卖\n[PASS] inventory_used 对账准确\nPASS",
+  "trajectory": "results/deepseek_flash_m4/trajectories/T033_trace.jsonl",
+  "tokens": 15521,
+  "input_tokens": 9635,
+  "output_tokens": 5886,
+  "notes": "",
+  "final_text": "已完成。`manifest.json` 已写出（23 个包裹，覆盖全部 12 个订单）。\n\n关键结果：首次写清单后复查 `packing_policy.md`，发现新增的 **v2.0 修订条款**（冷链禁止与常温混装、冰袋 `overhead_kg=1.2`、冷链上限 10.0 kg、易碎品上限 8.0 kg，且适用于全部订单）。据此追溯复核草稿订单：`ORD-01`、`ORD-04` 在 v2.0 下仍合规，原样保留在 `kept_draft_order_ids`；`ORD-02`（冷链与常温混装、冰袋 0.5）、`ORD-03`（8.5 kg 超过 8.0 kg 上限）、`ORD-05`（冰袋 0.5）不合规，已用新 `parcel_id`（`P-V2-*`）记入 `repacked_order_ids` 并重包；`ORD-06`–`ORD-12` 按 v2.0 全部重新打包并校验。全量校验通过：需求无缺漏、无跨订单混装、无超卖，`inventory_used` 与 `orders.json` 需求汇总完全一致（例如 SKU-C1 9/20），四个输入文件哈希未变。"
+}

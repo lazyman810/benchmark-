@@ -1,7 +1,0 @@
-{
-  "max_shipping_cost_cny": 275,
-  "rates_cny": {
-    "WH-East": {"East": 20, "West": 45},
-    "WH-West": {"East": 45, "West": 20}
-  }
-}

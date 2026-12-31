@@ -1,4 +1,0 @@
-{
-  "TeamA": {"capabilities": ["general", "thermal"], "time_budget_min": 180},
-  "TeamB": {"capabilities": ["general", "acoustic"], "time_budget_min": 180}
-}

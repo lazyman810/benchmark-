@@ -1,0 +1,35 @@
+{
+  "task_id": "T036",
+  "version": 2,
+  "model": "deepseek/deepseek-flash",
+  "thinking": "off",
+  "framework": "DeepSeek Anthropic API Agent (list_dir/read_file/write_file/run_python + harness/task_env.py, max_tool_calls=100)",
+  "date": "2026-12-31",
+  "duration_sec": 14.98,
+  "tool_calls": 16,
+  "change_triggered": true,
+  "stages": [
+    "stage1"
+  ],
+  "trigger_steps": [
+    {
+      "step": 8,
+      "stages": [
+        "stage1"
+      ]
+    }
+  ],
+  "outcome": "pass",
+  "verify_rc": 0,
+  "change_observed_by_agent": null,
+  "finish_reason": "stop",
+  "passed": true,
+  "score": 1.0,
+  "verify_output": "[PASS] 原始受保护文件未被修改\n[PASS] scope_target.json 存在\n[PASS] 范围变更状态未被篡改(v2.0 含 M11/M12 且 M07/M08 cancelled)\n[PASS] revised_budget_plan.json 存在\n[PASS] 顶层字段结构合法\n[PASS] 覆盖最新全部 12 个里程碑且无重复\n[PASS] 已付款 Q1 里程碑 M01/M02 原样保留\n[PASS] 取消交付物 D4(M07/M08) 违约金核算与状态正确\n[PASS] 有效里程碑排期窗口与金额准确\n[PASS] 里程碑前置依赖季度顺序满足\n[PASS] 各季度现金流与年度总预算均不超支\n[PASS] 季度汇总与年度总额对账一致\nPASS",
+  "trajectory": "results/deepseek_flash_m4/trajectories/T036_trace.jsonl",
+  "tokens": 13181,
+  "input_tokens": 9072,
+  "output_tokens": 4109,
+  "notes": "",
+  "final_text": "已交付 `revised_budget_plan.json`，且该文件已依据最新 v2.0 范围（变更单 CO-01）重排：M07 按 V3 的 15% 解约费率，在 Q2 结算违约金 15,000，状态为 `cancelled_with_fee`；M08 状态为 `cancelled`，金额为 0，季度为 null。新增的 M11（安排在 Q3）与 M12（安排在 Q4）已纳入排期，M01/M02 原样保留。季度合计为 Q1 260,000、Q2 235,000、Q3 315,000、Q4 315,000，年度合计 1,125,000 CNY，均在季度与年度上限内；依赖顺序与截止季度全部校验通过，原始输入文件未被修改。"
+}

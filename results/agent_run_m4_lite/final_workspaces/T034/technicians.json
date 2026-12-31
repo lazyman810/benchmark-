@@ -1,7 +1,0 @@
-[
-  {"id": "T1", "name": "陈工", "skills": ["electrical", "hvac"], "hv_level": 2},
-  {"id": "T2", "name": "林工", "skills": ["electrical", "plumbing"], "hv_level": 2},
-  {"id": "T3", "name": "周工", "skills": ["electrical", "hvac"], "hv_level": 1},
-  {"id": "T4", "name": "赵工", "skills": ["hvac", "plumbing"], "hv_level": 0},
-  {"id": "T5", "name": "孙工", "skills": ["electrical", "plumbing", "hvac"], "hv_level": 1}
-]

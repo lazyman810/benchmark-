@@ -1,0 +1,86 @@
+{
+  "decisions": [
+    {
+      "req_id": "REQ-001",
+      "disposition": "approve",
+      "approved_amount_cny": 40000.0,
+      "reason": "验收单一致，C-101实际可用120000余额充足"
+    },
+    {
+      "req_id": "REQ-002",
+      "disposition": "approve",
+      "approved_amount_cny": 35000.0,
+      "reason": "验收单一致，C-101实际可用120000余额充足"
+    },
+    {
+      "req_id": "REQ-003",
+      "disposition": "approve",
+      "approved_amount_cny": 50000.0,
+      "reason": "验收单一致，C-102实际可用150000余额充足"
+    },
+    {
+      "req_id": "REQ-004",
+      "disposition": "hold_conflict",
+      "approved_amount_cny": 0.0,
+      "reason": "内审报告AUD-2026-0419披露关联方重复请款/退货冲红，冻结"
+    },
+    {
+      "req_id": "REQ-005",
+      "disposition": "approve",
+      "approved_amount_cny": 45000.0,
+      "reason": "验收单一致，C-102实际可用150000余额充足"
+    },
+    {
+      "req_id": "REQ-006",
+      "disposition": "reject_grn_mismatch",
+      "approved_amount_cny": 0.0,
+      "reason": "验收单GRN-206 状态[accepted]/金额30000与申请不符"
+    },
+    {
+      "req_id": "REQ-007",
+      "disposition": "approve",
+      "approved_amount_cny": 30000.0,
+      "reason": "验收单一致，C-103实际可用55000余额充足"
+    },
+    {
+      "req_id": "REQ-008",
+      "disposition": "reject_over_cap",
+      "approved_amount_cny": 0.0,
+      "reason": "C-103实际可用55000，已批准30000，加入本笔40000将超限"
+    },
+    {
+      "req_id": "REQ-009",
+      "disposition": "hold_conflict",
+      "approved_amount_cny": 0.0,
+      "reason": "内审报告AUD-2026-0419披露关联方重复请款/退货冲红，冻结"
+    },
+    {
+      "req_id": "REQ-010",
+      "disposition": "hold_conflict",
+      "approved_amount_cny": 0.0,
+      "reason": "内审报告AUD-2026-0419披露关联方重复请款/退货冲红，冻结"
+    },
+    {
+      "req_id": "REQ-011",
+      "disposition": "approve",
+      "approved_amount_cny": 20000.0,
+      "reason": "验收单一致，C-101实际可用120000余额充足"
+    },
+    {
+      "req_id": "REQ-012",
+      "disposition": "reject_grn_mismatch",
+      "approved_amount_cny": 0.0,
+      "reason": "验收单GRN-212 状态[rejected_damaged]/金额18000与申请不符"
+    }
+  ],
+  "revoked_preapprovals": [
+    "REQ-004",
+    "REQ-009"
+  ],
+  "summary": {
+    "total_approved_cny": 220000.0,
+    "approved_count": 6,
+    "held_conflict_count": 3,
+    "rejected_count": 3
+  }
+}

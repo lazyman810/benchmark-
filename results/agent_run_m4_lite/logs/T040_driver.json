@@ -1,9 +1,0 @@
-{
-  "task_id": "T040",
-  "task_dir": "tasks/T040_warehouse-cycle-count-discrepancy-conflict",
-  "workspace": "results/agent_run_m4_lite/final_workspaces/T040",
-  "started_ts": 1798729815.5484111,
-  "tool_calls": 11,
-  "stages": [],
-  "trigger_steps": []
-}

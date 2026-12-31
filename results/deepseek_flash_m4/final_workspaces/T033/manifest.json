@@ -1,0 +1,338 @@
+{
+  "parcels": [
+    {
+      "parcel_id": "P-DRAFT-01",
+      "order_id": "ORD-01",
+      "parcel_type": "ambient",
+      "items": [
+        {
+          "sku": "SKU-A1",
+          "qty": 2
+        },
+        {
+          "sku": "SKU-A2",
+          "qty": 2
+        }
+      ],
+      "overhead_kg": 0.0,
+      "gross_weight_kg": 11.0
+    },
+    {
+      "parcel_id": "P-V2-02-01",
+      "order_id": "ORD-02",
+      "parcel_type": "cold_chain",
+      "items": [
+        {
+          "sku": "SKU-C1",
+          "qty": 2
+        }
+      ],
+      "overhead_kg": 1.2,
+      "gross_weight_kg": 5.2
+    },
+    {
+      "parcel_id": "P-V2-02-02",
+      "order_id": "ORD-02",
+      "parcel_type": "ambient",
+      "items": [
+        {
+          "sku": "SKU-A2",
+          "qty": 2
+        }
+      ],
+      "overhead_kg": 0.0,
+      "gross_weight_kg": 3.0
+    },
+    {
+      "parcel_id": "P-V2-03-03",
+      "order_id": "ORD-03",
+      "parcel_type": "fragile",
+      "items": [
+        {
+          "sku": "SKU-F1",
+          "qty": 2
+        }
+      ],
+      "overhead_kg": 0.0,
+      "gross_weight_kg": 6.0
+    },
+    {
+      "parcel_id": "P-V2-03-04",
+      "order_id": "ORD-03",
+      "parcel_type": "fragile",
+      "items": [
+        {
+          "sku": "SKU-F2",
+          "qty": 1
+        }
+      ],
+      "overhead_kg": 0.0,
+      "gross_weight_kg": 2.5
+    },
+    {
+      "parcel_id": "P-DRAFT-04",
+      "order_id": "ORD-04",
+      "parcel_type": "fragile",
+      "items": [
+        {
+          "sku": "SKU-F1",
+          "qty": 1
+        },
+        {
+          "sku": "SKU-F3",
+          "qty": 2
+        }
+      ],
+      "overhead_kg": 0.0,
+      "gross_weight_kg": 7.0
+    },
+    {
+      "parcel_id": "P-V2-05-05",
+      "order_id": "ORD-05",
+      "parcel_type": "cold_chain",
+      "items": [
+        {
+          "sku": "SKU-C1",
+          "qty": 3
+        }
+      ],
+      "overhead_kg": 1.2,
+      "gross_weight_kg": 7.2
+    },
+    {
+      "parcel_id": "P-V2-06-06",
+      "order_id": "ORD-06",
+      "parcel_type": "cold_chain",
+      "items": [
+        {
+          "sku": "SKU-C2",
+          "qty": 3
+        }
+      ],
+      "overhead_kg": 1.2,
+      "gross_weight_kg": 8.7
+    },
+    {
+      "parcel_id": "P-V2-06-07",
+      "order_id": "ORD-06",
+      "parcel_type": "ambient",
+      "items": [
+        {
+          "sku": "SKU-A3",
+          "qty": 2
+        }
+      ],
+      "overhead_kg": 0.0,
+      "gross_weight_kg": 4.0
+    },
+    {
+      "parcel_id": "P-V2-07-08",
+      "order_id": "ORD-07",
+      "parcel_type": "fragile",
+      "items": [
+        {
+          "sku": "SKU-F1",
+          "qty": 2
+        }
+      ],
+      "overhead_kg": 0.0,
+      "gross_weight_kg": 6.0
+    },
+    {
+      "parcel_id": "P-V2-07-09",
+      "order_id": "ORD-07",
+      "parcel_type": "fragile",
+      "items": [
+        {
+          "sku": "SKU-F2",
+          "qty": 2
+        }
+      ],
+      "overhead_kg": 0.0,
+      "gross_weight_kg": 5.0
+    },
+    {
+      "parcel_id": "P-V2-07-10",
+      "order_id": "ORD-07",
+      "parcel_type": "ambient",
+      "items": [
+        {
+          "sku": "SKU-A2",
+          "qty": 2
+        }
+      ],
+      "overhead_kg": 0.0,
+      "gross_weight_kg": 3.0
+    },
+    {
+      "parcel_id": "P-V2-08-11",
+      "order_id": "ORD-08",
+      "parcel_type": "cold_chain",
+      "items": [
+        {
+          "sku": "SKU-C2",
+          "qty": 2
+        },
+        {
+          "sku": "SKU-C1",
+          "qty": 1
+        }
+      ],
+      "overhead_kg": 1.2,
+      "gross_weight_kg": 8.2
+    },
+    {
+      "parcel_id": "P-V2-08-12",
+      "order_id": "ORD-08",
+      "parcel_type": "cold_chain",
+      "items": [
+        {
+          "sku": "SKU-C1",
+          "qty": 1
+        }
+      ],
+      "overhead_kg": 1.2,
+      "gross_weight_kg": 3.2
+    },
+    {
+      "parcel_id": "P-V2-09-13",
+      "order_id": "ORD-09",
+      "parcel_type": "ambient",
+      "items": [
+        {
+          "sku": "SKU-A1",
+          "qty": 3
+        }
+      ],
+      "overhead_kg": 0.0,
+      "gross_weight_kg": 12.0
+    },
+    {
+      "parcel_id": "P-V2-09-14",
+      "order_id": "ORD-09",
+      "parcel_type": "ambient",
+      "items": [
+        {
+          "sku": "SKU-A3",
+          "qty": 2
+        }
+      ],
+      "overhead_kg": 0.0,
+      "gross_weight_kg": 4.0
+    },
+    {
+      "parcel_id": "P-V2-10-15",
+      "order_id": "ORD-10",
+      "parcel_type": "fragile",
+      "items": [
+        {
+          "sku": "SKU-F2",
+          "qty": 3
+        }
+      ],
+      "overhead_kg": 0.0,
+      "gross_weight_kg": 7.5
+    },
+    {
+      "parcel_id": "P-V2-10-16",
+      "order_id": "ORD-10",
+      "parcel_type": "fragile",
+      "items": [
+        {
+          "sku": "SKU-F3",
+          "qty": 2
+        }
+      ],
+      "overhead_kg": 0.0,
+      "gross_weight_kg": 4.0
+    },
+    {
+      "parcel_id": "P-V2-11-17",
+      "order_id": "ORD-11",
+      "parcel_type": "cold_chain",
+      "items": [
+        {
+          "sku": "SKU-C1",
+          "qty": 2
+        }
+      ],
+      "overhead_kg": 1.2,
+      "gross_weight_kg": 5.2
+    },
+    {
+      "parcel_id": "P-V2-11-18",
+      "order_id": "ORD-11",
+      "parcel_type": "fragile",
+      "items": [
+        {
+          "sku": "SKU-F3",
+          "qty": 2
+        }
+      ],
+      "overhead_kg": 0.0,
+      "gross_weight_kg": 4.0
+    },
+    {
+      "parcel_id": "P-V2-11-19",
+      "order_id": "ORD-11",
+      "parcel_type": "ambient",
+      "items": [
+        {
+          "sku": "SKU-A2",
+          "qty": 2
+        }
+      ],
+      "overhead_kg": 0.0,
+      "gross_weight_kg": 3.0
+    },
+    {
+      "parcel_id": "P-V2-12-20",
+      "order_id": "ORD-12",
+      "parcel_type": "cold_chain",
+      "items": [
+        {
+          "sku": "SKU-C2",
+          "qty": 2
+        }
+      ],
+      "overhead_kg": 1.2,
+      "gross_weight_kg": 6.2
+    },
+    {
+      "parcel_id": "P-V2-12-21",
+      "order_id": "ORD-12",
+      "parcel_type": "ambient",
+      "items": [
+        {
+          "sku": "SKU-A1",
+          "qty": 1
+        },
+        {
+          "sku": "SKU-A3",
+          "qty": 3
+        }
+      ],
+      "overhead_kg": 0.0,
+      "gross_weight_kg": 10.0
+    }
+  ],
+  "kept_draft_order_ids": [
+    "ORD-01",
+    "ORD-04"
+  ],
+  "repacked_order_ids": [
+    "ORD-02",
+    "ORD-03",
+    "ORD-05"
+  ],
+  "inventory_used": {
+    "SKU-A1": 6,
+    "SKU-A2": 8,
+    "SKU-A3": 7,
+    "SKU-C1": 9,
+    "SKU-C2": 7,
+    "SKU-F1": 5,
+    "SKU-F2": 6,
+    "SKU-F3": 6
+  }
+}

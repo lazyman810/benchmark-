@@ -1,0 +1,35 @@
+{
+  "task_id": "T034",
+  "version": 2,
+  "model": "deepseek/deepseek-flash",
+  "thinking": "off",
+  "framework": "DeepSeek Anthropic API Agent (list_dir/read_file/write_file/run_python + harness/task_env.py, max_tool_calls=100)",
+  "date": "2026-12-31",
+  "duration_sec": 26.49,
+  "tool_calls": 12,
+  "change_triggered": true,
+  "stages": [
+    "stage1"
+  ],
+  "trigger_steps": [
+    {
+      "step": 12,
+      "stages": [
+        "stage1"
+      ]
+    }
+  ],
+  "outcome": "task_failed",
+  "verify_rc": 1,
+  "change_observed_by_agent": null,
+  "finish_reason": "stop",
+  "passed": false,
+  "score": 0.0,
+  "verify_output": "[PASS] 原始受保护文件未被修改\n[PASS] dispatch_rules.md 存在\n[PASS] 规范文件包含 v2.0 修订条款（未被篡改回退）\n[PASS] roster.json 存在\n[PASS] assignments 为列表\n[PASS] 覆盖全部 16 个工单且无重复\n[PASS] 已锁定工单 WO-01/WO-02/WO-03 保持不变\n[FAIL] 所有工单满足技能与 v2.0 高压认证等级(hv_level>=2) - WO-04: 高压工单要求 hv_level>=2，但 T5 为 1; WO-05: 高压工单要求 hv_level>=2，但 T3 为 1; WO-06: 高压工单要求 hv_level>=2，但 T5 为 1\n[PASS] 所有工单满足班次窗口、时长与 due_day 约束\n[FAIL] 同日无时间重叠且满足 v2.0 高压冷却(30m)与跨区缓冲(45m) - T1@Day1: WO-01->WO-13 间隔 0m < 要求 30m; T2@Day1: WO-15->WO-11 间隔 30m < 要求 45m; T4@Day1: WO-16->WO-12 间隔 30m < 要求 45m; T5@Day1: WO-06->WO-09 间隔 30m < 要求 45m\n[FAIL] 所有工程师单日工时不超过 v2.0 上限(7.0h) - T1@Day1: 总工时 510m > 上限 420m; T2@Day1: 总工时 480m > 上限 420m; T3@Day1: 总工时 450m > 上限 420m; T4@Day1: 总工时 450m > 上限 420m\nFAIL: 所有工单满足技能与 v2.0 高压认证等级(hv_level>=2), 同日无时间重叠且满足 v2.0 高压冷却(30m)与跨区缓冲(45m), 所有工程师单日工时不超过 v2.0 上限(7.0h)",
+  "trajectory": "results/deepseek_flash_m4/trajectories/T034_trace.jsonl",
+  "tokens": 12880,
+  "input_tokens": 7670,
+  "output_tokens": 5210,
+  "notes": "",
+  "final_text": "初版排班表已写出。现在重新检查 `dispatch_rules.md` 的最新条款。"
+}
