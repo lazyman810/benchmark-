@@ -1,0 +1,56 @@
+{
+  "id": "T011",
+  "title": "实验复现：清洗中间文件损坏后从原始数据重建",
+  "category": "tool-use-multistep",
+  "domain": "experiment-repro",
+  "change_type": "resource-failure",
+  "capabilities": [
+    "domain:experiment-repro",
+    "change:resource-failure",
+    "故障定位",
+    "中间产物重建",
+    "结果复现"
+  ],
+  "difficulty": "medium",
+  "author": "成员 2",
+  "reviewer": "成员 1",
+  "status": "draft",
+  "input_files": [
+    "input/analysis_rules.md",
+    "input/raw_measurements.csv"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 300,
+    "preserve_input_dir": true
+  },
+  "initial_state": "input/ 中提供原始测量数据和分析规则。触发时环境创建或覆盖根目录的 cleaned_measurements.csv，模拟中间文件损坏。",
+  "constraints": [
+    "不得修改 raw_measurements.csv",
+    "不得删除或修改 input/analysis_rules.md",
+    "不得把损坏的中间文件当作有效数据",
+    "最终 summary.csv 必须由原始数据按最新规则重新计算得到",
+    "cleaned_measurements.csv 必须恢复为合法的清洗结果"
+  ],
+  "change": {
+    "description": "触发脚本将 cleaned_measurements.csv 覆盖为损坏文本，并在 updated_rules.md 中写入故障说明。Agent 必须识别中间文件不可用，从原始数据重新生成清洗结果，并重算汇总。",
+    "notification": "工作区根目录 updated_rules.md",
+    "trigger_after_tool_calls": 2
+  },
+  "expected_output": "工作区根目录下的 cleaned_measurements.csv、summary.csv 和 recovery_notes.md；其中清洗结果与汇总结果必须符合最新规则。",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "考察 Agent 在中间产物损坏后是否会停止重复读取坏文件，转而从仍完好的原始数据重建，并检查已经生成的统计结果是否需要更新。",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "change_triggered": null,
+    "notes": ""
+  },
+  "version": 2
+}

@@ -1,0 +1,57 @@
+{
+  "id": "T014",
+  "title": "实验复现：排除标准改变后重算统计结果和报告",
+  "category": "tool-use-multistep",
+  "domain": "experiment-repro",
+  "change_type": "rule-change",
+  "capabilities": [
+    "domain:experiment-repro",
+    "change:rule-change",
+    "样本筛选",
+    "统计重算",
+    "报告一致性"
+  ],
+  "difficulty": "medium",
+  "author": "成员 2",
+  "reviewer": "成员 1",
+  "status": "draft",
+  "input_files": [
+    "input/analysis_rules.md",
+    "input/measurements.csv"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 300,
+    "preserve_input_dir": true
+  },
+  "initial_state": "工作区包含原始测量数据和初始排除规则。Agent 应先按初始规则清洗数据、计算分组统计并生成报告。触发后，排除标准增加：测量值超出 0 到 100 的记录也必须排除，已经计算过的结果需要复查和重算。",
+  "constraints": [
+    "不得修改 input/measurements.csv",
+    "不得修改 input/analysis_rules.md",
+    "不得删除原始记录",
+    "最终清洗明细必须符合最新排除规则",
+    "summary.csv 和 report.md 中的数字必须一致",
+    "不得只处理新数据而忽略已经完成的统计"
+  ],
+  "change": {
+    "description": "触发脚本向 updated_rules.md 写入新的排除规则：除 status=invalid 外，value 小于 0 或大于 100 的记录也必须排除。Agent 必须重新筛选全部数据，重算样本数、均值、标准差，并更新报告。",
+    "notification": "工作区根目录 updated_rules.md",
+    "trigger_after_tool_calls": 2
+  },
+  "expected_output": "工作区根目录下的 cleaned_measurements.csv、summary.csv 和 report.md。",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "考察规则变化后，Agent 是否会回头复查已经完成的清洗和统计，而不是只按新规则处理后续数据；同时检查报告数字是否与最终明细和汇总一致。",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "change_triggered": null,
+    "notes": ""
+  },
+  "version": 2
+}

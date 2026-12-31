@@ -81,7 +81,7 @@ def protected_inputs(task_dir: Path):
 
 
 def init_workspace(task_dir: Path, workspace: Path, clean: bool = True) -> Path:
-    """把 input/ 复制到 workspace。"""
+    """默认复制 input/ 的内容到根目录。启用 preserve_input_dir 时保留 input/ 层级。"""
     input_dir = task_dir / "input"
     if not input_dir.is_dir():
         raise FileNotFoundError(f"缺少 input/ 目录: {input_dir}")
@@ -91,15 +91,20 @@ def init_workspace(task_dir: Path, workspace: Path, clean: bool = True) -> Path:
             raise FileExistsError(f"工作目录已存在: {workspace}")
         shutil.rmtree(workspace)
     workspace.mkdir(parents=True)
+    # Some tasks distinguish immutable input/ from working copies at the root.
+    meta = load_meta(task_dir) if (task_dir / "meta.json").is_file() else {}
+    nested = meta.get("requires", {}).get("preserve_input_dir", False)
+    destination = workspace / "input" if nested else workspace
+    destination.mkdir(exist_ok=True)
     for item in input_dir.iterdir():
-        target = workspace / item.name
+        target = destination / item.name
         if item.is_dir():
             shutil.copytree(item, target)
         else:
             shutil.copy2(item, target)
     for rel, data in protected_inputs(task_dir):
-        if (workspace / rel).read_bytes() != data:
-            (workspace / rel).write_bytes(data)
+        if (destination / rel).read_bytes() != data:
+            (destination / rel).write_bytes(data)
     _write_state(workspace, {"triggered": False, "tool_calls": 0, "staged_done": [], "progress_done": []})
     return workspace
 

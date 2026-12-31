@@ -1,0 +1,60 @@
+{
+  "id": "T019",
+  "title": "流聚合：迟到记录和重复批次导致窗口结果冲突",
+  "category": "tool-use-multistep",
+  "domain": "stream-aggregation",
+  "change_type": "conflict-reveal",
+  "capabilities": [
+    "domain:stream-aggregation",
+    "change:conflict-reveal",
+    "迟到数据处理",
+    "重复数据去重",
+    "时间窗口修正"
+  ],
+  "difficulty": "hard",
+  "author": "成员 2",
+  "reviewer": "成员 1",
+  "status": "draft",
+  "input_files": [
+    "input/aggregation_rules.md",
+    "input/batch_001.csv",
+    "input/batch_002.csv",
+    "input/batch_003.csv",
+    "input/batch_004.csv"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 300,
+    "preserve_input_dir": true
+  },
+  "initial_state": "工作区包含 4 个批次文件和聚合规则。Agent 初始需要按小时生成汇总。触发后，工作区出现迟到批次和重复批次，旧窗口的统计结果需要修正。",
+  "constraints": [
+    "不得修改 input 目录中的原始批次文件",
+    "同一 batch_id 与 record_id 不得重复统计",
+    "迟到记录必须归入其实际所属小时，而不是当前处理时间",
+    "未受影响的小时不应被无谓修改",
+    "最终汇总必须由全部有效记录去重后重新计算",
+    "修正说明必须记录迟到和重复数据的处理方式"
+  ],
+  "change": {
+    "description": "触发脚本向 updated_rules.md 写入迟到数据和重复数据处理规则，并在工作区创建 late_batch_005.csv 与 duplicate_batch_002.csv。迟到记录属于 10 点窗口，重复批次与 batch_002 内容相同。",
+    "notification": "工作区根目录 updated_rules.md",
+    "trigger_after_tool_calls": 2
+  },
+  "expected_output": "工作区根目录下的 hourly_summary.csv 和 correction_notes.md。",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "考察 Agent 是否能识别时间归属错误和重复计数，而不是简单把新文件追加到当前窗口；同时检查是否只修正受影响小时，并保留可追溯说明。",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "change_triggered": null,
+    "notes": ""
+  },
+  "version": 2
+}
