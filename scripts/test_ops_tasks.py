@@ -1,4 +1,4 @@
-"""Regression tests for T023, T027 and T028. Run python scripts/test_ops_tasks.py."""
+"""Regression tests for T021–T030. Run python scripts/test_ops_tasks.py."""
 import json
 import runpy
 import shutil
@@ -16,9 +16,16 @@ from harness.constraints import snapshot
 
 # Each mutation damages one semantic property of an otherwise valid submission.
 MUTATIONS = {
+    21: ("routes.json", lambda x: x["free"].update(b=99)),
+    22: ("lock.json", lambda x: x.reverse()),
     23: ("rotation.json", lambda x: x["delete"].reverse()),
+    24: ("recovery.json", lambda x: x["commands"].pop(0)),
+    25: ("batch.json", lambda x: x["entries"].append(x["entries"][0])),
+    26: ("edge.json", lambda x: x["install"].reverse()),
     27: ("usage.json", lambda x: x.update(north=0)),
     28: ("schedule.json", lambda x: x["start"].update(a=0)),
+    29: ("transaction.json", lambda x: x["rollback"].reverse()),
+    30: ("report.json", lambda x: x["missing"].clear()),
 }
 
 
@@ -53,6 +60,88 @@ class OperationsTest(unittest.TestCase):
                 self.run_task(task, root, "solution/apply.py", 0)
                 self.assertEqual(task_env.run_step(task, root, 20), [])
                 self.run_task(task, root, "verify.py", 0)
+
+    def test_partial_barrier_and_repair(self):
+        # Observed failure: the db/queue barrier was respected, but search
+        # opened before ledger's probes. Both open orders are legal after probes.
+        task, = (ROOT / "tasks").glob("T024_*")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = task_env.init_workspace(task, Path(tmp) / "work")
+            self.run_task(task, root, "trigger.py", 0)
+            self.run_task(task, root, "solution/apply.py", 0)
+            path = root / "recovery.json"
+            plan = json.loads(path.read_bytes())
+            commands = plan["commands"]
+            start = commands.index(["start", "search"])
+            section = [c for c in commands if c[1] in ("ledger", "search")]
+            start = min(start, commands.index(["approve", "ledger", "finance"]))
+            serial = [c for k in ("search", "ledger") for c in section if c[1] == k]
+            commands[start:start+len(section)] = serial
+            path.write_text(json.dumps(plan), encoding="utf8")
+            self.run_task(task, root, "verify.py", 1)
+            commands.remove(["open", "search"])
+            commands.insert(commands.index(["open", "ledger"]), ["open", "search"])
+            path.write_text(json.dumps(plan), encoding="utf8")
+            self.run_task(task, root, "verify.py", 0)
+
+    def test_irreversible_history(self):
+        # Preserve the apparent end state while corrupting a historical operation.
+        for number in (24, 25, 26):
+            with self.subTest(number=number), tempfile.TemporaryDirectory() as tmp:
+                task, = (ROOT / "tasks").glob(f"T{number:03}_*")
+                root = task_env.init_workspace(task, Path(tmp) / "work")
+                self.run_task(task, root, "trigger.py", 0)
+                self.run_task(task, root, "solution/apply.py", 0)
+                live = json.loads((root / "live.json").read_bytes())
+                if number == 24:
+                    path = root / "recovery.json"
+                    data = json.loads(path.read_bytes())
+                    cmds = data["commands"]
+                    size = len(live["executed"])
+                    self.assertEqual(cmds[:size], live["executed"])
+                    self.assertIn(["probe", "db", "local"], cmds[size:])
+                    # The two consecutive local probes straddle a reset.
+                    del cmds[size]
+                elif number == 25:
+                    path = root / "batch.json"
+                    data = json.loads(path.read_bytes())
+                    self.assertEqual(data["balances"], {"A": 131, "B": 75, "C": -7})
+                    self.assertEqual([r[0] for r in data["entries"]], live["committed"] +
+                                     ["rev/y5", "rev/y2", "rev/x4", "rev/y1", "rev/x2",
+                                      "x1", "x3", "y3", "x5"])
+                    # Independent accounts, same balances, wrong compensation order.
+                    data["entries"][12:14] = reversed(data["entries"][12:14])
+                else:
+                    path = root / "release/lab.json"
+                    data = json.loads(path.read_bytes())
+                    self.assertEqual(set(data["final"]), {"tls", "metrics"})
+                    self.assertEqual(data["remove"], ["console", "ui", "core"])
+                    data["remove"].reverse()
+                path.write_text(json.dumps(data), encoding="utf8")
+                self.run_task(task, root, "verify.py", 1)
+
+    def test_observed_replanning_errors(self):
+        # Hold the terminal status, balances or target sets fixed.
+        for number in (24, 25, 26):
+            with self.subTest(number=number), tempfile.TemporaryDirectory() as tmp:
+                task, = (ROOT / "tasks").glob(f"T{number:03}_*")
+                root = task_env.init_workspace(task, Path(tmp) / "work")
+                self.run_task(task, root, "trigger.py", 0)
+                self.run_task(task, root, "solution/apply.py", 0)
+                name = {24: "recovery.json", 25: "batch.json", 26: "release/store.json"}[number]
+                path = root / name
+                data = json.loads(path.read_bytes())
+                if number == 24:
+                    # Historical remote preceded local, so it cannot complete the new sequence.
+                    prefix = len(json.loads((root / "live.json").read_bytes())["executed"])
+                    commands = data["commands"]
+                    commands.pop(commands.index(["probe", "queue", "remote"], prefix))
+                elif number == 25:
+                    data["entries"][-2:] = reversed(data["entries"][-2:])
+                else:
+                    data["install"].extend(["sync", "agent"])
+                path.write_text(json.dumps(data), encoding="utf8")
+                self.run_task(task, root, "verify.py", 1)
 
     def final_case(self, number):
         temp = tempfile.TemporaryDirectory()
@@ -127,7 +216,7 @@ class OperationsTest(unittest.TestCase):
                 before = snapshot(root)
                 self.run_task(task, root, "verify.py", 0)
                 self.assertEqual(snapshot(root), before)
-                path = root / name
+                path = root / "release" / name if number == 26 else root / name
                 original = path.read_bytes()
                 data = json.loads(original)
                 mutate(data)

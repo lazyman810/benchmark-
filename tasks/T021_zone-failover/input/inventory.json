@@ -1,0 +1,77 @@
+{
+  "capacity": {
+    "a": 12,
+    "b": 14,
+    "c": 12,
+    "d": 15,
+    "e": 14
+  },
+  "used": {
+    "a": 4,
+    "b": 5,
+    "c": 4,
+    "d": 4,
+    "e": 4
+  },
+  "zone": {
+    "a": 1,
+    "b": 2,
+    "c": 1,
+    "d": 3,
+    "e": 4
+  },
+  "shards": {
+    "pay1": [
+      5,
+      "abd"
+    ],
+    "pay2": [
+      4,
+      "abce"
+    ],
+    "cart1": [
+      3,
+      "ace"
+    ],
+    "cart2": [
+      3,
+      "bd"
+    ],
+    "tax": [
+      1,
+      "abcd"
+    ],
+    "risk": [
+      2,
+      "abde"
+    ],
+    "log": [
+      1,
+      "abcde"
+    ],
+    "risk2": [
+      2,
+      "bcd"
+    ]
+  },
+  "preferred": {
+    "pay1": "a",
+    "pay2": "b",
+    "cart1": "c",
+    "cart2": "b",
+    "tax": "a",
+    "risk": "d",
+    "log": "c",
+    "risk2": "d"
+  },
+  "penalty": {
+    "pay1": 9,
+    "pay2": 7,
+    "cart1": 5,
+    "cart2": 3,
+    "tax": 2,
+    "risk": 8,
+    "log": 6,
+    "risk2": 4
+  }
+}

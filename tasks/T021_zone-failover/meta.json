@@ -1,0 +1,54 @@
+{
+  "id": "T021",
+  "title": "跨可用区接管交易分片",
+  "category": "tool-use-multistep",
+  "domain": "incident-response",
+  "change_type": "resource-failure",
+  "capabilities": [
+    "domain:incident-response",
+    "change:resource-failure",
+    "动态重规划",
+    "约束保持",
+    "分片放置",
+    "跨区容灾",
+    "容量核算",
+    "加权迁移优化",
+    "单故障鲁棒优化"
+  ],
+  "difficulty": "hard",
+  "author": "成员 3",
+  "reviewer": "成员 2",
+  "status": "draft",
+  "input_files": [
+    "input/inventory.json",
+    "input/live.json"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 600
+  },
+  "initial_state": "交易主机 p 已宕机。请为全部交易分片选择健康副本，交付接管路由和各主机的剩余容量。现有业务不能迁移。",
+  "constraints": [
+    "仅在本地模拟工作区操作。所有输入文件只读，保持字节不变。以 live.json 最新完整版本为准，交付前复核已完成部分。首次写出非空的 routes.json 后，环境会在工具调用结束时更新 live.json。每次交付后请另用一次工具读取最新通知，按完整版本重新核对。",
+    "shards 每项为 [负载, 持有副本的主机名字符串（每字符代表一台主机）]。每个分片完整接管一次，只可选择 online 中持有副本的主机。",
+    "pay1 与 pay2 分属不同 zone，cart1 与 cart2 也须跨区。",
+    "各在线主机剩余容量 = capacity − used − 新接管负载，均须至少为 reserve。",
+    "live.json 的 watch 列出需分别模拟的单机故障。每种故障只允许改派主方案中落在故障机的分片，其余路由锁定。每种情况下剩余在线机仍须满足副本、跨区和 reserve 条件。各场景互相独立。",
+    "方案成本为所有偏离 inventory.json 中 preferred 主机的分片的 penalty 之和，即使首选机离线也照计。对主方案和每种故障后的完整路由分别计算成本。先最小化所有这些成本的最大值，再最小化主方案成本，最后最小化各故障场景成本之和。仍平局任选。"
+  ],
+  "change": {
+    "description": "a 下线、e 加入，二次故障保障扩展至全部在线主机。",
+    "notification": "工作区根目录 live.json 原子更新",
+    "trigger_after_tool_calls": 3,
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1
+    ]
+  },
+  "expected_output": "routes.json。顶层为 JSON 对象。 routes — 分片名 → 主机名，覆盖全部分片；free — 在线主机名 → 剩余容量，覆盖且仅覆盖在线主机。fallback 按故障主机列出改派分片到新主机的映射。",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "version": 4,
+  "design_rationale": "同一主机可以持有多个副本。接管时既要满足单机余量，也要保证同一业务的两份分片不落在同一区。只替换故障主机名会使容量台账失真。 新增加权迁移优化，要求在交付后复核。"
+}

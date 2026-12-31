@@ -1,0 +1,38 @@
+{
+  "products": {
+    "store": [
+      "agent"
+    ],
+    "lab": [
+      "console"
+    ]
+  },
+  "invalidate": {
+    "store": [
+      "core"
+    ]
+  },
+  "applied": [
+    [
+      "store",
+      "install",
+      "cache"
+    ],
+    [
+      "store",
+      "install",
+      "sync"
+    ],
+    [
+      "lab",
+      "install",
+      "core"
+    ],
+    [
+      "lab",
+      "remove",
+      "metrics"
+    ]
+  ],
+  "restore": []
+}

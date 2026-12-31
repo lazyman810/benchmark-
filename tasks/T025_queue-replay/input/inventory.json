@@ -1,0 +1,17 @@
+{
+  "checkpoint": {
+    "orders": 2,
+    "refund": 1
+  },
+  "balances": {
+    "A": 126,
+    "B": 70,
+    "C": 20
+  },
+  "posted": [
+    "x1",
+    "x2",
+    "y1",
+    "x4"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "approval": [
+    "queue",
+    "search"
+  ],
+  "probes": [
+    "remote",
+    "local"
+  ],
+  "barriers": [
+    [
+      "db",
+      "queue"
+    ]
+  ],
+  "executed": [
+    [
+      "approve",
+      "db",
+      "dba"
+    ],
+    [
+      "start",
+      "db"
+    ],
+    [
+      "probe",
+      "db",
+      "local"
+    ]
+  ],
+  "reset": []
+}

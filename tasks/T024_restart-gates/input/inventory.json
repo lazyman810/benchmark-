@@ -1,0 +1,32 @@
+{
+  "deps": {
+    "dns": [],
+    "db": [
+      "dns"
+    ],
+    "queue": [
+      "dns"
+    ],
+    "ledger": [
+      "db",
+      "queue"
+    ],
+    "search": [
+      "db"
+    ],
+    "gateway": [
+      "ledger",
+      "search"
+    ]
+  },
+  "healthy": [
+    "dns"
+  ],
+  "owner": {
+    "db": "dba",
+    "queue": "infra",
+    "ledger": "finance",
+    "search": "infra",
+    "gateway": "edge"
+  }
+}
