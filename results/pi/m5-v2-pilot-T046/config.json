@@ -12,11 +12,11 @@
     "T050"
   ],
   "task_dirs": {
-    "T046": "member5/T046_advisory-locale-pivot",
-    "T047": "member5/T047_access-grant-constraints",
-    "T048": "member5/T048_release-scope-rollback",
-    "T049": "member5/T049_source-revision-conflict",
-    "T050": "member5/T050_payment-integrity-exceptions"
+    "T046": "tasks/T046_advisory-locale-pivot",
+    "T047": "tasks/T047_access-grant-constraints",
+    "T048": "tasks/T048_release-scope-rollback",
+    "T049": "tasks/T049_source-revision-conflict",
+    "T050": "tasks/T050_payment-integrity-exceptions"
   },
   "specs": {
     "T046": {

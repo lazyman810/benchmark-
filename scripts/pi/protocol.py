@@ -14,7 +14,7 @@ LEGACY = {"tools/alias_service.py": ".alias_state", "tools/case_service.py": ".c
 
 
 def discover(roots=None, ids=None):
-    roots = roots or [ROOT/"tasks", *sorted(ROOT.glob("member[1-5]"))]
+    roots = roots or [ROOT/"tasks"]
     found = {}
     for root in roots:
         if not root.is_dir():

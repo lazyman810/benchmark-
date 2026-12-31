@@ -6,7 +6,7 @@ from functools import lru_cache
 from pathlib import Path
 import unittest
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1] / "tasks"
 
 
 def data(n, rel):

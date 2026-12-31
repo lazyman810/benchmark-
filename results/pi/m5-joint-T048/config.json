@@ -12,11 +12,11 @@
     "T044"
   ],
   "task_dirs": {
-    "T048": "member5/T048_release-scope-rollback",
-    "T043": "member5/T043_expense-policy-revision",
-    "T050": "member5/T050_payment-integrity-exceptions",
-    "T045": "member5/T045_module-rename-retarget",
-    "T044": "member5/T044_license-header-revision"
+    "T048": "tasks/T048_release-scope-rollback",
+    "T043": "tasks/T043_expense-policy-revision",
+    "T050": "tasks/T050_payment-integrity-exceptions",
+    "T045": "tasks/T045_module-rename-retarget",
+    "T044": "tasks/T044_license-header-revision"
   },
   "specs": {
     "T048": {

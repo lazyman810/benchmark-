@@ -12,11 +12,11 @@
     "T049"
   ],
   "task_dirs": {
-    "T047": "member5/T047_access-grant-constraints",
-    "T042": "member5/T042_locale-fallback-sync",
-    "T041": "member5/T041_release-mirror-fallback",
-    "T046": "member5/T046_advisory-locale-pivot",
-    "T049": "member5/T049_source-revision-conflict"
+    "T047": "tasks/T047_access-grant-constraints",
+    "T042": "tasks/T042_locale-fallback-sync",
+    "T041": "tasks/T041_release-mirror-fallback",
+    "T046": "tasks/T046_advisory-locale-pivot",
+    "T049": "tasks/T049_source-revision-conflict"
   },
   "specs": {
     "T047": {

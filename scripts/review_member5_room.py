@@ -121,7 +121,7 @@ def evaluate():
                               limit=cfg["max_tools"], unused_calls=cfg["max_tools"]-raw["tool_calls"],
                               timeout_sec=timeout, unused_sec=round(max(0, timeout-raw["duration_sec"]), 2),
                               baseline=(run / "baseline" / f"{tid}_baseline.json").relative_to(ROOT).as_posix())
-                live = ROOT / "member5" / task.name
+                live = ROOT / "tasks" / task.name
                 record["current"] = load(live / "meta.json")["version"] == m["version"]
                 if name == "initial":
                     initial.append(record)

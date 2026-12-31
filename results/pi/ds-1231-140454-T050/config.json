@@ -8,7 +8,7 @@
     "T050"
   ],
   "task_dirs": {
-    "T050": "member5/T050_payment-integrity-exceptions"
+    "T050": "tasks/T050_payment-integrity-exceptions"
   },
   "specs": {
     "T050": {

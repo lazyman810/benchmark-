@@ -92,7 +92,7 @@ class Member5Test(unittest.TestCase):
     def test_reject_regressions(self):
         for n in range(41, 51):
             with self.subTest(task=n), tempfile.TemporaryDirectory() as tmp:
-                task, = Path(__file__).resolve().parent.glob(f"T0{n}_*")
+                task, = (ROOT / "tasks").glob(f"T0{n}_*")
                 ws = task_env.init_workspace(task, Path(tmp)/"work")
                 exercise_changes(task, ws, task_env.load_meta(task)["change"])
                 subprocess.run([sys.executable, str(task/"solution/apply.py"), "--workspace", str(ws)],

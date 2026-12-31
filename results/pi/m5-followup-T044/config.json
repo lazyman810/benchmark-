@@ -9,8 +9,8 @@
     "T049"
   ],
   "task_dirs": {
-    "T044": "member5/T044_license-header-revision",
-    "T049": "member5/T049_source-revision-conflict"
+    "T044": "tasks/T044_license-header-revision",
+    "T049": "tasks/T049_source-revision-conflict"
   },
   "specs": {
     "T044": {

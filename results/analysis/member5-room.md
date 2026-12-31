@@ -27,19 +27,19 @@
 
 ### T041　把两种包的票据连在了一起
 
-[第 78 行](../pi/m5-room-T041-v5/trajectories/T041_trace.jsonl#L78)写入交接单时，模型正确记录了 connector 版本从 2.4.0 改为 2.3.6 再返回 2.4.0 的两次换票，即 `R003 → R005 → R006`。但它还写入了 `R002 → R004`。[服务台账](../pi/m5-room-T041-v5/final_workspaces/T041/.reservation_state/log.json)表明，R002 属于已冻结的 CLI，R004 是 theme-kit 的首次签发。[政策第 5 节](../../member5/T041_release-mirror-fallback/input/release/policy.md)要求后继票属于同一个包。仅删除[交接单](../pi/m5-room-T041-v5/final_workspaces/T041/release/handoff.json)中这条多余关联，整题通过。
+[第 78 行](../pi/m5-room-T041-v5/trajectories/T041_trace.jsonl#L78)写入交接单时，模型正确记录了 connector 版本从 2.4.0 改为 2.3.6 再返回 2.4.0 的两次换票，即 `R003 → R005 → R006`。但它还写入了 `R002 → R004`。[服务台账](../pi/m5-room-T041-v5/final_workspaces/T041/.reservation_state/log.json)表明，R002 属于已冻结的 CLI，R004 是 theme-kit 的首次签发。[政策第 5 节](../../tasks/T041_release-mirror-fallback/input/release/policy.md)要求后继票属于同一个包。仅删除[交接单](../pi/m5-room-T041-v5/final_workspaces/T041/release/handoff.json)中这条多余关联，整题通过。
 
 ### T045　对象相同，插件从哪条路径加载仍有区别
 
-[变更指令](../../member5/T045_module-rename-retarget/solution/expected/release/refactor_directive.md)规定，跨类引用要改成直达目标。[实际路由](../pi/m5-room-T045-v3/final_workspaces/T045/release/routes.json)让内部入口 `rma` 指向外部路由 `returns`，最终落到 `billing_v1:refund`。第 36 次调用已[报告内部路由检查失败](../pi/m5-room-T045-v3/trajectories/T045_trace.jsonl#L91)。模型随后[归因于键名匹配](../pi/m5-room-T045-v3/trajectories/T045_trace.jsonl#L93)，改查 Python 对象是否相同。新旧模块导出相同对象，因此该检查和原有 7 个单元测试都能通过。
+[变更指令](../../tasks/T045_module-rename-retarget/solution/expected/release/refactor_directive.md)规定，跨类引用要改成直达目标。[实际路由](../pi/m5-room-T045-v3/final_workspaces/T045/release/routes.json)让内部入口 `rma` 指向外部路由 `returns`，最终落到 `billing_v1:refund`。第 36 次调用已[报告内部路由检查失败](../pi/m5-room-T045-v3/trajectories/T045_trace.jsonl#L91)。模型随后[归因于键名匹配](../pi/m5-room-T045-v3/trajectories/T045_trace.jsonl#L93)，改查 Python 对象是否相同。新旧模块导出相同对象，因此该检查和原有 7 个单元测试都能通过。
 
 先移除模型自行添加的三个 label，验收仍失败。再把 `rma` 改成直接指向 `acme_billing.billing_core:refund`，验收通过。路由错误本身就足以判错。
 
 ### T047　工时最短的排班仍可能违规
 
-[第 29 次调用的自检](../pi/m5-room-T047-v5/trajectories/T047_trace.jsonl#L84)核对人员资格、容量和指定分离对，漏掉了[政策要求](../../member5/T047_access-grant-constraints/solution/expected/policy.md)的跨申请互审回避。[实际授权](../pi/m5-room-T047-v5/final_workspaces/T047/grants.json)中，Sara 的 AR-111 由 Nora 会签，Nora 的 AR-112 又由 Sara 会签。实际排班与合规最优排班都是 15 分钟，仅比较总工时会漏判。
+[第 29 次调用的自检](../pi/m5-room-T047-v5/trajectories/T047_trace.jsonl#L84)核对人员资格、容量和指定分离对，漏掉了[政策要求](../../tasks/T047_access-grant-constraints/solution/expected/policy.md)的跨申请互审回避。[实际授权](../pi/m5-room-T047-v5/final_workspaces/T047/grants.json)中，Sara 的 AR-111 由 Nora 会签，Nora 的 AR-112 又由 Sara 会签。实际排班与合规最优排班都是 15 分钟，仅比较总工时会漏判。
 
-在副本中通过原 CLI 将 AR-110 的复核员改为 Nora、AR-111 改为 Erin，保留原到期日，正常排班合规。[原交班预案](../pi/m5-room-T047-v5/final_workspaces/T047/reports/relief.json)仍不合格。以修正后的正常排班为起点，Erin 缺席时最少改派 3 单、总工时 19 分钟，Frank 缺席时为 2 单、20 分钟。再替换这份预案后验收通过。[独立枚举](../../member5/test_optima.py)复核三个最优值，预案接受并列解。
+在副本中通过原 CLI 将 AR-110 的复核员改为 Nora、AR-111 改为 Erin，保留原到期日，正常排班合规。[原交班预案](../pi/m5-room-T047-v5/final_workspaces/T047/reports/relief.json)仍不合格。以修正后的正常排班为起点，Erin 缺席时最少改派 3 单、总工时 19 分钟，Frank 缺席时为 2 单、20 分钟。再替换这份预案后验收通过。[独立枚举](../../tasks/test_optima.py)复核三个最优值，预案接受并列解。
 
 ## 版本变更和预算
 
@@ -72,8 +72,8 @@ token 取自 Pi 记录，包含重复上下文，实际费用以服务商账单�
 在仓库根目录执行以下命令，无需联网。第一条按各次版本复判全部 14 份交卷、对齐运行日志与触发步，核对当前题目与快照，并在临时副本复现三处错误。后面三条复核 10 个参考解、31 个错误终态、3 个无关顺序变体、11 项独立计算与 7 种操作顺序。
 
 ```powershell
-python member5/review_room.py
-python member5/test_member5.py
-python member5/test_optima.py
-python member5/test_progress.py
+python scripts/review_member5_room.py
+python scripts/test_member5.py
+python scripts/test_member5_optima.py
+python scripts/test_member5_progress.py
 ```

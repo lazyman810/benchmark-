@@ -8,7 +8,7 @@
     "T045"
   ],
   "task_dirs": {
-    "T045": "member5/T045_module-rename-retarget"
+    "T045": "tasks/T045_module-rename-retarget"
   },
   "specs": {
     "T045": {

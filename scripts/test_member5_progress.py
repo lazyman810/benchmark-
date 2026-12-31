@@ -16,7 +16,7 @@ class Progress(unittest.TestCase):
     def start(self, number):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
-        self.task, = (ROOT / "member5").glob(f"T0{number}_*")
+        self.task, = (ROOT / "tasks").glob(f"T0{number}_*")
         self.ws = task_env.init_workspace(self.task, Path(temp.name) / "work")
         self.n = 0
         self.tick()

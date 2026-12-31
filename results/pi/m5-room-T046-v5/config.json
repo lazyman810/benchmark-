@@ -8,7 +8,7 @@
     "T046"
   ],
   "task_dirs": {
-    "T046": "member5/T046_advisory-locale-pivot"
+    "T046": "tasks/T046_advisory-locale-pivot"
   },
   "specs": {
     "T046": {

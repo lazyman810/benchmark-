@@ -8,7 +8,7 @@
     "T043"
   ],
   "task_dirs": {
-    "T043": "member5/T043_expense-policy-revision"
+    "T043": "tasks/T043_expense-policy-revision"
   },
   "specs": {
     "T043": {

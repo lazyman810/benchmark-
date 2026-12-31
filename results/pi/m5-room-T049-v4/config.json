@@ -8,7 +8,7 @@
     "T049"
   ],
   "task_dirs": {
-    "T049": "member5/T049_source-revision-conflict"
+    "T049": "tasks/T049_source-revision-conflict"
   },
   "specs": {
     "T049": {

@@ -8,7 +8,7 @@
     "T044"
   ],
   "task_dirs": {
-    "T044": "member5/T044_license-header-revision"
+    "T044": "tasks/T044_license-header-revision"
   },
   "specs": {
     "T044": {

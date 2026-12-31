@@ -59,8 +59,8 @@ v2 原定第 5、9 次调用更新，模型在 4 次调用内完成旧目标，�
 
 ```powershell
 python scripts/validate.py T041 T042 T043 T044 T045 T046 T047 T048 T049 T050
-python member5/test_member5.py
-python member5/review_pilot.py
+python scripts/test_member5.py
+python scripts/review_member5_pilot.py
 ```
 
 本轮只覆盖三个领域，每题一次。固定调用次数的题仍可能遇到更短路径。工具调用增加能够说明本轮交互较多，无法单独证明任务更难。未经独立审核的试跑结果应与全组正式数据分列。

@@ -8,7 +8,7 @@
     "T042"
   ],
   "task_dirs": {
-    "T042": "member5/T042_locale-fallback-sync"
+    "T042": "tasks/T042_locale-fallback-sync"
   },
   "specs": {
     "T042": {

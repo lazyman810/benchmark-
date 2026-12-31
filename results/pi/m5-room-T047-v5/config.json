@@ -8,7 +8,7 @@
     "T047"
   ],
   "task_dirs": {
-    "T047": "member5/T047_access-grant-constraints"
+    "T047": "tasks/T047_access-grant-constraints"
   },
   "specs": {
     "T047": {

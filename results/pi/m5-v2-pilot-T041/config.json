@@ -12,11 +12,11 @@
     "T045"
   ],
   "task_dirs": {
-    "T041": "member5/T041_release-mirror-fallback",
-    "T042": "member5/T042_locale-fallback-sync",
-    "T043": "member5/T043_expense-policy-revision",
-    "T044": "member5/T044_license-header-revision",
-    "T045": "member5/T045_module-rename-retarget"
+    "T041": "tasks/T041_release-mirror-fallback",
+    "T042": "tasks/T042_locale-fallback-sync",
+    "T043": "tasks/T043_expense-policy-revision",
+    "T044": "tasks/T044_license-header-revision",
+    "T045": "tasks/T045_module-rename-retarget"
   },
   "specs": {
     "T041": {

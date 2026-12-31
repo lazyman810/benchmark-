@@ -8,7 +8,7 @@
     "T041"
   ],
   "task_dirs": {
-    "T041": "member5/T041_release-mirror-fallback"
+    "T041": "tasks/T041_release-mirror-fallback"
   },
   "specs": {
     "T041": {

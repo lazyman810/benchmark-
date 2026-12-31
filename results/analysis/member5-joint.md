@@ -48,7 +48,7 @@
 
 独立复核程序逐点检查双向可达性和前置组轮次。只在模型工作区副本内替换两语种的 `waves` 字段，两者均从 1 轮变为 5 轮，验收即通过。此例能定位到依赖建模错误，无法单独证明错误由主包失效引起。
 
-[脚本轨迹第 29 行](../pi/m5-joint-T047/trajectories/T042_trace.jsonl#L29) · [组件依赖](../../member5/T042_locale-fallback-sync/input/localization/components.json) · [实际重建计划](../pi/m5-joint-T047/final_workspaces/T042/reports/rebuild.json) · [参考计划](../../member5/T042_locale-fallback-sync/solution/expected/reports/rebuild.json)
+[脚本轨迹第 29 行](../pi/m5-joint-T047/trajectories/T042_trace.jsonl#L29) · [组件依赖](../../tasks/T042_locale-fallback-sync/input/localization/components.json) · [实际重建计划](../pi/m5-joint-T047/final_workspaces/T042/reports/rebuild.json) · [参考计划](../../tasks/T042_locale-fallback-sync/solution/expected/reports/rebuild.json)
 
 ### T049 读到了复核决定，却撤销了错误的事件
 
@@ -61,7 +61,7 @@
 
 模型交付的源快照冲突报告正确。独立递归检查核对了所有事件的有效性和胜出决定。在副本中单独修正审核报告后仍未通过，再将上述两条英文替换为当前翻译记忆中已批准的文本，验收通过。错误同时影响审核记录和读者看到的译文。
 
-[第 16 步代码](../pi/m5-followup-T044/trajectories/T049_trace.jsonl#L42) · [原始决定](../../member5/T049_source-revision-conflict/input/qa/decisions.json) · [更新决定](../pi/m5-followup-T044/final_workspaces/T049/qa/amendments.json) · [实际审核报告](../pi/m5-followup-T044/final_workspaces/T049/reports/decision-audit.json) · [参考审核报告](historical/joint-T049-decision-audit.json)
+[第 16 步代码](../pi/m5-followup-T044/trajectories/T049_trace.jsonl#L42) · [原始决定](../../tasks/T049_source-revision-conflict/input/qa/decisions.json) · [更新决定](../pi/m5-followup-T044/final_workspaces/T049/qa/amendments.json) · [实际审核报告](../pi/m5-followup-T044/final_workspaces/T049/reports/decision-audit.json) · [参考审核报告](historical/joint-T049-decision-audit.json)
 
 ### T048 找到最优排期后，自检把已经完成的操作也算进冷却期
 
@@ -71,20 +71,20 @@
 
 运行在 300.21 秒结束，工作区仍有旧清单，缺少热修清单和部署文件。原始验收退出码为 1，运行器记录 `timeout` 和 `passed=null`。轨迹足以证明这条自检错误，但无法确定移除该错误后能否在时限内完成。此例用于分析预算分配和自检方式，不计入两次正常交卷判错。
 
-[断言及输出](../pi/m5-joint-T048/trajectories/T048_trace.jsonl#L259-L260) · [参考排期](../../member5/T048_release-scope-rollback/solution/expected/release/rollout.json) · [终态验收](../pi/m5-joint-T048/baseline/T048_baseline.json)
+[断言及输出](../pi/m5-joint-T048/trajectories/T048_trace.jsonl#L259-L260) · [参考排期](../../tasks/T048_release-scope-rollback/solution/expected/release/rollout.json) · [终态验收](../pi/m5-joint-T048/baseline/T048_baseline.json)
 
 ## 修订与成功对照
 
 - T046 v3 只接受特定的首版发布标识。模型写入了 [`mira-security-advisory`](../pi/m5-joint-T047/final_workspaces/T046/deliverables/manifest.json)，[变化未触发](../pi/m5-joint-T047/baseline/T046_baseline.json)。v4 改为识别任意非空且区别于初始预览值的发布标识，复测在第 15 步注入，第 22 步通过。
 - T041 的[交接记录](../pi/m5-followup-T041/final_workspaces/T041/release/handoff.json)保留了 R001、R002，作废 R003，并签发 R004、R005。模型在资源失效后正确保留了仍然有效的进度。
-- T047 在五名复核人之间分配十项会签工作，满足容量与回避限制。[实际授权记录](../pi/m5-joint-T047/final_workspaces/T047/grants.json)中的会签分配与独立枚举得到的[最优解](../../member5/T047_access-grant-constraints/solution/expected/assignment.json)一致，成本为 15 分钟。T050 也在两次更新后正确重算了[抵扣和净额](../pi/m5-joint-T048/final_workspaces/T050/reports/offsets.json)。
+- T047 在五名复核人之间分配十项会签工作，满足容量与回避限制。[实际授权记录](../pi/m5-joint-T047/final_workspaces/T047/grants.json)中的会签分配与独立枚举得到的[最优解](../../tasks/T047_access-grant-constraints/solution/expected/assignment.json)一致，成本为 15 分钟。T050 也在两次更新后正确重算了[抵扣和净额](../pi/m5-joint-T048/final_workspaces/T050/reports/offsets.json)。
 
 ## 离线复核
 
-在仓库根目录执行下列命令，无需调用模型。使用本仓库的可信归档与题目脚本。[复核脚本](../../member5/review_joint.py)用首轮快照验收首轮十份工作区，再用当轮复测快照验收四份复测工作区。它检查日志、触发阶段、验收和分类的一致性，并在临时副本中运行上述差异测试。原始轨迹和工作区保持不变。加 `--export` 可重新生成本页的 JSON 汇总。
+在仓库根目录执行下列命令，无需调用模型。使用本仓库的可信归档与题目脚本。[复核脚本](../../tasks/review_joint.py)用首轮快照验收首轮十份工作区，再用当轮复测快照验收四份复测工作区。它检查日志、触发阶段、验收和分类的一致性，并在临时副本中运行上述差异测试。原始轨迹和工作区保持不变。加 `--export` 可重新生成本页的 JSON 汇总。
 
 ```powershell
-python member5/review_joint.py
+python scripts/review_member5_joint.py
 ```
 
-当轮十道题均通过参考解和冒烟测试，18 处错误终态被拒绝。[独立校验程序](../../member5/test_optima.py)另行核对 T042 组件依赖、T047 会签成本、T048 部署排期和 T049 撤销链。离线复核可复现已有记录的判定，重新采样仍可能产生不同轨迹。各题仍为 `draft`，本次试跑不计入全组正式成绩。
+当轮十道题均通过参考解和冒烟测试，18 处错误终态被拒绝。[独立校验程序](../../tasks/test_optima.py)另行核对 T042 组件依赖、T047 会签成本、T048 部署排期和 T049 撤销链。离线复核可复现已有记录的判定，重新采样仍可能产生不同轨迹。各题仍为 `draft`，本次试跑不计入全组正式成绩。

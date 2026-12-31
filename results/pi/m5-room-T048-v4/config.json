@@ -8,7 +8,7 @@
     "T048"
   ],
   "task_dirs": {
-    "T048": "member5/T048_release-scope-rollback"
+    "T048": "tasks/T048_release-scope-rollback"
   },
   "specs": {
     "T048": {

@@ -2,7 +2,7 @@
 """仓库结构与题目元数据自检（动态重规划方向）。
 
 用法：
-    python scripts/validate.py              # 检查 tasks/ 和成员目录的正式题目
+    python scripts/validate.py              # 检查 tasks/ 目录的正式题目
     python scripts/validate.py T001 T002    # 只检查指定题目
     python scripts/validate.py --require-50 # 额外检查 50 题完整性（编号、领域、变化类型矩阵）
     python scripts/validate.py --json       # 输出 JSON 汇总
@@ -325,9 +325,6 @@ def main() -> int:
         p for p in TASKS_DIR.iterdir()
         if p.is_dir() and not p.name.startswith("_") and p.name != "schema" and not p.name.startswith(".")
     )
-
-    for member in sorted(ROOT.glob("member[1-5]")):
-        task_dirs.extend(sorted(d for d in member.glob("T*_*") if d.is_dir()))
 
     if args.ids:
         wanted = set(args.ids)
