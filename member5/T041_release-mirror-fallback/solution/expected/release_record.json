@@ -1,0 +1,9 @@
+{
+  "index_id": "stable-2026-12-30-02",
+  "releases": {
+    "@acme/cli": "2.4.0",
+    "@acme/connector": "2.3.6",
+    "@acme/core": "2.4.0",
+    "@acme/theme-kit": "2.4.1"
+  }
+}

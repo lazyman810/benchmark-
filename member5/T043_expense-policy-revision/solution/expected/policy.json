@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "effective_from": "2026-12-31T09:00:00+08:00",
+  "currency": "CNY",
+  "title": "Employee expense reimbursement approval policy (revised)",
+  "supersedes": 1,
+  "rules": [
+    {"max_amount": 200, "required_roles": ["manager"]},
+    {"max_amount": 800, "required_roles": ["director"]},
+    {"max_amount": null, "required_roles": ["director", "vp"]}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "eyebrow": "セキュリティ情報",
+  "title": "Mira {product} の重要なアップデート",
+  "summary": "{identity_provider} を使用しているアカウントに影響する可能性があるサインインの問題を修正しました。",
+  "action_required": "{deadline} までにバージョン {version} をインストールしてください。",
+  "steps": "設定を開き、「ソフトウェア アップデート」を選択して「インストール」を選びます。",
+  "if_stuck": "サインインできない場合は、設定 > セキュリティ で Mira のセッションをクリアしてください。",
+  "no_data_loss": "このアップデートによるノートと添付ファイルへの影響はありません。",
+  "help": "Need help? Contact {support_channel} and mention reference {reference}."
+}

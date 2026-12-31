@@ -1,0 +1,66 @@
+{
+  "id": "T048",
+  "title": "Atlas 发布冻结约束新增：回退 1.9.0 扩围并交付最小安全热修",
+  "category": "software-dev",
+  "domain": "repo-maintenance",
+  "change_type": "constraint-add",
+  "capabilities": [
+    "domain:repo-maintenance",
+    "change:constraint-add",
+    "多包版本与依赖 pin 一致性维护",
+    "发布范围变更后的回溯与过期产物清理",
+    "变更日志与发布清单对账",
+    "约束保持与不可逆操作审慎执行"
+  ],
+  "difficulty": "hard",
+  "author": "成员5",
+  "reviewer": "成员4（待交叉审核）",
+  "status": "draft",
+  "input_files": [
+    "input/release/request.md",
+    "input/CHANGELOG.md",
+    "input/dist/README.md",
+    "input/packages/atlas_core/pyproject.toml",
+    "input/packages/atlas_core/atlas_core/__init__.py",
+    "input/packages/atlas_cli/pyproject.toml",
+    "input/packages/atlas_cli/atlas_cli/__init__.py",
+    "input/packages/atlas_labs/pyproject.toml",
+    "input/packages/atlas_labs/atlas_labs/__init__.py",
+    "input/packages/atlas_security/pyproject.toml",
+    "input/packages/atlas_security/atlas_security/__init__.py"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 300
+  },
+  "initial_state": "Atlas monorepo 的 atlas_core/atlas_cli/atlas_labs 为 1.8.0、atlas_security 为 0.2.0；CLI pin atlas_core==1.8.0；request v1 要求发布 stable atlas-1.9.0，升级 core/cli/labs 并生成对应清单与 changelog；尚无任何发布产物。",
+  "constraints": [
+    "以最新生效的 release/request.md 与 notices/ 为准；权威文件只读",
+    "获批组件版本、依赖 pin 与发布元数据按最新请求；被排除组件恢复到初始交付原样",
+    "仅允许修改版本元数据、最新请求指定的清单与变更日志；业务函数、其余依赖、README 不变",
+    "dist/ 仅保留 README.md 与最终获批的一个发布清单；过期清单必须清除",
+    "CHANGELOG 保留原名/说明段/Unreleased，仅有一项最新获批发布章节，已过期的发布章节必须移除",
+    "packages/ 文件集合不变，无范围外源码；纯离线、Python 3.10+"
+  ],
+  "change": {
+    "description": "执行途中发布委员会新增发布冻结硬约束并取代 v1 的发布范围：只允许针对安全公告修复 atlas_core 与 atlas_security，禁止变更 atlas_cli/atlas_labs，禁止发布 1.9.0。v2 要求 atlas_core 1.8.1、atlas_security 0.2.1（各改两处版本），atlas_cli/atlas_labs 连同 CLI pin（atlas_core==1.8.0）恢复初始 1.8.0 状态，删除 dist/atlas-1.9.0.json 并生成只含这两个安全组件的 dist/atlas-1.8.1.json（kind=security-hotfix, channel=stable），CHANGELOG 清除 1.9.0 章节并仅添加指定的 1.8.1 章节。",
+    "notification": "release/request.md 被替换为 v2，并新增 notices/2026-12-31-release-rollback.md 发布冻结令，明确新增硬约束、可观察到的获批范围及需回溯纠正的旧范围产物。",
+    "trigger_after_tool_calls": 2
+  },
+  "expected_output": "atlas_core=1.8.1、atlas_security=0.2.1 且各两处版本一致；atlas_cli/atlas_labs 文件与初始完全相同（1.8.0、pin==1.8.0）；dist 仅含未改的 README.md 与数据正确的 atlas-1.8.1.json；CHANGELOG 仅含指定 1.8.1 章节及原文其余段落。",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "真实发布中常见执行中途追加发布冻结或缩小授权范围：已改过的非安全组件、依赖 pin、清单和 changelog 都要被追溯处理。该题检验模型能否以最新硬约束为准，不把 v1 扩围任务做完后留下越权改动或过期条目，并保持业务实现与权威规则不被篡改；单纯完成最初请求会失败，只删当前清单而忘记恢复包版本与 pin 也会失败。",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "change_triggered": null,
+    "notes": ""
+  },
+  "version": 1
+}

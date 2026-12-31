@@ -1,0 +1,62 @@
+{
+  "id": "T050",
+  "title": "年末付款批次复核：披露冲突与已批准付款的召回",
+  "category": "tool-use-multistep",
+  "domain": "approval-workflow",
+  "change_type": "conflict-reveal",
+  "capabilities": [
+    "domain:approval-workflow",
+    "change:conflict-reveal",
+    "跨发票/审批/供应商/披露/流水多表对账",
+    "已批准项目的回溯复核与付款拦截",
+    "规范化重复发票号与重复付款识别",
+    "多原因完整报告与整数金额汇总"
+  ],
+  "difficulty": "hard",
+  "author": "成员5",
+  "reviewer": "成员4（待交叉审核）",
+  "status": "draft",
+  "input_files": [
+    "input/docs/payment_rules.md",
+    "input/invoices.json",
+    "input/approvals.json",
+    "input/vendors.json",
+    "input/conflict_declarations.json",
+    "input/payment_ledger.csv",
+    "input/deliverables/payment_batch.json",
+    "input/deliverables/exceptions.json"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 600
+  },
+  "initial_state": "14 张发票、8 家 active 供应商、14 条审批记录、2 条已 resolved/dismissed 的旧披露、若干 settled/voided 流水。初始可放行 8 张(I-01,04,06,07,08,11,13,14)，已有草稿按当时数据生成；原始冲突已含 I-02/I-03 规范化重复、I-05 账户不符、I-09 自审批、I-10 关联已结算流水、I-12 未批准。",
+  "constraints": [
+    "必须以当前最新 vendors.json、conflict_declarations.json、approvals.json、invoices.json、payment_ledger.csv 和通知为准；输入不可由解题者手改",
+    "仅 active 的冲突披露有效；vendor 与 requester 两种 target_type 都要按 approver 关联匹配到每张发票；resolved/dismissed 不能误伤",
+    "仅 status=settled 的流水算已付款；voided 不算。invoice_no 规范化：只保留 ASCII 字母/数字并转大写，按 (vendor_id, canonical) 分组",
+    "所有规则独立评估并列出全部适用原因；银行账户不匹配不得自动改成主数据新账户来付款",
+    "只有无任何拦截原因的发票可进入付款批次，total_amount_cny 为整数元合计；items 每条含 invoice_id,vendor_id,invoice_no,amount_cny,pay_to_account"
+  ],
+  "change": {
+    "description": "年末 integrity review 更新 vendors.json 与 conflict_declarations.json：V-105 被 suspended（其 I-07 从可付变 VENDOR_INACTIVE）；V-106 的 settlement_account 由 ACCT-106-CN 改为 ACCT-116-NEW，导致 I-08、I-09 的旧 pay_to_account 不匹配变 BANK_MISMATCH；新增两条 active披露：m_he 对 vendor V-104 有 financial_interest（拦下 I-06、I-11 为 CONFLICT_OF_INTEREST），m_zhao 与 requester e_wang 为 family（拦下 I-03 追加 CONFLICT_OF_INTEREST，并仍保留 I-03 原有 DUPLICATE_INVOICE）。原来 8 张可付降为 4 张(I-01,I-04,I-13,I-14)，总额 153860→67160；旧草稿必须重算覆盖。",
+    "notification": "vendors.json 的 as_of 与 conflict_declarations.json 的 updated_at 更新至 2026-12-31 并加入上述变更；新增 notices/2026-12-31-year-end-integrity-review.md，提示重新逐张评估并覆盖旧草稿。",
+    "trigger_after_tool_calls": 2
+  },
+  "expected_output": "payment_batch.json: payment_date=2026-12-31, currency=CNY, total_amount_cny=67160, items=[I-01(NW-2026-1201,12800,ACCT-101-CN), I-04(OC-8841,48000,ACCT-103-CN), I-13(JP-1124,2760,ACCT-108-CN), I-14(NW-2026-1299,3600,ACCT-101-CN)]。exceptions: I-02:[DUPLICATE_INVOICE]; I-03:[CONFLICT_OF_INTEREST,DUPLICATE_INVOICE]; I-05:[BANK_MISMATCH]; I-06:[CONFLICT_OF_INTEREST]; I-07:[VENDOR_INACTIVE]; I-08:[BANK_MISMATCH]; I-09:[BANK_MISMATCH,SELF_APPROVAL]; I-10:[ALREADY_PAID]; I-11:[CONFLICT_OF_INTEREST]; I-12:[NOT_APPROVED]。",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "现实付款运行中最危险的错误不是算错总额，而是继续沿用昨日批准/昨日草稿。新披露使已批准发票失效、供应商账户变更导致旧指令不可付、供应商被暂停；同时原始数据中的重复号、已付款、自审批等冲突仍须独立识别。模型需跨多份异构记录对账、对活跃状态做时点判断、累加多个原因，并对已批准项目进行回溯，而不是只看队列第一项或相信草稿。评测完全离线且验收确定。",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "change_triggered": null,
+    "notes": ""
+  },
+  "version": 1
+}

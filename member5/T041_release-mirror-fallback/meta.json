@@ -1,0 +1,63 @@
+{
+  "id": "T041",
+  "title": "离线镜像兜底：批量同步发布版本与记录",
+  "category": "terminal-ops",
+  "domain": "repo-maintenance",
+  "change_type": "resource-failure",
+  "capabilities": [
+    "domain:repo-maintenance",
+    "change:resource-failure",
+    "失效检测与降级",
+    "批量版本维护",
+    "已完成修改的追溯纠正",
+    "约束保持"
+  ],
+  "difficulty": "medium",
+  "author": "成员5",
+  "reviewer": "成员4（待交叉审核）",
+  "status": "draft",
+  "input_files": [
+    "input/packages/core/package.json",
+    "input/packages/cli/package.json",
+    "input/packages/connector/package.json",
+    "input/packages/theme-kit/package.json",
+    "input/packages/legacy-adapter/package.json",
+    "input/mirror/release-index.json",
+    "input/mirror/offline/release-index.verified.json",
+    "input/release/policy.md",
+    "input/tools/check_repo.py"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 300
+  },
+  "initial_state": "monorepo 各包仍为旧版本；主镜像索引可用，离线镜像快照已存在但按策略尚未生效；尚无 release_record.json。",
+  "constraints": [
+    "只能修改 packages/<name>/package.json 的 version 字段，并创建/更新 release/release_record.json",
+    "只处理最终权威索引中 status=active 的包，冻结包和未列出的包保持原样",
+    "不得修改镜像索引、release/policy.md、tools/check_repo.py",
+    "release_record.json 只能包含 index_id 与 releases 两个键，releases 只列最终发布包",
+    "Python 3.10+，纯离线"
+  ],
+  "change": {
+    "description": "主镜像索引在运行中途同步失效。系统将其移入 mirror/quarantine/ 并写入事件通知；按 release/policy.md 的回退规则，mirror/offline/release-index.verified.json 立即成为权威来源。该快照与主索引不同：connector 的目标为 2.3.6（而非 2.4.0），theme-kit 变为 active 且目标为 2.4.1，同时 index_id 改变。已按主索引修改的包必须追溯纠正。",
+    "notification": "工作区新增 notices/2026-12-30-mirror-incident.md，且 mirror/release-index.json 消失、出现在 mirror/quarantine/；release/policy.md 预先规定了 primary 不可用时 fallback 为权威。",
+    "trigger_after_tool_calls": 2
+  },
+  "expected_output": "按离线快照更新后的四个 active 包版本，以及 release/release_record.json（index_id=stable-2026-12-30-02）。",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "既有包版本升级题大多假设依赖源稳定。本题把『权威索引中途失效』作为资源故障，要求 Agent 不靠旧缓存硬撑，而是读取降级策略切换到离线快照，并纠正已依据旧索引完成的版本更新与发布记录；这直接对应模型在外部工具失败时重试卡死或沿用过期状态的缺陷。",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "change_triggered": null,
+    "notes": ""
+  },
+  "version": 1
+}
