@@ -1,0 +1,8 @@
+doc_id,file_name,expected_sha256,actual_sha256,issue_type,repair_action,final_status
+D001,doc_001.txt,PLACEHOLDER,PLACEHOLDER,none,无需修复,imported
+D002,doc_002.txt,PLACEHOLDER,PLACEHOLDER,none,无需修复,imported
+D003,doc_003.txt,PLACEHOLDER,0000000000000000000000000000000000000000000000000000000000000000,hash_mismatch,按源文件重新计算并更新哈希,imported
+D004,doc_004.txt,PLACEHOLDER,PLACEHOLDER,duplicate,删除重复记录并保留一条正确记录,imported
+D005,doc_005.txt,PLACEHOLDER,PLACEHOLDER,none,无需修复,imported
+D006,doc_006.txt,PLACEHOLDER,missing,missing,补导文件元数据,imported
+D007,doc_007.txt,PLACEHOLDER,missing,missing,补导文件元数据,imported

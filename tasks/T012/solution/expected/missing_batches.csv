@@ -1,0 +1,2 @@
+batch_id,hour,status,reason
+B008,13,recovered,触发时批次中断；补数文件到达后已合并

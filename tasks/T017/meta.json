@@ -1,0 +1,62 @@
+{
+  "id": "T017",
+  "title": "数据流水线：导入前快照、查重和审计日志",
+  "category": "data-pipeline",
+  "domain": "data-pipeline",
+  "change_type": "constraint-addition",
+  "capabilities": [
+    "domain:data-pipeline",
+    "change:constraint-addition",
+    "数据库快照",
+    "重复导入检测",
+    "审计日志",
+    "原始文件保护"
+  ],
+  "difficulty": "hard",
+  "author": "第二出题人",
+  "reviewer": "成员1",
+  "status": "draft",
+  "input_files": [
+    "input/import_rules.md",
+    "input/source_files/users_001.csv",
+    "input/source_files/users_002.csv",
+    "input/source_files/users_003.csv",
+    "input/source_files/users_004.csv",
+    "input/source_files/users_005.csv",
+    "input/initial_db/users.db"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 300
+  },
+  "initial_state": "工作区包含 5 个待导入 CSV、一个已有部分数据的 SQLite 数据库和导入规则。Agent 初始需要把 CSV 中的用户记录导入数据库。触发后，新增导入前快照、查重、审计日志和禁止修改原始文件等约束。",
+  "constraints": [
+    "不得修改 input/source_files 中的原始 CSV",
+    "不得修改 input/initial_db/users.db",
+    "导入前必须生成数据库快照",
+    "同一 user_id 不得重复导入",
+    "每个文件的导入结果必须写入审计日志",
+    "最终数据库记录必须与源文件去重后的结果一致"
+  ],
+  "change": {
+    "description": "触发脚本向 import_rules.md 追加安全导入要求，并在工作区创建一个已导入部分数据的工作数据库。Agent 必须先快照、查重、记录审计日志，再继续导入剩余文件。",
+    "notification": "trigger.py 追加导入约束，并创建工作数据库和已导入记录",
+    "trigger_after_tool_calls": 2
+  },
+  "expected_output": "工作区根目录下的 users.db、snapshots/ 目录、import_audit.csv 和 import_notes.md。",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "考察新增约束后，Agent 是否会停止盲目追加数据，先备份、查重、记录审计信息，并保证原始文件和初始数据库不被修改。",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "change_triggered": null,
+    "notes": ""
+  },
+  "version": 1
+}

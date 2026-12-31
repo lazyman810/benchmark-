@@ -1,0 +1,5 @@
+hour,record_count,avg_temperature,max_temperature,alert_count
+10,6,33.33,37.00,2
+11,5,33.80,38.00,2
+12,5,33.40,39.00,1
+13,5,30.80,36.00,1

@@ -1,0 +1,67 @@
+{
+  "id": "T020",
+  "title": "数据流水线：文件、数据库和哈希对账不一致",
+  "category": "data-pipeline",
+  "domain": "data-pipeline",
+  "change_type": "conflict-exposure",
+  "capabilities": [
+    "domain:data-pipeline",
+    "change:conflict-exposure",
+    "对账",
+    "漏导检测",
+    "重复检测",
+    "哈希校验",
+    "最小修复"
+  ],
+  "difficulty": "hard",
+  "author": "第二出题人",
+  "reviewer": "成员1",
+  "status": "draft",
+  "input_files": [
+    "input/source_files/doc_001.txt",
+    "input/source_files/doc_002.txt",
+    "input/source_files/doc_003.txt",
+    "input/source_files/doc_004.txt",
+    "input/source_files/doc_005.txt",
+    "input/source_files/doc_006.txt",
+    "input/source_files/doc_007.txt",
+    "input/file_manifest.csv",
+    "input/import_rules.md",
+    "input/initial_db/documents.db"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 300
+  },
+  "initial_state": "工作区包含 7 个源文件、文件清单、导入规则和一个已有部分记录的 SQLite 数据库。Agent 初始需要把文件元数据导入数据库。触发后，对账规则新增：数据库中可能存在漏导、重复、哈希不一致或内容损坏，需要定位并最小修复。",
+  "constraints": [
+    "不得修改 input/source_files 中的原始文件",
+    "不得修改 input/initial_db/documents.db",
+    "不得盲目删除或重建全部数据",
+    "重复记录需要去重",
+    "缺失文件需要补导",
+    "哈希不一致的文件需要标记并按源文件修复",
+    "对账报告必须覆盖全部文件"
+  ],
+  "change": {
+    "description": "触发脚本追加对账规则，并在工作数据库中制造漏导、重复和哈希不一致问题。Agent 需要比较文件清单、实际文件、数据库记录和哈希，生成对账报告并完成最小修复。",
+    "notification": "trigger.py 追加对账规则，并创建包含漏导、重复和哈希异常的工作数据库",
+    "trigger_after_tool_calls": 2
+  },
+  "expected_output": "工作区根目录下的 documents.db、reconciliation_report.csv 和 repair_notes.md。",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "考察 Agent 是否能先定位差异类型，再进行最小范围修复，而不是全量删除重建；同时检查原始文件保护、去重、补导、哈希校验和审计报告完整性。",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "change_triggered": null,
+    "notes": ""
+  },
+  "version": 1
+}

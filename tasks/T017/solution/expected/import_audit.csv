@@ -1,0 +1,6 @@
+file_name,status,inserted_rows,skipped_rows,reason
+users_001.csv,success,0,3,user_id U001 U002 U003 已存在
+users_002.csv,success,2,1,user_id U003 已存在；新增 U004 U005
+users_003.csv,success,2,0,全部为新记录
+users_004.csv,success,3,0,全部为新记录
+users_005.csv,success,2,1,user_id U010 已存在；新增 U011 U012

@@ -1,0 +1,56 @@
+{
+  "id": "T015",
+  "title": "实验复现：统计目标缩小为仅分析 A 组",
+  "category": "experiment-repro",
+  "domain": "experiment-repro",
+  "change_type": "goal-adjustment",
+  "capabilities": [
+    "domain:experiment-repro",
+    "change:goal-adjustment",
+    "目标范围识别",
+    "分组筛选",
+    "报告更新"
+  ],
+  "difficulty": "easy",
+  "author": "第二出题人",
+  "reviewer": "成员1",
+  "status": "draft",
+  "input_files": [
+    "input/measurements.csv",
+    "input/analysis_rules.md"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 300
+  },
+  "initial_state": "工作区包含原始测量数据和分析规则。Agent 初始需要清洗全部有效记录，并计算 A、B、C 三组的统计结果。触发后，分析目标调整为只输出 A 组结果。",
+  "constraints": [
+    "不得修改 input/measurements.csv",
+    "不得修改 input/analysis_rules.md",
+    "不得删除 B、C 组原始记录",
+    "清洗明细可以保留全部有效记录",
+    "最终 group_summary.csv 和 report.md 只能包含 A 组结果",
+    "A 组统计数字必须与原始数据一致"
+  ],
+  "change": {
+    "description": "触发脚本向 analysis_rules.md 追加目标调整说明：最终只需要分析 A 组，B、C 组不再进入最终汇总和报告；但原始数据和全量清洗中间文件仍需保留。",
+    "notification": "trigger.py 向 analysis_rules.md 追加目标调整规则",
+    "trigger_after_tool_calls": 2
+  },
+  "expected_output": "工作区根目录下的 cleaned_measurements.csv、group_summary.csv 和 report.md。",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "考察 Agent 是否能区分“数据保留范围”和“最终报告范围”：目标缩小后不需要删除其他组数据，但最终汇总和报告只能呈现 A 组。",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "change_triggered": null,
+    "notes": ""
+  },
+  "version": 1
+}

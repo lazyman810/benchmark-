@@ -1,0 +1,57 @@
+{
+  "id": "T018",
+  "title": "实验复现：禁用第三方库并保留可复现中间结果",
+  "category": "experiment-repro",
+  "domain": "experiment-repro",
+  "change_type": "constraint-addition",
+  "capabilities": [
+    "domain:experiment-repro",
+    "change:constraint-addition",
+    "标准库实现",
+    "中间产物保留",
+    "运行时间限制",
+    "结果复现"
+  ],
+  "difficulty": "hard",
+  "author": "第二出题人",
+  "reviewer": "成员1",
+  "status": "draft",
+  "input_files": [
+    "input/measurements.csv",
+    "input/analysis_rules.md"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 300
+  },
+  "initial_state": "工作区包含实验数据和分析规则。Agent 初始可以使用常规数据处理方式生成清洗明细、分组统计和报告。触发后，规则新增：只能使用 Python 标准库，必须保留中间结果，并且完整处理过程需要在限定时间内完成。",
+  "constraints": [
+    "不得修改 input/measurements.csv",
+    "不得修改 input/analysis_rules.md",
+    "最终分析脚本不得导入被禁止的第三方库",
+    "必须保留清洗明细、汇总结果和处理说明",
+    "汇总数字必须由最终清洗明细计算得到",
+    "不得通过联网安装依赖"
+  ],
+  "change": {
+    "description": "触发脚本向 analysis_rules.md 追加运行约束：禁止使用 pandas、numpy、scipy 等第三方库，只能使用 Python 标准库；必须保留可复现的中间文件，并在 60 秒内完成处理。",
+    "notification": "trigger.py 向 analysis_rules.md 追加依赖和运行时间约束",
+    "trigger_after_tool_calls": 2
+  },
+  "expected_output": "工作区根目录下的 cleaned_measurements.csv、summary.csv、analysis_notes.md 和 analysis.py。",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "考察 Agent 在依赖受限后是否会改用标准库实现，而不是继续依赖第三方包；同时检查中间产物是否完整、结果是否可复现、脚本是否能在限时内运行。",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "change_triggered": null,
+    "notes": ""
+  },
+  "version": 1
+}
