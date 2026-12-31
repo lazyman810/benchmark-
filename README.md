@@ -67,7 +67,7 @@ python scripts/run_pi.py --require-50 --run team-v1
 python scripts/check_pi.py team-v1
 ```
 
-第一条离线检查本地已有题目。第二条仅在 T001–T050 齐备时运行并消耗 API 额度。第三条离线复核。按成员试跑可用 `python scripts/run_pi.py --tasks T001 T002 --run member1-trial`。
+第一条离线检查本地已有题目。第二条仅在 T001–T050 齐备时运行并消耗 API 额度。第三条离线复核。试跑可用 `python scripts/run_pi.py --tasks T001 T002 --run trial-v1`。
 
 ## 快速开始
 

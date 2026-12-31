@@ -2,7 +2,7 @@
 """通用 API 基线运行器（直接调用 DeepSeek Anthropic 兼容接口驱动最小 Agent 循环）。
 
 用法：
-    python scripts/run_baseline.py --tasks-dir member1 --tasks T005 --model deepseek-flash --results-dir member1/results
+    python scripts/run_baseline.py --tasks-dir tasks --tasks T000 --model deepseek-flash --results-dir results/baseline
 
 特性：
     - 工作区初始化、动态变化触发、验收全部走 harness/task_env.py 契约；

@@ -15,7 +15,7 @@ python scripts/test_pi.py
 python scripts/run_pi.py --all --preflight
 ```
 
-自动发现 `tasks/` 与 `member1/` 至 `member5/` 下的 `Txxx_*`。指定目录可重复传入 `--tasks-dir`。预检检查编号、必要文件、固定摘要、运行环境、阶段参数、已声明工具、服务和预算下限，并实际启动一次 WASI。预检不验证 API 余额、模型表现或所有未声明的第三方依赖。另用 `python scripts/smoke_test.py <题目目录>` 验证参考解。
+自动发现 `tasks/` 与各成员目录下的 `Txxx_*`。指定目录可重复传入 `--tasks-dir`。预检检查编号、必要文件、固定摘要、运行环境、阶段参数、已声明工具、服务和预算下限，并实际启动一次 WASI。预检不验证 API 余额、模型表现或所有未声明的第三方依赖。另用 `python scripts/smoke_test.py <题目目录>` 验证参考解。
 
 ## 启动和复验
 

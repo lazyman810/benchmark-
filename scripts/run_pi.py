@@ -4,8 +4,8 @@ From the repository root, using a configured Pi CLI (tested on 1.12.0):
     npm ci --prefix scripts/pi --ignore-scripts
     python -m pip install --target tmp/pi-wasi/packages --only-binary=:all: wasmtime==51.0.0
     python scripts/test_pi.py
-    python scripts/run_pi.py --tasks-dir member1 --run trial --tasks T001
-    python scripts/check_pi.py --tasks-dir member1 trial
+    python scripts/run_pi.py --tasks-dir tasks --run trial --tasks T000
+    python scripts/check_pi.py --tasks-dir tasks trial
 
 A run contacts the configured provider and writes results/pi/<run>.
 Only model-generated code runs in WASI. Task triggers and verifiers run on the host.
