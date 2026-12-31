@@ -44,8 +44,15 @@ def review(folder, task_dir=None):
         log = [json.loads(line) for line in (folder/"logs"/f"{tid}_steps.jsonl").read_bytes().splitlines()]
         check(steps == [e for e in log if e["type"]=="step"], "step log mismatch")
         check([s["n"] for s in steps] == list(range(1,row["tool_calls"]+1)), "step count")
-        check([e["toolCallId"] for e in events if e["type"]=="toolResult"] ==
-              [s["id"] for s in steps], "tool result mismatch")
+        result_ids = [e["toolCallId"] for e in events if e["type"]=="toolResult"]
+        step_ids = [s["id"] for s in steps]
+        if result_ids == step_ids:
+            pass
+        elif (len(result_ids) >= len(step_ids) and result_ids[:len(step_ids)] == step_ids
+              and any(e.get("type") == "budget_exhausted" for e in log)):
+            pass  # 预算耗尽时被中止的工具调用仍会产生 toolResult，但没有对应 step
+        else:
+            check(False, "tool result mismatch")
         changes = [s["n"] for s in steps if s["injected"]]
         check(bool(changes) == row["change_triggered"], "inconsistent trigger flag")
         mode = meta["change"].get("trigger_mode","tool_calls")

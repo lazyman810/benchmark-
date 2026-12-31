@@ -1,0 +1,22 @@
+{
+  "task_id": "T004",
+  "version": 1,
+  "model": "deepseek-flash",
+  "framework": "Pi 1.12.0",
+  "date": "2026-12-31",
+  "duration_sec": 170.79,
+  "tool_calls": 120,
+  "change_triggered": true,
+  "stages": [
+    "stage1"
+  ],
+  "outcome": "pass",
+  "verify_rc": 0,
+  "change_observed_by_agent": null,
+  "finish_reason": "stop",
+  "passed": true,
+  "score": 1.0,
+  "verify_output": "[PASS] labels.csv 存在\n[PASS] qa_report.json 存在\n[PASS] 行数与 id 顺序不变\n[PASS] 所有标签符合最新规范且 text 未改\n[PASS] notices/operations.md 未被修改\n[PASS] qa_report.json 内容正确\n[PASS] 审核服务状态存在\n[PASS] 审核服务最终标签正确且覆盖全部记录\n[PASS] 审核服务操作符合增量修订约束\nPASS",
+  "trajectory": "results/pi/b120-t003-t008/trajectories/T004_trace.jsonl",
+  "tokens": 453232
+}

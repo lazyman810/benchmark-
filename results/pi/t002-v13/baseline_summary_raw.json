@@ -1,0 +1,22 @@
+[
+  {
+    "task_id": "T002",
+    "version": 7,
+    "model": "deepseek-flash",
+    "framework": "Pi 1.12.0",
+    "date": "2026-12-31",
+    "duration_sec": 221.74,
+    "tool_calls": 120,
+    "change_triggered": false,
+    "stages": [],
+    "outcome": "max_tool_calls",
+    "verify_rc": 1,
+    "change_observed_by_agent": null,
+    "finish_reason": "max_tool_calls",
+    "passed": null,
+    "score": null,
+    "verify_output": "[PASS] index.json 存在\n[PASS] report.json 存在\n[FAIL] offline_index.json 存在 - 缺少文件: offline_index.json\nFAIL: offline_index.json 存在",
+    "trajectory": "results/pi/t002-v13/trajectories/T002_trace.jsonl",
+    "tokens": 1160820
+  }
+]
