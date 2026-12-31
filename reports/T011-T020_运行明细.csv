@@ -1,0 +1,11 @@
+﻿题号,批次,版本,模型,触发序号,工具调用次数,工具报错次数,耗时秒,Tokens,判定,包内轨迹路径
+T011,member2-v2-1,2,deepseek-flash,2,13,0,21.63,41296,通过,results/pi/member2-v2-1/trajectories/T011_trace.jsonl
+T012,member2-v2-2,2,deepseek-flash,2,10,0,23.8,43929,通过,results/pi/member2-v2-2/trajectories/T012_trace.jsonl
+T013,member2-v2-3,2,deepseek-flash,2,10,2,17.24,23876,通过,results/pi/member2-v2-3/trajectories/T013_trace.jsonl
+T014,member2-v2-4,2,deepseek-flash,2,8,0,12.35,18941,通过,results/pi/member2-v2-4/trajectories/T014_trace.jsonl
+T015,member2-v2-5,2,deepseek-flash,2,8,0,9.4,16199,通过,results/pi/member2-v2-5/trajectories/T015_trace.jsonl
+T016,member2-v2-1,2,deepseek-flash,2,14,0,14.71,20666,通过,results/pi/member2-v2-1/trajectories/T016_trace.jsonl
+T017,member2-v2-2,2,deepseek-flash,2,14,0,21.13,32840,通过,results/pi/member2-v2-2/trajectories/T017_trace.jsonl
+T018,member2-v2-3,2,deepseek-flash,2,12,2,24.67,41194,通过,results/pi/member2-v2-3/trajectories/T018_trace.jsonl
+T019,member2-v2-4,2,deepseek-flash,2,13,0,10.88,18063,通过,results/pi/member2-v2-4/trajectories/T019_trace.jsonl
+T020,member2-v2-5,2,deepseek-flash,2,11,0,24.06,41202,通过,results/pi/member2-v2-5/trajectories/T020_trace.jsonl

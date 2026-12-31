@@ -1,7 +1,0 @@
-
-## 3. 源文件
-
-### `T020/input/source_files/doc_001.txt`
-
-```text
-文档 001

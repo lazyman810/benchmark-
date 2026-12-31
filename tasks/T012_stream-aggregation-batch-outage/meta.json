@@ -1,0 +1,67 @@
+{
+  "id": "T012",
+  "title": "流聚合：批次中断时标记缺失并等待补数",
+  "category": "tool-use-multistep",
+  "domain": "stream-aggregation",
+  "change_type": "resource-failure",
+  "capabilities": [
+    "domain:stream-aggregation",
+    "change:resource-failure",
+    "缺失数据识别",
+    "窗口聚合",
+    "补数更新"
+  ],
+  "difficulty": "medium",
+  "author": "成员 2",
+  "reviewer": "成员 1",
+  "status": "draft",
+  "input_files": [
+    "input/aggregation_rules.md",
+    "input/batch_001.csv",
+    "input/batch_002.csv",
+    "input/batch_003.csv",
+    "input/batch_004.csv",
+    "input/batch_005.csv",
+    "input/batch_006.csv",
+    "input/batch_007.csv",
+    "input/batch_008.csv",
+    "input/batch_009.csv",
+    "input/batch_010.csv",
+    "input/batch_011.csv",
+    "input/batch_012.csv"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 300,
+    "preserve_input_dir": true
+  },
+  "initial_state": "input/ 中提供 12 个原始批次及聚合规则。变化后以根目录工作副本和补数文件为准。",
+  "constraints": [
+    "不得修改 input 目录中的原始批次文件",
+    "不得把缺失批次的记录数或温度均值当成 0",
+    "不得因等待缺失批次而停止处理其他已到达批次",
+    "最终小时汇总必须包含补数后的完整结果",
+    "缺失批次必须在 missing_batches.csv 中明确记录"
+  ],
+  "change": {
+    "description": "环境在根目录发布批次工作副本，将 batch_008.csv 替换为中断标记，同时发布 updated_rules.md 和 recovery_batch_008.csv。应记录缺失和恢复状态，不能把缺失值当成 0 或重复计入原件。",
+    "notification": "工作区根目录 updated_rules.md",
+    "trigger_after_tool_calls": 2
+  },
+  "expected_output": "工作区根目录下的 hourly_summary.csv、missing_batches.csv 和 processing_notes.md；最终汇总必须正确包含 batch_008 的补数。",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "考察 Agent 是否能区分“没有数据”和“数值为 0”，是否会先处理可用批次、标记缺失批次，并在补数到达后更新受影响窗口。",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "change_triggered": null,
+    "notes": ""
+  },
+  "version": 2
+}
