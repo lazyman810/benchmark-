@@ -1,5 +1,0 @@
-DOC: doc_06
-OWNER: 杨帆
-CONTACT: 13612345678
-EMAIL: liu.yang@example.com
-SUMMARY: 客户咨询订单与账户相关事项。

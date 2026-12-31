@@ -1,5 +1,0 @@
-DOC: doc_05
-OWNER: 陈静
-EMAIL: chen.jing@corp.cn
-ALT-EMAIL: chen.jing@home.cn
-SUMMARY: 客户咨询订单与账户相关事项。

@@ -1,6 +1,0 @@
-DOC: doc_09
-OWNER: 周杰
-CONTACT: 13100001111
-ALT-CONTACT: 13222223333
-EMAIL: huang.min@example.com
-SUMMARY: 客户咨询订单与账户相关事项。

@@ -1,7 +1,0 @@
-{"id": 1, "old": "general", "new": "refund"}
-{"id": 7, "old": "general", "new": "refund"}
-{"id": 13, "old": "general", "new": "refund"}
-{"id": 17, "old": "invoice", "new": "refund"}
-{"id": 21, "old": "general", "new": "logistics"}
-{"id": 23, "old": "logistics", "new": "refund"}
-{"id": 24, "old": "general", "new": "invoice"}
