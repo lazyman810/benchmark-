@@ -3,7 +3,7 @@
 
 检查流程：
 1. 初始化工作区 -> 触发变化前，verify 必须失败（防止空工作区就通过）；
-2. 模拟工具调用到达阈值，执行 trigger.py，再重复调用一次确认幂等；
+2. 模拟到达阈值或执行 solution/checkpoint.py 推进任务，执行 trigger.py，再重复调用一次确认幂等；
 3. 若存在 solution/apply.py，应用参考解后 verify 必须通过。
 
 用法：
@@ -14,6 +14,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import shutil
 import subprocess
 import sys
@@ -30,7 +31,47 @@ def run(cmd: list[str], cwd: Path | None = None) -> subprocess.CompletedProcess:
     return subprocess.run(cmd, cwd=str(cwd) if cwd else None, capture_output=True, text=True, encoding="utf-8", errors="replace")
 
 
+def snapshot(workspace):
+    return {p.relative_to(workspace): p.read_bytes() for p in workspace.rglob("*")
+            if p.is_file() and ".harness_state" not in p.parts}
+
+
+def exercise_changes(task_dir, workspace, change):
+    mode = change.get("trigger_mode", "tool_calls")
+    if mode == "progress":
+        stages = [(stage, 2 * i) for i, stage in enumerate(change["progress_stages"], 1)]
+    elif mode == "staged":
+        stages = list(enumerate(change["trigger_stages"], 1))
+    elif mode == "tool_calls":
+        stages = [(None, change["trigger_after_tool_calls"])]
+    else:
+        raise ValueError(f"未知触发模式 {mode}")
+    if not stages:
+        raise ValueError("阶段不能为空")
+    for stage, step in stages:
+        before = snapshot(workspace)
+        if task_env.run_step(task_dir, workspace, step - 1) or before != snapshot(workspace):
+            raise ValueError(f"阶段 {stage} 提前触发或进度检查改变工作区")
+        if mode == "progress":
+            fixture = task_dir / "solution/checkpoint.py"
+            proc = run([sys.executable, str(fixture), str(workspace), str(stage)], cwd=task_dir)
+            if proc.returncode:
+                raise ValueError(f"模拟进度失败 {proc.stderr}")
+        expected = f"stage{stage}" if stage else "tool_calls"
+        actual = task_env.run_step(task_dir, workspace, step)
+        if actual != [expected]:
+            raise ValueError(f"期望 {expected}，实际 {actual}")
+        before = snapshot(workspace)
+        args = ["--stage", str(stage)] if stage else []
+        proc = run([sys.executable, str(task_dir / "trigger.py"), "--workspace", str(workspace), *args], cwd=task_dir)
+        if proc.returncode or before != snapshot(workspace):
+            raise ValueError(f"阶段 {stage} 重复注入失败或不幂等 {proc.stderr}")
+        print(f"[smoke] {expected} 触发、幂等通过")
+
+
 def main() -> int:
+    # Keep CLI output consistent when redirected by a Windows shell.
+    os.environ["PYTHONUTF8"] = "1"
     parser = argparse.ArgumentParser(description="题目冒烟测试")
     parser.add_argument("task_dir", help="题目目录，例如 tasks/T001_xxx")
     parser.add_argument("--keep", action="store_true", help="保留临时工作区以供检查")
@@ -42,7 +83,6 @@ def main() -> int:
         return 2
 
     meta = task_env.load_meta(task_dir)
-    threshold = (meta.get("change") or {}).get("trigger_after_tool_calls")
     temp_root = Path(tempfile.mkdtemp(prefix=f"smoke_{task_dir.name}_"))
     workspace = temp_root / "workspace"
     failures: list[str] = []
@@ -55,27 +95,7 @@ def main() -> int:
         if rc_before != 1:
             failures.append(f"初始工作区 verify 应返回 1，实际 {rc_before}")
 
-        # 2. 触发变化（必须存在 trigger.py）
-        trigger_script = task_dir / "trigger.py"
-        if not trigger_script.is_file():
-            failures.append("缺少 trigger.py")
-        else:
-            if not isinstance(threshold, int) or threshold < 1:
-                failures.append("meta.json 的 change.trigger_after_tool_calls 必须是正整数")
-            else:
-                did = task_env.run_trigger(task_dir, workspace, threshold)
-                print(f"[smoke] 到达阈值 {threshold}，是否触发 = {did}")
-                if not did:
-                    failures.append("到达阈值后未触发变化")
-                # 幂等性：再次直接运行 trigger.py
-                before = {p.relative_to(workspace).as_posix(): p.read_bytes() for p in workspace.rglob("*") if p.is_file() and ".harness_state" not in p.parts}
-                proc = run([sys.executable, str(trigger_script), "--workspace", str(workspace)], cwd=task_dir)
-                after = {p.relative_to(workspace).as_posix(): p.read_bytes() for p in workspace.rglob("*") if p.is_file() and ".harness_state" not in p.parts}
-                print(f"[smoke] 重复 trigger.py 退出码 = {proc.returncode}，幂等 = {before == after}")
-                if proc.returncode != 0:
-                    failures.append(f"重复 trigger.py 失败: {proc.stderr.strip()}")
-                if before != after:
-                    failures.append("trigger.py 不幂等：重复执行修改了工作区")
+        exercise_changes(task_dir, workspace, meta["change"])
 
         # 3. 应用参考解并验收
         apply_script = task_dir / "solution" / "apply.py"

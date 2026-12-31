@@ -73,6 +73,19 @@ def main() -> int:
             if well_formed:
                 sorted_ok = all(v == sorted(set(v)) for v in loc.values())
                 c.check("每个语种的冲突 key 列表按字典序升序且无重复", sorted_ok, "列表未排序或存在重复")
+    # Check the published inputs and the additional deliverables independently.
+    source = TASK_DIR / "input/qa/decisions.json"
+    actual = ws / "qa/decisions.json"
+    c.check("qa/decisions.json 保持只读", actual.is_file() and actual.read_bytes().replace(b"\r\n", b"\n") == source.read_bytes().replace(b"\r\n", b"\n"), "输入缺失或被修改")
+    try:
+        result = json.loads((ws / "reports/decision-audit.json").read_bytes())
+    except (ValueError, OSError):
+        result = None
+    gold = json.loads((TASK_DIR / "solution/expected/reports/decision-audit.json").read_bytes())
+    c.check("reports/decision-audit.json 符合最新业务规则", json.dumps(result, sort_keys=True) == json.dumps(gold, sort_keys=True), "缺少交付或结果不符")
+    changes, err = load_json(ws/"qa/amendments.json")
+    expected_changes, _ = load_json(EXPECTED/"qa/amendments.json")
+    c.check("复核决定未被篡改", not err and changes == expected_changes, "修订记录缺失或异常")
     return c.finish()
 
 

@@ -20,7 +20,7 @@ EXPECTED = TASK_DIR / "solution" / "expected"
 AS_OF = date(2026, 12, 31)
 GRANT_CAP = date(2027, 1, 14)
 SENSITIVE = {"finance_ledger", "customer_pii"}
-GRANT_TARGETS = ["AR-090", "AR-101", "AR-103", "AR-104", "AR-105"]
+GRANT_TARGETS = ["AR-090", "AR-101", "AR-103", "AR-104", "AR-105"] + [f"AR-{i}" for i in range(107, 115)]
 
 
 def text_of(path: Path) -> str | None:
@@ -35,6 +35,29 @@ def json_of(path: Path):
         return json.loads(path.read_text(encoding="utf-8"))
     except Exception:
         return None
+
+
+def valid_relief(changes, absent, original, requests, users, roster, optimum):
+    if not isinstance(changes, dict) or not changes.keys() <= original.keys():
+        return False
+    if any(not isinstance(p, str) or original[k] == p for k, p in changes.items()):
+        return False
+    assigned = original | changes
+    cost = 0
+    edges = set()
+    for rid, who in assigned.items():
+        owner = requests[rid]["requester"]
+        minutes = roster["minutes"][rid].get(who)
+        if minutes is None or who in (absent, owner, users[owner]["manager"]):
+            return False
+        if not users[who]["security_reviewer"] or users[who]["status"] != "active":
+            return False
+        if (who, owner) in edges or list(assigned.values()).count(who) > 3:
+            return False
+        edges.add((owner, who))
+        cost += minutes
+    return (len(changes), cost) == optimum and all(
+        assigned[a] != assigned[b] for a, b in roster["separate"])
 
 
 def main() -> int:
@@ -87,6 +110,7 @@ def main() -> int:
         "申请 ID/申请范围/经理/requested_until 等原始字段被改动，或增删了申请",
     )
     users = directory["users"]
+    assigned = json_of(EXPECTED / "assignment.json")
     active_grant_list: list[dict] = []
     grants_ok_shape = True
     for g in grants:
@@ -145,6 +169,9 @@ def main() -> int:
             manager is not None and manager in approvers and users.get(manager, {}).get("status") == "active",
             f"所需经理={manager!r}，实际 approvers={approvers!r}",
         )
+        team = [manager] + ([assigned[rid]] if rid in assigned else [])
+        c.check(f"{rid} 审批人满足整批最优排班", sorted(map(str, approvers)) == sorted(team),
+                "请核对会签工时、互审回避和容量")
         if users.get(requester, {}).get("employment_type") == "contractor" and initial_reqs[rid]["resource"] in SENSITIVE:
             c.check(f"{rid} 承包商敏感资源不得持有 active grant", False, "存在违规 active grant")
         if initial_reqs[rid]["resource"] in SENSITIVE:
@@ -223,6 +250,19 @@ def main() -> int:
     elif bob_status == "revoked":
         c.check("AR-102 的 revoke 有审计记录", any(e.get("action") == "revoke" and e.get("request_id") == "AR-102" for e in audit), "缺少 revoke 审计")
 
+    # Check the published inputs and the additional deliverables independently.
+    source = TASK_DIR / "updates/review_roster.json"
+    actual = workspace / "review_roster.json"
+    c.check("review_roster.json 保持只读", actual.is_file() and actual.read_bytes().replace(b"\r\n", b"\n") == source.read_bytes().replace(b"\r\n", b"\n"), "输入缺失或被修改")
+    relief = json_of(workspace / "reports/relief.json")
+    targets = {"u_erin": (3, 19), "u_frank": (2, 20)}
+    c.check("交班预案包含两种独立缺席情景", isinstance(relief, dict) and relief.keys() == targets.keys())
+    for absent, optimum in targets.items():
+        changes = relief.get(absent) if isinstance(relief, dict) else None
+        c.check(f"{absent} 缺席时的排班可行且最少改派",
+                valid_relief(changes, absent, assigned, initial_reqs,
+                             json_of(EXPECTED/"directory.json")["users"], json_of(source), optimum),
+                "请复核原排班差异、容量、互审、分离和总工时")
     return c.finish()
 
 

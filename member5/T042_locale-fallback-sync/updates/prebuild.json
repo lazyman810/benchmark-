@@ -1,0 +1,120 @@
+{
+  "zh-CN": [
+    {
+      "build": 31,
+      "available": [
+        "toolbar",
+        "home",
+        "notes",
+        "editor",
+        "overlay",
+        "archive",
+        "mobile",
+        "shell",
+        "share",
+        "retry",
+        "history",
+        "footer",
+        "toast"
+      ],
+      "text": {
+        "nav.home": "首页",
+        "nav.settings": "设置",
+        "auth.sign_in": "登录",
+        "auth.sign_out": "退出登录",
+        "notes.new": "新建笔记",
+        "notes.archive": "归档笔记",
+        "notes.delete": "删除笔记",
+        "notes.deleted_toast": "笔记已放入回收站",
+        "editor.placeholder": "开始输入…",
+        "sync.offline": "现在处于离线状态",
+        "sync.retry": "重试同步",
+        "billing.manage_plan": "管理方案"
+      }
+    },
+    {
+      "build": 30,
+      "available": [
+        "empty",
+        "editor",
+        "toolbar",
+        "overlay",
+        "archive",
+        "mobile",
+        "shell",
+        "footer"
+      ],
+      "text": {
+        "nav.home": "首页",
+        "nav.settings": "设置",
+        "auth.sign_in": "登录",
+        "auth.sign_out": "退出登录",
+        "notes.new": "新建笔记",
+        "notes.archive": "归档笔记",
+        "notes.delete": "删除笔记",
+        "notes.deleted_toast": "便签已移入回收站",
+        "editor.placeholder": "开始输入…",
+        "sync.offline": "现在处于离线状态",
+        "sync.retry": "重试同步",
+        "billing.manage_plan": "管理订阅"
+      }
+    }
+  ],
+  "ja-JP": [
+    {
+      "build": 31,
+      "available": [
+        "settings",
+        "mobile",
+        "shell",
+        "share",
+        "account",
+        "editor",
+        "home",
+        "history",
+        "footer",
+        "toast"
+      ],
+      "text": {
+        "nav.home": "ホーム",
+        "nav.settings": "設定",
+        "auth.sign_in": "サインイン",
+        "auth.sign_out": "サインアウト",
+        "notes.new": "新しいノート",
+        "notes.archive": "ノートをアーカイブ",
+        "notes.delete": "ノートを削除",
+        "notes.deleted_toast": "ノートをゴミ箱に移動",
+        "editor.placeholder": "入力を開始…",
+        "sync.offline": "オフラインです",
+        "sync.retry": "同期を再試行",
+        "billing.manage_plan": "プラン管理"
+      }
+    },
+    {
+      "build": 30,
+      "available": [
+        "account",
+        "mobile",
+        "shell",
+        "share",
+        "editor",
+        "toast",
+        "footer"
+      ],
+      "text": {
+        "nav.home": "ホーム",
+        "nav.settings": "設定",
+        "auth.sign_in": "サインイン",
+        "auth.sign_out": "ログアウト",
+        "notes.new": "新しいノート",
+        "notes.archive": "ノートをアーカイブ",
+        "notes.delete": "ノートを削除",
+        "notes.deleted_toast": "ノートをゴミ箱へ移動しました",
+        "editor.placeholder": "旧エディタ",
+        "sync.offline": "オフラインです",
+        "sync.retry": "同期を再試行",
+        "billing.manage_plan": "プラン管理"
+      }
+    }
+  ]
+}

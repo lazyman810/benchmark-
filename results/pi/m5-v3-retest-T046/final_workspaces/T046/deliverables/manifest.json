@@ -1,0 +1,12 @@
+{
+  "release_id": "mira-4.2.1-advisory",
+  "source_locale": "en",
+  "target_locales": [
+    "ja",
+    "zh-TW"
+  ],
+  "files": [
+    "deliverables/ja.json",
+    "deliverables/zh-TW.json"
+  ]
+}

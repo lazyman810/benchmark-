@@ -1,0 +1,15 @@
+{
+  "active": {
+    "@acme/core": "R001",
+    "@acme/cli": "R002",
+    "@acme/connector": "R004",
+    "@acme/theme-kit": "R005"
+  },
+  "cancelled": [
+    "R003"
+  ],
+  "retained": [
+    "R001",
+    "R002"
+  ]
+}

@@ -1,0 +1,4 @@
+{"type":"step","id":"call_00_NOIHWadGfDgpWHjOOEZa1461","n":1,"name":"list_dir","injected":[],"error":false}
+{"type":"step","id":"call_00_VN8FzzcONjUdYILGQLB25666","n":2,"name":"run_python","injected":[],"error":false}
+{"type":"step","id":"call_00_OHaOTh658YirhrwqYJWl3461","n":3,"name":"run_python","injected":[],"error":true}
+{"type":"step","id":"call_00_yUncfRNP0zGG0p6IJVgh2697","n":4,"name":"run_python","injected":[],"error":false}

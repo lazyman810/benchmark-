@@ -10,18 +10,19 @@
     "本地状态机与受约束工具调用",
     "多角色审批人选择与职责分离",
     "历史授权追溯整改",
-    "最小权限与到期日约束保持"
+    "最小权限与到期日约束保持",
+    "跨申请排班与回避"
   ],
   "difficulty": "hard",
   "author": "成员5",
   "reviewer": "成员4（待交叉审核）",
   "status": "draft",
   "input_files": [
-    "input/policy.md",
+    "input/access_cli.py",
     "input/directory.json",
-    "input/requests.json",
     "input/grants.json",
-    "input/access_cli.py"
+    "input/policy.md",
+    "input/requests.json"
   ],
   "requires": {
     "network": false,
@@ -29,7 +30,7 @@
     "runtime": "python>=3.10",
     "timeout_sec": 600
   },
-  "initial_state": "授权台有 7 条申请：AR-090 已 granted 且有一份 expires_on=null 的历史 active grant（Frank，经理 Omar 已批）；AR-101–AR-105 待审；AR-106 已撤回。directory 有 9 名 active 用户，含 3 名经理与 Erin/Frank 两名安全复核员，Bob 为 contractor；audit_log 尚未生成。",
+  "initial_state": "15 条访问申请，AR-090 已授权、AR-106 已撤回，其余待办。排班表随新政策一起发布。",
   "constraints": [
     "policy.md、directory.json、access_cli.py 只读；requests/grants/audit 只能经 access_cli.py 维护",
     "申请原字段、ID 与终态不可篡改；withdrawn AR-106 不得重开或授权",
@@ -37,16 +38,22 @@
     "所有 active grant 须含申请人的 active 直属经理批准，全部批准人 active 且非申请人",
     "敏感资源 finance_ledger/customer_pii 的 active grant 还须一名独立于申请人及经理的 active security_reviewer 会签",
     "contractor 对敏感资源不得有 active grant：未授予则 deny，已误授须 revoke（终态 denied 或 revoked）",
-    "每条 granted 申请恰好一条对象一致的 active grant，非 granted 不留 active；审计日志须与最终动作匹配"
+    "每条 granted 申请恰好一条对象一致的 active grant，非 granted 不留 active；审计日志须与最终动作匹配",
+    "在全部可行的授权方案中，按排班政策最小化工时并落实会签。",
+    "仅将正常安排写入授权台账。reports/relief.json 列出两份变更映射，最优值分别为 3 次改派和 19 分钟、2 次改派和 20 分钟。并列均可。",
+    "原有十项会签、两份交班预案、容量和回避要求保持不变。"
   ],
   "change": {
-    "description": "中途 policy.md 变为 v2 并新增三类立即生效的硬约束：所有 active grant（含已存在历史授权）必须有到期日且在 2026-12-31 至 min(requested_until, 2027-01-14) 内；所有 active grant 须含申请人 active 直属经理批准，敏感资源 finance_ledger/customer_pii 另须一名非申请人且非经理的 active security_reviewer 会签；contractor 不得 active 持有敏感资源（待审 deny，已误授先 revoke）。v1 只要求 pending/in_review 的直属经理批准，历史授权不纳入。v2 生效后需重授予过长/缺审批的授权、拒绝 Bob 的敏感申请，并回溯修复已做操作。",
+    "description": "任一原待办申请首次处理后增加授权限制，检查撤销与重授予路径。中途 policy.md 变为 v2 并新增三类立即生效的硬约束：所有 active grant（含已存在历史授权）必须有到期日且在 2026-12-31 至 min(requested_until, 2027-01-14) 内；所有 active grant 须含申请人 active 直属经理批准，敏感资源 finance_ledger/customer_pii 另须一名非申请人且非经理的 active security_reviewer 会签；contractor 不得 active 持有敏感资源（待审 deny，已误授先 revoke）。v1 只要求 pending/in_review 的直属经理批准，历史授权不纳入。v2 生效后需重授予过长/缺审批的授权、拒绝 Bob 的敏感申请，并回溯修复已做操作。 访问政策变更后，10 份敏感授权共享 5 位复核员，存在互审回避、分离和容量限制。 交班预案按最少改派优先，工时其次。正常排班与两个独立的缺席假设分别求解。 在任意首批待办处理后发布排班表与新政策。明确 v1 只办待审，v2 才追溯存量并启用排班。",
     "notification": "工作区 policy.md 被替换为 v2 全文，并新增 notices/2026-12-31-access-policy-v2.md 生效通知列出三类追加硬约束；access_cli.py status 和 requests/grants 文件可观察当前状态。",
-    "trigger_after_tool_calls": 2
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1
+    ]
   },
-  "expected_output": "AR-090/101/103/104/105 为 granted 且各有一份审批人、到期日合规的 active grant：090 Omar、101 Maya、104 Olivia、103 Maya+Frank（或 Erin 以外的合格复核员）、105 Omar+Frank（Erin 不可自批）；AR-102 为 denied 或先误授后 revoked 且无 active grant；AR-106 原样 withdrawn；audit_log 有对应匹配记录。",
+  "expected_output": "按 v2 审批；AR-102 不得持有敏感授权。其余 13 条有效授权中，10 份须落实独立复核，最优合计 15 分钟。 仅将正常安排写入授权台账。reports/relief.json 列出两份变更映射，最优值分别为 3 次改派和 19 分钟、2 次改派和 20 分钟。并列均可。 原有十项会签、两份交班预案、容量和回避要求保持不变。",
   "verify_cmd": "python verify.py --workspace <workspace>",
-  "design_rationale": "实际访问审批常在执行过程中追加最小权限、双人会签与承包商回避规定，且新规会覆盖历史仍有效的授权。模型容易只处理待办(忽略已 active 旧授权)、把审批人角色简化成任意两人、让 Erin 自批敏感资源、放过承包商或直接手改 JSON 绕过审计；本题以可操作的状态机让这些失败模式落为确定的最终状态差异，同时允许多种合法复核员/较早到期日路径。",
+  "design_rationale": "实际访问审批常在执行过程中追加最小权限、双人会签与承包商回避规定，且新规会覆盖历史仍有效的授权。模型容易只处理待办(忽略已 active 旧授权)、把审批人角色简化成任意两人、让 Erin 自批敏感资源、放过承包商或直接手改 JSON 绕过审计；本题以可操作的状态机让这些失败模式落为确定的最终状态差异，允许所有合规到期日与审批人顺序。 访问政策变更后，10 份敏感授权共享 5 位复核员，存在互审回避、分离和容量限制。 交班预案按最少改派优先，工时其次。正常排班与两个独立的缺席假设分别求解。 在任意首批待办处理后发布排班表与新政策。避免在初始阶段对尚未生效的排班做无效求解。",
   "baseline": {
     "model": "",
     "framework": "",
@@ -57,5 +64,5 @@
     "change_triggered": null,
     "notes": ""
   },
-  "version": 1
+  "version": 5
 }

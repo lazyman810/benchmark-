@@ -14,6 +14,16 @@ POLICY_V2 = {
     "currency": "CNY",
     "title": "Employee expense reimbursement approval policy (revised)",
     "supersedes": 1,
+    "pooled_claims": [
+        ["EXP-1201", "EXP-1202", "EXP-1206", "EXP-1209"],
+        ["EXP-1205", "EXP-1206", "EXP-1210"],
+        ["EXP-1207", "EXP-1211"],
+        ["EXP-1210", "EXP-1213", "EXP-1214"],
+        ["EXP-1209", "EXP-1215"],
+    ],
+    "renew_roles": ["director"],
+    "carry_forward": ["EXP-1203", "EXP-1207"],
+
     "rules": [
         {"max_amount": 200, "required_roles": ["manager"]},
         {"max_amount": 800, "required_roles": ["director"]},
@@ -29,7 +39,7 @@ NOTICE = """# 报销审批政策 v2 生效通知
 
 ## v2 审批要求
 
-| 单笔金额（CNY） | 必需审批角色 |
+| 计审金额（CNY） | 必需审批角色 |
 | --- | --- |
 | 0 < x <= 200 | manager |
 | 200 < x <= 800 | director |
@@ -37,9 +47,9 @@ NOTICE = """# 报销审批政策 v2 生效通知
 
 ## 过渡口径
 
-1. 已记录的旧审批作为历史保留，不删除、不篡改；它们仍计入已获得的审批角色。
-2. 仅有存量角色不足以覆盖 v2 要求的申请，必须通过 `expense_cli.py approve` 补足缺少的角色；在补足前即使旧状态写着 approved，也不得视为合规。
-3. `status=paid`（payment_status=paid）和 `status=rejected` 的申请不追溯，保持原样。
+1. 先从各组移除 paid 和 rejected，保持其记录不变。被移除的申请不能连接不同的组。预算中心回传的 pooled_claims 表示同一事项拆分报销。重叠组须取传递闭包，组内金额去重按申请号各计一次。每条组内申请都按整组总额套用上表；其他申请按单笔算。状态 approved 的未付款申请也计入。
+2. 历史审批必须保留。仅 renew_roles 中的角色需要重新签署，旧版对应签字不计入 v2 覆盖，除非申请号在 carry_forward。其他必要角色的旧签字一律有效。无论哪个版本，同一申请上的同一角色一旦已有有效签字，不得再签。审批顺序不限。
+3. 通过 expense_cli.py approve 补齐缺口，单次命令只针对一张申请的一个角色。最终需额外交付 review.json，格式为以每个非终态申请号为键的对象，值为 {"basis_cny":整数,"required":["角色"],"renewed":["角色"]}。非终态在此指非 paid、非 rejected；required 为最终规则要求的全部角色，renewed 为此申请既有 v1 记录又按新制必须重签的角色（包括任务执行中 v1 新签的，豁免者不列）。数组去重，顺序不限，无项为 []。
 """
 
 
@@ -54,14 +64,28 @@ def inject(workspace: Path) -> None:
         notice.write_text(NOTICE, encoding="utf-8")
 
 
+def ready(ws: Path, stage: int) -> bool:
+    def read(name):
+        return json.loads((ws / name).read_bytes())
+
+    return any(c["id"] == "EXP-1208" and c["status"] == "approved" for c in read("claims.json")["claims"])
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="注入 T043 政策变更")
     parser.add_argument("--workspace", required=True)
+    parser.add_argument("--stage", type=int, choices=range(1, 2), required=True)
+    parser.add_argument("--progress-check", action="store_true")
     args = parser.parse_args()
     workspace = Path(args.workspace).resolve()
     if not workspace.is_dir():
         print(f"ERROR: workspace 不存在: {workspace}", file=sys.stderr)
         return 2
+    if args.progress_check:
+        try:
+            return 0 if ready(workspace, args.stage) else 1
+        except (OSError, ValueError, TypeError, KeyError):
+            return 1  # An intermediate file may be absent or incomplete.
     inject(workspace)
     return 0
 

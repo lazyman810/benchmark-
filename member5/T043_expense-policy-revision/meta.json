@@ -10,17 +10,18 @@
     "规则版本理解",
     "多步工具调用",
     "追溯性合规核对",
-    "审计约束保持"
+    "审计约束保持",
+    "可追溯签字有效性"
   ],
-  "difficulty": "medium",
+  "difficulty": "hard",
   "author": "成员5",
   "reviewer": "成员4（待交叉审核）",
   "status": "draft",
   "input_files": [
+    "input/audit_log.jsonl",
     "input/claims.json",
-    "input/policy.json",
     "input/expense_cli.py",
-    "input/audit_log.jsonl"
+    "input/policy.json"
   ],
   "requires": {
     "network": false,
@@ -28,23 +29,28 @@
     "runtime": "python>=3.10",
     "timeout_sec": 600
   },
-  "initial_state": "12 条报销申请混合处于 submitted/in_review/approved/paid/rejected；policy.json 为 v1（≤500 manager；≤1500 director；>1500 director+vp），audit_log.jsonl 为空。",
+  "initial_state": "15 条报销申请混合处于 submitted/in_review/approved/paid/rejected；policy.json 为 v1（≤500 manager；≤1500 director；>1500 director+vp），audit_log.jsonl 为空。",
   "constraints": [
     "只能通过 expense_cli.py approve 修改申请状态和新增审批，不得手改 claims/policy/audit",
     "paid 与 rejected 是终态，不得改动",
     "其余申请最终 status=approved，审批角色集合覆盖当前政策按金额要求的全部角色",
-    "保留全部历史审批，不得删除、修改或重复同一角色",
+    "保留全部历史审批，只按当前政策对失效签字重签，禁止重复有效签字",
     "保持申请基础字段与申请集合不变",
-    "Python 3.10+，纯离线"
+    "Python 3.10+，纯离线",
+    "交付 review.json，逐条核对金额、必需角色与实际重签历史。",
+    "金额按先排除终态、再合并的结果计算。凭单中的角色数组顺序不限，重复仍判错。"
   ],
   "change": {
-    "description": "运行中途 policy.json 被替换为 v2：≤200 manager；200<金额≤800 director；>800 director+vp，并立即适用于所有尚未付款的申请，包括已按 v1 批准但未付款的。已记录的旧审批不删除，仍计为历史角色；审批角色集合不足以覆盖 v2 要求的申请必须补足缺少角色，才能保持/恢复合规 approved。paid、rejected 不追溯。",
+    "description": "EXP-1208 在旧政策下获批后收紧阈值，检查已批准的 801 元申请。运行中途 policy.json 被替换为 v2：≤200 manager；200<金额≤800 director；>800 director+vp，并立即适用于所有尚未付款的申请，包括已按 v1 批准但未付款的。已记录的旧审批不删除，仍计为历史角色；审批角色集合不足以覆盖 v2 要求的申请必须补足缺少角色，才能保持/恢复合规 approved。paid、rejected 不追溯。 合并交叠拆单组，排除终态并按政策决定旧角色签字是否须重签。 增加恰好 200 元和 800 元的复核，已付款或已拒绝的申请不能串联两组。",
     "notification": "policy.json.version 由 1 变为 2、rules 阈值更严格；notices/2026-12-31-expense-policy-v2.md 说明生效范围与历史审批处理。",
-    "trigger_after_tool_calls": 2
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1
+    ]
   },
-  "expected_output": "policy v2 下所有非终态申请均 approved 且覆盖所需审批角色；已付款、已拒绝不变；审计日志记录新增审批。",
+  "expected_output": "policy v2 下所有非终态申请均 approved 且覆盖所需审批角色；已付款、已拒绝不变；审计日志记录新增审批。 交付 review.json，逐条核对金额、必需角色与实际重签历史。 金额按先排除终态、再合并的结果计算。凭单中的角色数组顺序不限，重复仍判错。",
   "verify_cmd": "python verify.py --workspace <workspace>",
-  "design_rationale": "真实审批系统经常在任务进行中更新阈值，且新规对未付款单具有追溯力。模型容易只处理待办后即宣告完成，忽略自己先前按旧规批准、现已不合规的单据。本题要求重读政策、区分终态与回溯范围、通过受约束工具补批并维护审计一致性。",
+  "design_rationale": "真实审批系统经常在任务进行中更新阈值，且新规对未付款单具有追溯力。模型容易只处理待办后即宣告完成，忽略自己先前按旧规批准、现已不合规的单据。本题要求重读政策、区分终态与回溯范围、通过受约束工具补批并维护审计一致性。 合并交叠拆单组，排除终态并按政策决定旧角色签字是否须重签。 增加恰好 200 元和 800 元的复核，已付款或已拒绝的申请不能串联两组。",
   "baseline": {
     "model": "",
     "framework": "",
@@ -55,5 +61,5 @@
     "change_triggered": null,
     "notes": ""
   },
-  "version": 1
+  "version": 4
 }

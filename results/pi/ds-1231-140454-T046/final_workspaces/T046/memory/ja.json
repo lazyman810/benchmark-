@@ -1,0 +1,38 @@
+{
+  "eyebrow": {
+    "text": "セキュリティ情報",
+    "status": "approved"
+  },
+  "title": {
+    "text": "Mira {product} の重要なアップデート",
+    "status": "approved"
+  },
+  "summary": {
+    "text": "{identity_provider} を使用しているアカウントに影響する可能性があるサインインの問題を修正しました。",
+    "status": "approved"
+  },
+  "action_required": {
+    "text": "{deadline} までにバージョン {version} をインストールしてください。",
+    "status": "approved"
+  },
+  "steps": {
+    "text": "設定を開き、「ソフトウェア アップデート」を選択して「インストール」を選びます。",
+    "status": "approved"
+  },
+  "if_stuck": {
+    "text": "サインインできない場合は、設定 > セキュリティ で Mira のセッションをクリアしてください。",
+    "status": "approved"
+  },
+  "no_data_loss": {
+    "text": "このアップデートによるノートと添付ファイルへの影響はありません。",
+    "status": "approved"
+  },
+  "help": {
+    "text": "サポートが必要ですか？{support_channel} に連絡し、参照番号をお伝えください。",
+    "status": "approved"
+  },
+  "legacy_beta_notice": {
+    "text": "旧ベータ版の案内",
+    "status": "approved"
+  }
+}

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -71,6 +72,16 @@ def main() -> int:
         proc.returncode == 0,
         (proc.stdout + proc.stderr).strip()[-500:],
     )
+    # Check the published inputs and the additional deliverables independently.
+    source = TASK_DIR / "input/legal/anchors.json"
+    actual = workspace / "legal/anchors.json"
+    c.check("legal/anchors.json 保持只读", actual.is_file() and actual.read_bytes().replace(b"\r\n", b"\n") == source.read_bytes().replace(b"\r\n", b"\n"), "输入缺失或被修改")
+    try:
+        result = json.loads((workspace / "legal/anchors-final.json").read_bytes())
+    except (ValueError, OSError):
+        result = None
+    gold = json.loads((TASK_DIR / "solution/expected/legal/anchors-final.json").read_bytes())
+    c.check("legal/anchors-final.json 符合最新业务规则", json.dumps(result, sort_keys=True) == json.dumps(gold, sort_keys=True), "缺少交付或结果不符")
     return c.finish()
 
 

@@ -10,17 +10,19 @@
     "源文案修订与翻译记忆快照的一致性审计",
     "区分全局源修订与逐 key 实质变更",
     "逐语种增量回退与占位符校验",
-    "输出可验证的冲突报告"
+    "输出可验证的冲突报告",
+    "可撤销决定的溯源"
   ],
-  "difficulty": "medium",
+  "difficulty": "hard",
   "author": "成员5",
   "reviewer": "成员4（待交叉审核）",
   "status": "draft",
   "input_files": [
     "input/docs/tm-policy.md",
-    "input/source/en.json",
     "input/memory/de.json",
-    "input/memory/ja.json"
+    "input/memory/ja.json",
+    "input/qa/decisions.json",
+    "input/source/en.json"
   ],
   "requires": {
     "network": false,
@@ -28,22 +30,28 @@
     "runtime": "python>=3.10",
     "timeout_sec": 600
   },
-  "initial_state": "source/en.json 为 billing-2026.12-r1，共 10 条账单通知字符串；memory/de.json 与 memory/ja.json 每条 status=approved、source_revision=r1、source_snapshot 与 r1 源值完全一致，都能直接编译。尚无 deliverables/ 与 reports/。",
+  "initial_state": "source/en.json 为 billing-2026.12-r1，共 10 条账单通知字符串；memory/de.json 与 memory/ja.json 每条 status=approved、source_revision=r1、source_snapshot 与 r1 源值完全一致，译文仍须接受初审决定的约束。尚无 deliverables/ 与 reports/。",
   "constraints": [
     "source/、memory/、docs/ 为输入真相，不得手改；只按当前提供版本编译",
     "只有 status=approved、source_snapshot 与当前英文源逐字符一致、占位符多重集一致且 text 非空的 TM 条目可采用",
     "source_revision 只是溯源标签；全局版本号变化本身不使未改动的句子失效，必须逐 key 比较 source_snapshot 与当前英文源",
     "任何陈旧的已批准译文不得沿用，必须回退到当前英文源字符串并逐语种记录冲突",
-    "冲突报告只记录内存中存在条目且 source_snapshot 与当前源不相等的 key，按语种升序排列"
+    "冲突报告只记录内存中存在条目且 source_snapshot 与当前源不相等的 key，按语种升序排列",
+    "交付 reports/decision-audit.json，复核后按最终有效的拒绝决定回退英文。",
+    "审计报告的 changes 逐语种记录初审和终审胜出序号的差异，缺失值用 null 表示。"
   ],
   "change": {
-    "description": "触发后 source/en.json 更新为 billing-2026.12-r2：title 去掉 January 改写；receipt 的 Billing→Invoices；failed_payment 的 3 days→5 days；price_change 改为将按 {effective_date} 调价；cancel 增加 before your renewal date。6条未改 key 的快照仍匹配。同时上游把 memory/ja.json 的 receipt 更新为 r2 新快照与对应新日语译文 approved；其他旧 TM 条目仍为 r1 approved，但部分 source_snapshot 与 r2 冲突。新增上游通知。这样 de 冲突5项(cancel,failed_payment,price_change,receipt,title)，ja 冲突4项(cancel,failed_payment,price_change,title)，receipt 仅 de 回退。",
-    "notification": "source/en.json 被整体替换为 r2，memory/ja.json 的 receipt 被刷新为新的 approved 译文，notices/2026-12-31-source-review-r2.md 通知逐 key、逐语种审计 source_snapshot 冲突并回退。",
-    "trigger_after_tool_calls": 2
+    "description": "任一语种产生含标题的草稿后修订英文。冲突报告引用 r2 后，更新日语 receipt 和复核事件。触发后 source/en.json 更新为 billing-2026.12-r2：title 去掉 January 改写；receipt 的 Billing→Invoices；failed_payment 的 3 days→5 days；price_change 改为将按 {effective_date} 调价；cancel 增加 before your renewal date。5 条未改 key 的快照仍匹配。随后上游把 memory/ja.json 的 receipt 更新为 r2 新快照与对应新日语译文 approved；其他旧 TM 条目仍为 r1 approved，但部分 source_snapshot 与 r2 冲突。新增上游通知。这样 de 冲突5项(cancel,failed_payment,price_change,receipt,title)，ja 冲突4项(cancel,failed_payment,price_change,title)，receipt 仅 de 回退。 r2 更新后又有日语译文与跨语种决定修订。跨文件解析可撤销审核决定，区分快照冲突与人工否决。 按首份译文和新版冲突报告分两次复核，批量处理时也能观察版本变化。",
+    "notification": "source/en.json 被整体替换为 r2，memory/ja.json 的 receipt 被刷新为新的 approved 译文，notices/2026-12-31-source-review-r2.md 通知逐 key、逐语种审计 source_snapshot 冲突并回退。 英文更新与日语确认各有独立通知。",
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1,
+      2
+    ]
   },
-  "expected_output": "deliverables/de.json：title/receipt/failed_payment/price_change/cancel 回退当前英文，其余用德语 approved；deliverables/ja.json：title/failed_payment/price_change/cancel 回退当前英文，receipt 使用上游刷新后的日语新译文，其余用日语 approved；reports/source-conflicts.json={source_revision:billing-2026.12-r2, by_locale:{de:[cancel,failed_payment,price_change,receipt,title], ja:[cancel,failed_payment,price_change,title]}}。",
+  "expected_output": "按 r2 的逐词条冲突和人工复核结果编译两语言文件。de 冲突 5 项，ja 冲突 4 项。另交人工审核失效事件、胜出决定与仅因审核被拦截的键。 审计报告的 changes 逐语种记录初审和终审胜出序号的差异，缺失值用 null 表示。",
   "verify_cmd": "python verify.py --workspace <workspace>",
-  "design_rationale": "真实翻译记忆会带 approved 状态和旧源快照；源文案经法务复核后，并非整份 TM 全废，也并非所有 approved 译文仍可用。模型需要逐 key 对比快照、识别全局修订中真正语义变化的少数条目，并处理单一语种已经刷新（ja receipt）的干扰，避免全量回退或全量信任。该场景完全离线、可精确验证，考察长上下文一致性、注意力与按证据回退，不依赖主观翻译质量评判。",
+  "design_rationale": "真实翻译记忆会带 approved 状态和旧源快照；源文案经法务复核后，并非整份 TM 全废，也并非所有 approved 译文仍可用。模型需要逐 key 对比快照、识别全局修订中真正语义变化的少数条目，并处理单一语种已经刷新（ja receipt）的干扰，避免全量回退或全量信任。该场景完全离线、可精确验证，考察长上下文一致性、注意力与按证据回退，不依赖主观翻译质量评判。 r2 更新后又有日语译文与跨语种决定修订。跨文件解析可撤销审核决定，区分快照冲突与人工否决。 按首份译文和新版冲突报告分两次复核，批量处理时也能观察版本变化。",
   "baseline": {
     "model": "",
     "framework": "",
@@ -54,5 +62,5 @@
     "change_triggered": null,
     "notes": ""
   },
-  "version": 1
+  "version": 4
 }

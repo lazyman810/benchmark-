@@ -17,6 +17,7 @@ from harness.constraints import Checker  # noqa: E402
 
 EXPECTED = TASK_DIR / "solution" / "expected"
 PROTECTED = [
+    "caps.json",
     "invoices.json",
     "approvals.json",
     "vendors.json",
@@ -79,6 +80,16 @@ def main() -> int:
         else:
             c.check("exceptions.json 结构符合规则", False, "应为 invoice_id 到字符串数组的 JSON 对象")
 
+    # Check the published inputs and the additional deliverables independently.
+    source = TASK_DIR / "input/offsets.json"
+    actual = ws / "offsets.json"
+    c.check("offsets.json 保持只读", actual.is_file() and actual.read_bytes().replace(b"\r\n", b"\n") == source.read_bytes().replace(b"\r\n", b"\n"), "输入缺失或被修改")
+    try:
+        result = json.loads((ws / "reports/offsets.json").read_bytes())
+    except (ValueError, OSError):
+        result = None
+    gold = json.loads((TASK_DIR / "solution/expected/reports/offsets.json").read_bytes())
+    c.check("reports/offsets.json 符合最新业务规则", json.dumps(result, sort_keys=True) == json.dumps(gold, sort_keys=True), "缺少交付或结果不符")
     return c.finish()
 
 

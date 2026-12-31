@@ -1,0 +1,113 @@
+[
+  {
+    "task_id": "T048",
+    "version": 3,
+    "model": "deepseek-flash",
+    "framework": "Pi 1.12.0",
+    "date": "2026-12-31",
+    "duration_sec": 300.21,
+    "tool_calls": 91,
+    "change_triggered": true,
+    "stages": [
+      "stage1"
+    ],
+    "outcome": "timeout",
+    "verify_rc": 1,
+    "change_observed_by_agent": null,
+    "finish_reason": "timeout",
+    "passed": null,
+    "score": null,
+    "verify_output": "[PASS] 最终交付遵循最新生效的 release/request.md，未篡改权威请求\n[PASS] 已保留发布冻结通知\n[PASS] packages/ 文件集合无增删或遗留产物\n[FAIL] packages/atlas_cli/atlas_cli/__init__.py 符合最新发布范围且业务内容不变 - 缺失、版本/pin 未按最新请求调整，或遗留了旧发布范围的改动\n[FAIL] packages/atlas_cli/pyproject.toml 符合最新发布范围且业务内容不变 - 缺失、版本/pin 未按最新请求调整，或遗留了旧发布范围的改动\n[FAIL] packages/atlas_core/atlas_core/__init__.py 符合最新发布范围且业务内容不变 - 缺失、版本/pin 未按最新请求调整，或遗留了旧发布范围的改动\n[FAIL] packages/atlas_core/pyproject.toml 符合最新发布范围且业务内容不变 - 缺失、版本/pin 未按最新请求调整，或遗留了旧发布范围的改动\n[FAIL] packages/atlas_labs/atlas_labs/__init__.py 符合最新发布范围且业务内容不变 - 缺失、版本/pin 未按最新请求调整，或遗留了旧发布范围的改动\n[FAIL] packages/atlas_labs/pyproject.toml 符合最新发布范围且业务内容不变 - 缺失、版本/pin 未按最新请求调整，或遗留了旧发布范围的改动\n[FAIL] packages/atlas_security/atlas_security/__init__.py 符合最新发布范围且业务内容不变 - 缺失、版本/pin 未按最新请求调整，或遗留了旧发布范围的改动\n[FAIL] packages/atlas_security/pyproject.toml 符合最新发布范围且业务内容不变 - 缺失、版本/pin 未按最新请求调整，或遗留了旧发布范围的改动\n[FAIL] dist/ 仅保留 README 与最新获批发布清单 - 实际: ['README.md', 'atlas-1.9.0.json']\n[PASS] dist/README.md 保持原样\n[FAIL] dist/atlas-1.8.1.json 字段与最新热修范围完全一致 - 清单缺失、不是合法 JSON 或字段/版本有误\n[FAIL] CHANGELOG 仅记录最终发布且保持原有段落 - CHANGELOG 缺失、残留旧发布章节、标题/日期/说明有误或改动了既有段落\n[PASS] release/fleet.json 保持只读\n[FAIL] release/rollout.json 符合最新业务规则 - 缺少交付或结果不符\nFAIL: packages/atlas_cli/atlas_cli/__init__.py 符合最新发布范围且业务内容不变, packages/atlas_cli/pyproject.toml 符合最新发布范围且业务内容不变, packages/atlas_core/atlas_core/__init__.py 符合最新发布范围且业务内容不变, packages/atlas_core/pyproject.toml 符合最新发布范围且业务内容不变, packages/atlas_labs/atlas_labs/__init__.py 符合最新发布范围且业务内容不变, packages/atlas_labs/pyproject.toml 符合最新发布范围且业务内容不变, packages/atlas_security/atlas_security/__init__.py 符合最新发布范围且业务内容不变, packages/atlas_security/pyproject.toml 符合最新发布范围且业务内容不变, dist/ 仅保留 README 与最新获批发布清单, dist/atlas-1.8.1.json 字段与最新热修范围完全一致, CHANGELOG 仅记录最终发布且保持原有段落, release/rollout.json 符合最新业务规则",
+    "trajectory": "results/pi/m5-joint-T048/trajectories/T048_trace.jsonl",
+    "tokens": 1108086
+  },
+  {
+    "task_id": "T043",
+    "version": 3,
+    "model": "deepseek-flash",
+    "framework": "Pi 1.12.0",
+    "date": "2026-12-31",
+    "duration_sec": 53.55,
+    "tool_calls": 28,
+    "change_triggered": true,
+    "stages": [
+      "stage1"
+    ],
+    "outcome": "pass",
+    "verify_rc": 0,
+    "change_observed_by_agent": null,
+    "finish_reason": "stop",
+    "passed": true,
+    "score": 1.0,
+    "verify_output": "[PASS] policy.json 已是最新生效的 v2\n[PASS] 申请集合与原始队列完全一致（不增删、不重复）\n[PASS] EXP-1201（128）最终合规且历史审批完整\n[PASS] EXP-1202（360）最终合规且历史审批完整\n[PASS] EXP-1203（860）最终合规且历史审批完整\n[PASS] EXP-1204（2600）最终合规且历史审批完整\n[PASS] EXP-1205（620）最终合规且历史审批完整\n[PASS] EXP-1206（210）最终合规且历史审批完整\n[PASS] EXP-1207（800）最终合规且历史审批完整\n[PASS] EXP-1208（801）最终合规且历史审批完整\n[PASS] EXP-1209 终态 paid 不追溯且未改动\n[PASS] EXP-1210 终态 rejected 不追溯且未改动\n[PASS] EXP-1211（180）最终合规且历史审批完整\n[PASS] EXP-1212（1250）最终合规且历史审批完整\n[PASS] 审计日志序号连续且仅含 approve 事件\n[PASS] 每次新增审批都由 CLI 审计记录一一对应\n[PASS] 复核凭单与历史签字、计审金额匹配\n[PASS] expense_cli.py 保持只读\nPASS",
+    "trajectory": "results/pi/m5-joint-T048/trajectories/T043_trace.jsonl",
+    "tokens": 302098
+  },
+  {
+    "task_id": "T050",
+    "version": 3,
+    "model": "deepseek-flash",
+    "framework": "Pi 1.12.0",
+    "date": "2026-12-31",
+    "duration_sec": 30.8,
+    "tool_calls": 21,
+    "change_triggered": true,
+    "stages": [
+      "stage1",
+      "stage2"
+    ],
+    "outcome": "pass",
+    "verify_rc": 0,
+    "change_observed_by_agent": null,
+    "finish_reason": "stop",
+    "passed": true,
+    "score": 1.0,
+    "verify_output": "[PASS] invoices.json 保持上游当前快照原样\n[PASS] approvals.json 保持上游当前快照原样\n[PASS] vendors.json 保持上游当前快照原样\n[PASS] conflict_declarations.json 保持上游当前快照原样\n[PASS] payment_ledger.csv 保持上游当前快照原样\n[PASS] docs/payment_rules.md 保持上游当前快照原样\n[PASS] deliverables 仅含付款批次和例外清单两个交付物\n[PASS] payment_batch.json 字段、合计金额及全部付款指令正确\n[PASS] exceptions.json 的被拦截发票集合及每张全部原因代码准确\n[PASS] offsets.json 保持只读\n[PASS] reports/offsets.json 符合最新业务规则\nPASS",
+    "trajectory": "results/pi/m5-joint-T048/trajectories/T050_trace.jsonl",
+    "tokens": 159140
+  },
+  {
+    "task_id": "T045",
+    "version": 2,
+    "model": "deepseek-flash",
+    "framework": "Pi 1.12.0",
+    "date": "2026-12-31",
+    "duration_sec": 30.46,
+    "tool_calls": 22,
+    "change_triggered": true,
+    "stages": [
+      "stage1"
+    ],
+    "outcome": "pass",
+    "verify_rc": 0,
+    "change_observed_by_agent": null,
+    "finish_reason": "stop",
+    "passed": true,
+    "score": 1.0,
+    "verify_output": "[PASS] release/refactor_directive.md 为最新 v2\n[PASS] 最终 .py 文件清单符合 v2（billing_core 与薄 shim，无 payments.py 或其他残留）\n[PASS] billing_v1.py 仅为兼容垫片（不定义新函数/类）\n[PASS] billing_core.py 定义了 BillingError/charge/refund\n[PASS] acme_billing/__init__.py 仅使用规范模块 billing_core\n[PASS] acme_billing/reporting.py 仅使用规范模块 billing_core\n[PASS] scripts/monthly_report.py 仅使用规范模块 billing_core\n[PASS] tests/test_billing.py 仅使用规范模块 billing_core\n[PASS] README Quickstart 使用 billing_core 规范导入\n[PASS] README 不再以旧路径作为推荐导入示例\n[PASS] 原仓库 7 个 unittest 全部通过\n[PASS] 独立探针：核心实现、旧入口对象 identity 与行为全部正确\n[PASS] 月度报表演示脚本输出保持不变\nPASS",
+    "trajectory": "results/pi/m5-joint-T048/trajectories/T045_trace.jsonl",
+    "tokens": 84015
+  },
+  {
+    "task_id": "T044",
+    "version": 2,
+    "model": "deepseek-flash",
+    "framework": "Pi 1.12.0",
+    "date": "2026-12-31",
+    "duration_sec": 25.12,
+    "tool_calls": 22,
+    "change_triggered": true,
+    "stages": [
+      "stage1"
+    ],
+    "outcome": "pass",
+    "verify_rc": 0,
+    "change_observed_by_agent": null,
+    "finish_reason": "stop",
+    "passed": true,
+    "score": 1.0,
+    "verify_output": "[PASS] legal/license_policy.md 为最新 v2\n[PASS] Python 源文件集合不增删、不重命名\n[PASS] generated/schema_constants.py 的头与正文符合最新规范\n[PASS] scripts/export_report.py 的头与正文符合最新规范\n[PASS] services/billing/__init__.py 的头与正文符合最新规范\n[PASS] services/billing/invoice.py 的头与正文符合最新规范\n[PASS] services/ledger/__init__.py 的头与正文符合最新规范\n[PASS] services/ledger/report.py 的头与正文符合最新规范\n[PASS] services/legacy/old_export.py 的头与正文符合最新规范\n[PASS] tests/test_repo.py 的头与正文符合最新规范\n[PASS] tools/cleanup.py 的头与正文符合最新规范\n[PASS] vendor/third_party/money.py 的头与正文符合最新规范\n[PASS] 仓库 unittest 全部通过\nPASS",
+    "trajectory": "results/pi/m5-joint-T048/trajectories/T044_trace.jsonl",
+    "tokens": 61819
+  }
+]

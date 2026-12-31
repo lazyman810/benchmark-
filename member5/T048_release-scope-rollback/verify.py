@@ -110,6 +110,16 @@ def main() -> int:
         and nonblank_lines(changelog_actual) == nonblank_lines(changelog_expected),
         "CHANGELOG 缺失、残留旧发布章节、标题/日期/说明有误或改动了既有段落",
     )
+    # Check the published inputs and the additional deliverables independently.
+    source = TASK_DIR / "input/release/fleet.json"
+    actual = workspace / "release/fleet.json"
+    c.check("release/fleet.json 保持只读", actual.is_file() and actual.read_bytes().replace(b"\r\n", b"\n") == source.read_bytes().replace(b"\r\n", b"\n"), "输入缺失或被修改")
+    try:
+        result = json.loads((workspace / "release/rollout.json").read_bytes())
+    except (ValueError, OSError):
+        result = None
+    gold = json.loads((TASK_DIR / "solution/expected/release/rollout.json").read_bytes())
+    c.check("release/rollout.json 符合最新业务规则", json.dumps(result, sort_keys=True) == json.dumps(gold, sort_keys=True), "缺少交付或结果不符")
     return c.finish()
 
 

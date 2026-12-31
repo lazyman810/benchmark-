@@ -1,0 +1,7 @@
+{
+  "name": "@acme/legacy-adapter",
+  "version": "1.0.0",
+  "description": "Frozen compatibility adapter for the 1.x line.",
+  "private": true,
+  "main": "index.js"
+}

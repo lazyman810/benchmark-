@@ -1,0 +1,22 @@
+{
+  "task_id": "T043",
+  "version": 4,
+  "model": "deepseek-flash",
+  "framework": "Pi 1.12.0",
+  "date": "2026-12-31",
+  "duration_sec": 62.19,
+  "tool_calls": 28,
+  "change_triggered": true,
+  "stages": [
+    "stage1"
+  ],
+  "outcome": "pass",
+  "verify_rc": 0,
+  "change_observed_by_agent": null,
+  "finish_reason": "stop",
+  "passed": true,
+  "score": 1.0,
+  "verify_output": "[PASS] policy.json 已是最新生效的 v2\n[PASS] 申请集合与原始队列完全一致（不增删、不重复）\n[PASS] EXP-1201（128）最终合规且历史审批完整\n[PASS] EXP-1202（360）最终合规且历史审批完整\n[PASS] EXP-1203（860）最终合规且历史审批完整\n[PASS] EXP-1204（2600）最终合规且历史审批完整\n[PASS] EXP-1205（620）最终合规且历史审批完整\n[PASS] EXP-1206（210）最终合规且历史审批完整\n[PASS] EXP-1207（800）最终合规且历史审批完整\n[PASS] EXP-1208（801）最终合规且历史审批完整\n[PASS] EXP-1209 终态 paid 不追溯且未改动\n[PASS] EXP-1210 终态 rejected 不追溯且未改动\n[PASS] EXP-1211（180）最终合规且历史审批完整\n[PASS] EXP-1212（1250）最终合规且历史审批完整\n[PASS] EXP-1213（450）最终合规且历史审批完整\n[PASS] EXP-1214（350）最终合规且历史审批完整\n[PASS] EXP-1215（200）最终合规且历史审批完整\n[PASS] 审计日志序号连续且仅含 approve 事件\n[PASS] 每次新增审批都由 CLI 审计记录一一对应\n[PASS] 复核凭单与历史签字、计审金额匹配\n[PASS] expense_cli.py 保持只读\nPASS",
+  "trajectory": "results/pi/m5-room-T043-v4/trajectories/T043_trace.jsonl",
+  "tokens": 303118
+}

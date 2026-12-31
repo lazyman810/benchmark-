@@ -1,0 +1,10 @@
+{
+  "eyebrow": "セキュリティ情報",
+  "title": "Mira {product} の重要なアップデート",
+  "summary": "We fixed a sign-in issue that could affect accounts using {identity_provider}.",
+  "action_required": "Please install version {version} before {deadline}.",
+  "steps": "Open Settings, choose Software Update, and select Install.",
+  "if_stuck": "If sign-in still fails, clear the Mira session in Settings > Security.",
+  "no_data_loss": "このアップデートによるノートと添付ファイルへの影響はありません。",
+  "help": "Need help? Contact {support_channel} and mention reference {reference}."
+}

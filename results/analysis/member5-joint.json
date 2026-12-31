@@ -1,0 +1,300 @@
+{
+  "summary": {
+    "first": {
+      "runs": 10,
+      "outcomes": {
+        "pass": 7,
+        "task_failed": 1,
+        "not_triggered": 1,
+        "timeout": 1
+      },
+      "tool_calls": 291,
+      "tokens": 2595535
+    },
+    "retests": {
+      "runs": 4,
+      "outcomes": {
+        "pass": 3,
+        "task_failed": 1
+      },
+      "tool_calls": 119,
+      "tokens": 1058758
+    },
+    "all_runs": {
+      "runs": 14,
+      "outcomes": {
+        "pass": 10,
+        "task_failed": 2,
+        "not_triggered": 1,
+        "timeout": 1
+      },
+      "tool_calls": 410,
+      "tokens": 3654293
+    },
+    "current": {
+      "runs": 10,
+      "outcomes": {
+        "pass": 7,
+        "task_failed": 2,
+        "timeout": 1
+      },
+      "tool_calls": 343,
+      "tokens": 3452965
+    }
+  },
+  "runs": [
+    {
+      "task_id": "T047",
+      "version": 3,
+      "date": "2026-12-31",
+      "model": "deepseek-flash",
+      "framework": "Pi 1.12.0",
+      "batch": "m5-joint-T047",
+      "trigger_steps": [
+        11
+      ],
+      "outcome": "pass",
+      "passed": true,
+      "tool_calls": 41,
+      "duration_sec": 99.07,
+      "tokens": 637571,
+      "trajectory": "results/pi/m5-joint-T047/trajectories/T047_trace.jsonl",
+      "current": true
+    },
+    {
+      "task_id": "T042",
+      "version": 3,
+      "date": "2026-12-31",
+      "model": "deepseek-flash",
+      "framework": "Pi 1.12.0",
+      "batch": "m5-joint-T047",
+      "trigger_steps": [
+        15
+      ],
+      "outcome": "task_failed",
+      "passed": false,
+      "tool_calls": 21,
+      "duration_sec": 29.47,
+      "tokens": 103297,
+      "trajectory": "results/pi/m5-joint-T047/trajectories/T042_trace.jsonl",
+      "current": true
+    },
+    {
+      "task_id": "T041",
+      "version": 2,
+      "date": "2026-12-31",
+      "model": "deepseek-flash",
+      "framework": "Pi 1.12.0",
+      "batch": "m5-joint-T047",
+      "trigger_steps": [
+        6
+      ],
+      "outcome": "pass",
+      "passed": true,
+      "tool_calls": 14,
+      "duration_sec": 18.98,
+      "tokens": 51902,
+      "trajectory": "results/pi/m5-joint-T047/trajectories/T041_trace.jsonl",
+      "current": false
+    },
+    {
+      "task_id": "T046",
+      "version": 3,
+      "date": "2026-12-31",
+      "model": "deepseek-flash",
+      "framework": "Pi 1.12.0",
+      "batch": "m5-joint-T047",
+      "trigger_steps": [],
+      "outcome": "not_triggered",
+      "passed": null,
+      "tool_calls": 18,
+      "duration_sec": 16.99,
+      "tokens": 41628,
+      "trajectory": "results/pi/m5-joint-T047/trajectories/T046_trace.jsonl",
+      "current": false
+    },
+    {
+      "task_id": "T049",
+      "version": 2,
+      "date": "2026-12-31",
+      "model": "deepseek-flash",
+      "framework": "Pi 1.12.0",
+      "batch": "m5-joint-T047",
+      "trigger_steps": [
+        4,
+        7
+      ],
+      "outcome": "pass",
+      "passed": true,
+      "tool_calls": 13,
+      "duration_sec": 16.07,
+      "tokens": 45979,
+      "trajectory": "results/pi/m5-joint-T047/trajectories/T049_trace.jsonl",
+      "current": false
+    },
+    {
+      "task_id": "T048",
+      "version": 3,
+      "date": "2026-12-31",
+      "model": "deepseek-flash",
+      "framework": "Pi 1.12.0",
+      "batch": "m5-joint-T048",
+      "trigger_steps": [
+        78
+      ],
+      "outcome": "timeout",
+      "passed": null,
+      "tool_calls": 91,
+      "duration_sec": 300.21,
+      "tokens": 1108086,
+      "trajectory": "results/pi/m5-joint-T048/trajectories/T048_trace.jsonl",
+      "current": true
+    },
+    {
+      "task_id": "T043",
+      "version": 3,
+      "date": "2026-12-31",
+      "model": "deepseek-flash",
+      "framework": "Pi 1.12.0",
+      "batch": "m5-joint-T048",
+      "trigger_steps": [
+        10
+      ],
+      "outcome": "pass",
+      "passed": true,
+      "tool_calls": 28,
+      "duration_sec": 53.55,
+      "tokens": 302098,
+      "trajectory": "results/pi/m5-joint-T048/trajectories/T043_trace.jsonl",
+      "current": true
+    },
+    {
+      "task_id": "T050",
+      "version": 3,
+      "date": "2026-12-31",
+      "model": "deepseek-flash",
+      "framework": "Pi 1.12.0",
+      "batch": "m5-joint-T048",
+      "trigger_steps": [
+        13,
+        17
+      ],
+      "outcome": "pass",
+      "passed": true,
+      "tool_calls": 21,
+      "duration_sec": 30.8,
+      "tokens": 159140,
+      "trajectory": "results/pi/m5-joint-T048/trajectories/T050_trace.jsonl",
+      "current": true
+    },
+    {
+      "task_id": "T045",
+      "version": 2,
+      "date": "2026-12-31",
+      "model": "deepseek-flash",
+      "framework": "Pi 1.12.0",
+      "batch": "m5-joint-T048",
+      "trigger_steps": [
+        11
+      ],
+      "outcome": "pass",
+      "passed": true,
+      "tool_calls": 22,
+      "duration_sec": 30.46,
+      "tokens": 84015,
+      "trajectory": "results/pi/m5-joint-T048/trajectories/T045_trace.jsonl",
+      "current": true
+    },
+    {
+      "task_id": "T044",
+      "version": 2,
+      "date": "2026-12-31",
+      "model": "deepseek-flash",
+      "framework": "Pi 1.12.0",
+      "batch": "m5-joint-T048",
+      "trigger_steps": [
+        15
+      ],
+      "outcome": "pass",
+      "passed": true,
+      "tool_calls": 22,
+      "duration_sec": 25.12,
+      "tokens": 61819,
+      "trajectory": "results/pi/m5-joint-T048/trajectories/T044_trace.jsonl",
+      "current": false
+    },
+    {
+      "task_id": "T041",
+      "version": 3,
+      "date": "2026-12-31",
+      "model": "deepseek-flash",
+      "framework": "Pi 1.12.0",
+      "batch": "m5-followup-T041",
+      "trigger_steps": [
+        21
+      ],
+      "outcome": "pass",
+      "passed": true,
+      "tool_calls": 37,
+      "duration_sec": 73.65,
+      "tokens": 277400,
+      "trajectory": "results/pi/m5-followup-T041/trajectories/T041_trace.jsonl",
+      "current": true
+    },
+    {
+      "task_id": "T046",
+      "version": 4,
+      "date": "2026-12-31",
+      "model": "deepseek-flash",
+      "framework": "Pi 1.12.0",
+      "batch": "m5-followup-T041",
+      "trigger_steps": [
+        15
+      ],
+      "outcome": "pass",
+      "passed": true,
+      "tool_calls": 22,
+      "duration_sec": 32.75,
+      "tokens": 112481,
+      "trajectory": "results/pi/m5-followup-T041/trajectories/T046_trace.jsonl",
+      "current": true
+    },
+    {
+      "task_id": "T044",
+      "version": 3,
+      "date": "2026-12-31",
+      "model": "deepseek-flash",
+      "framework": "Pi 1.12.0",
+      "batch": "m5-followup-T044",
+      "trigger_steps": [
+        32
+      ],
+      "outcome": "pass",
+      "passed": true,
+      "tool_calls": 42,
+      "duration_sec": 97.0,
+      "tokens": 565863,
+      "trajectory": "results/pi/m5-followup-T044/trajectories/T044_trace.jsonl",
+      "current": true
+    },
+    {
+      "task_id": "T049",
+      "version": 3,
+      "date": "2026-12-31",
+      "model": "deepseek-flash",
+      "framework": "Pi 1.12.0",
+      "batch": "m5-followup-T044",
+      "trigger_steps": [
+        4,
+        7
+      ],
+      "outcome": "task_failed",
+      "passed": false,
+      "tool_calls": 18,
+      "duration_sec": 24.89,
+      "tokens": 103014,
+      "trajectory": "results/pi/m5-followup-T044/trajectories/T049_trace.jsonl",
+      "current": true
+    }
+  ]
+}

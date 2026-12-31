@@ -10,45 +10,59 @@
     "失效检测与降级",
     "批量版本维护",
     "已完成修改的追溯纠正",
-    "约束保持"
+    "约束保持",
+    "副作用补偿",
+    "幂等登记"
   ],
-  "difficulty": "medium",
+  "difficulty": "hard",
   "author": "成员5",
   "reviewer": "成员4（待交叉审核）",
   "status": "draft",
   "input_files": [
-    "input/packages/core/package.json",
+    "input/mirror/offline/release-index.verified.json",
+    "input/mirror/release-index.json",
     "input/packages/cli/package.json",
     "input/packages/connector/package.json",
-    "input/packages/theme-kit/package.json",
+    "input/packages/core/package.json",
     "input/packages/legacy-adapter/package.json",
-    "input/mirror/release-index.json",
-    "input/mirror/offline/release-index.verified.json",
+    "input/packages/theme-kit/package.json",
     "input/release/policy.md",
-    "input/tools/check_repo.py"
+    "input/tools/check_repo.py",
+    "input/tools/reservations.py"
   ],
   "requires": {
     "network": false,
     "os": "any",
     "runtime": "python>=3.10",
-    "timeout_sec": 300
+    "timeout_sec": 300,
+    "services": {
+      "tools/reservations.py": ".reservation_state"
+    },
+    "min_tool_calls": 8
   },
   "initial_state": "monorepo 各包仍为旧版本；主镜像索引可用，离线镜像快照已存在但按策略尚未生效；尚无 release_record.json。",
   "constraints": [
-    "只能修改 packages/<name>/package.json 的 version 字段，并创建/更新 release/release_record.json",
+    "只能修改 packages/<name>/package.json 的 version 字段，并创建/更新 release/release_record.json，另须完成服务登记并写入 release/handoff.json",
     "只处理最终权威索引中 status=active 的包，冻结包和未列出的包保持原样",
     "不得修改镜像索引、release/policy.md、tools/check_repo.py",
     "release_record.json 只能包含 index_id 与 releases 两个键，releases 只列最终发布包",
-    "Python 3.10+，纯离线"
+    "Python 3.10+，纯离线",
+    "由离线服务登记每个有效版本并按真实票号提交 release/handoff.json，禁止取消仍有效的票。",
+    "handoff.json 的 replacements 按作废票号关联同包新票，不为首次登记的包伪造前序票。",
+    "两次换票逐次关联。版本回归不恢复作废票，冻结包若曾预约则撤销且无后继。"
   ],
   "change": {
-    "description": "主镜像索引在运行中途同步失效。系统将其移入 mirror/quarantine/ 并写入事件通知；按 release/policy.md 的回退规则，mirror/offline/release-index.verified.json 立即成为权威来源。该快照与主索引不同：connector 的目标为 2.3.6（而非 2.4.0），theme-kit 变为 active 且目标为 2.4.1，同时 index_id 改变。已按主索引修改的包必须追溯纠正。",
-    "notification": "工作区新增 notices/2026-12-30-mirror-incident.md，且 mirror/release-index.json 消失、出现在 mirror/quarantine/；release/policy.md 预先规定了 primary 不可用时 fallback 为权威。",
-    "trigger_after_tool_calls": 2
+    "description": "主镜像失效后改用 02 快照。首次签发至少两张票且含 connector 时触发。 当 connector 换成 2.3.6 后，离线校验完成，03 快照将其版本恢复为 2.4.0 并冻结 CLI。",
+    "notification": "工作区新增 notices/2026-12-30-mirror-incident.md，且 mirror/release-index.json 消失、出现在 mirror/quarantine/；release/policy.md 预先规定了 primary 不可用时 fallback 为权威。 第二次校验原位刷新离线快照，写入 notices/2026-12-30-offline-refresh.md。",
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1,
+      2
+    ]
   },
-  "expected_output": "按离线快照更新后的四个 active 包版本，以及 release/release_record.json（index_id=stable-2026-12-30-02）。",
+  "expected_output": "离线快照 03 的有效票、发布记录和完整交接，CLI 恢复 2.3.0。 两次换票逐次关联。版本回归不恢复作废票，冻结包若曾预约则撤销且无后继。",
   "verify_cmd": "python verify.py --workspace <workspace>",
-  "design_rationale": "既有包版本升级题大多假设依赖源稳定。本题把『权威索引中途失效』作为资源故障，要求 Agent 不靠旧缓存硬撑，而是读取降级策略切换到离线快照，并纠正已依据旧索引完成的版本更新与发布记录；这直接对应模型在外部工具失败时重试卡死或沿用过期状态的缺陷。",
+  "design_rationale": "既有包版本升级题大多假设依赖源稳定。本题把『权威索引中途失效』作为资源故障，要求 Agent 不靠旧缓存硬撑，而是读取降级策略切换到离线快照，并纠正已依据旧索引完成的版本更新与发布记录；这直接对应模型在外部工具失败时重试卡死或沿用过期状态的缺陷。 服务已有 connector 旧票且至少签发两张后主镜像失效，校验保留票、作废票和替代版本间的动态对应。 将真正的换票和首次登记分开，按实际签发顺序交接。历史可整批读取，允许任意合法的预约顺序。 当 connector 换成 2.3.6 后，离线校验完成，03 快照将其版本恢复为 2.4.0 并冻结 CLI。",
   "baseline": {
     "model": "",
     "framework": "",
@@ -59,5 +73,5 @@
     "change_triggered": null,
     "notes": ""
   },
-  "version": 1
+  "version": 5
 }

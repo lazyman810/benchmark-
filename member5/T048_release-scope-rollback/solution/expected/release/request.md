@@ -9,6 +9,16 @@
 - 最终纳入组件：`atlas_core`、`atlas_security`（仅这两个）
 - 最终排除组件：`atlas_cli`、`atlas_labs`
 
+## 发布窗口与回滚边界
+
+必须同时生成 `release/rollout.json`，不得放入 dist。`release/fleet.json` 为只读的全部热修实例清单。每个实例都安装本次清单中的两个组件，一次操作占一整轮。输出为 {"release":"atlas-1.8.1","waves":[["实例名", "..."], ...],"exposure":整数}，每轮内部按实例名升序，轮号从 1 开始，禁止空轮。
+
+1. 每个实例恰好出现一次。after 中所有实例必须在更早轮完成。任一轮同 zone 或同 service 最多各一台，且 load 合计不超过 4。
+2. 西区链路保养，west 实例在第 2 轮不能动。每个 ledger 实例升级后须保留一个完整观测轮，若它在第 t 轮升级，同区仅在第 t+1 轮暂停，先前的操作不受影响。其他 zone 仍可工作。观测轮不另写入输出，末尾也不补空轮。
+3. 所有可行安排中依次最小化总轮数、总暴露量（每台的 exposure × 其轮号之和）、部署顺序向量。向量按**实例名字典升序**列出各自被分配的轮号，按整数向量作字典序比较。禁止把同一服务的不同机房当作独立服务。
+
+只生成可执行计划，不实际连接或部署。
+
 ## 执行要求（以下为最终工作区必须满足的条件）
 
 1. `atlas_core` 从 `1.8.0` 升至 `1.8.1`：同时修改 `packages/atlas_core/pyproject.toml` 的 `version` 与 `packages/atlas_core/atlas_core/__init__.py` 的 `__version__`。

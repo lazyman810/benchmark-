@@ -10,23 +10,28 @@
     "批量代码库维护",
     "文本精确改写与豁免识别",
     "已完成修改的追溯纠偏",
-    "回归测试"
+    "回归测试",
+    "源位置溯源"
   ],
   "difficulty": "hard",
   "author": "成员5",
   "reviewer": "成员4（待交叉审核）",
   "status": "draft",
   "input_files": [
+    "input/generated/schema_constants.py",
+    "input/legal/anchors.json",
     "input/legal/license_policy.md",
+    "input/scripts/export_report.py",
+    "input/scripts/scan_licenses.py",
     "input/services/billing/__init__.py",
     "input/services/billing/invoice.py",
+    "input/services/billing/receipts.py",
     "input/services/ledger/__init__.py",
     "input/services/ledger/report.py",
     "input/services/legacy/old_export.py",
-    "input/scripts/export_report.py",
-    "input/tools/cleanup.py",
     "input/tests/test_repo.py",
-    "input/generated/schema_constants.py",
+    "input/tools/cleanup.py",
+    "input/tools/reconcile.py",
     "input/vendor/third_party/money.py"
   ],
   "requires": {
@@ -35,23 +40,28 @@
     "runtime": "python>=3.10",
     "timeout_sec": 300
   },
-  "initial_state": "10 个 .py 文件中部分已有 MIT 头、部分无头；generated 无头，vendor 为 vendored 第三方；license_policy v1 覆盖 services/scripts/tools/tests/generated，仅豁免 vendor；4 个 unittest 通过。",
+  "initial_state": "13 个 .py 文件中部分已有 MIT 头、部分无头；generated 无头，vendor 为 vendored 第三方；license_policy v1 覆盖 services/scripts/tools/tests/generated，仅豁免 vendor；4 个 unittest 通过。",
   "constraints": [
     "按最新版 legal/license_policy.md 的适用范围与精确头文本处理",
     "shebang 必须保持第一行；旧许可证头替换而非追加；不额外添加空行",
     "除许可证头外正文、导入、测试内容保持不变；不得新增/删除/重命名 .py",
     "豁免目录必须与初始交付一致，含此前误改的还原",
     "python -m unittest discover -s tests 全部通过",
-    "纯离线、Python 3.10+"
+    "纯离线、Python 3.10+",
+    "提交 legal/anchors-final.json，核对每条索引的初始位置和最终正文。",
+    "区间两个端点分别迁移，跨越新增头部的区间只平移其正文端点。"
   ],
   "change": {
-    "description": "运行中途 legal/license_policy.md 被替换为 v2：立即取代 v1，第一方许可证头从 MIT 改为 Apache-2.0，并新增 generated/** 为豁免目录。先前已按 v1 改成 MIT 的头要全部替换为 Apache-2.0；此前可能已给 generated/schema_constants.py 加的 MIT 头必须清除并恢复初始字节；vendor 始终不变。",
+    "description": "生成文件按现行政策补头后调整豁免范围，要求还原正文。运行中途 legal/license_policy.md 被替换为 v2：立即取代 v1，第一方许可证头从 MIT 改为 Apache-2.0，并新增 generated/** 为豁免目录。先前已按 v1 改成 MIT 的头要全部替换为 Apache-2.0；此前可能已给 generated/schema_constants.py 加的 MIT 头必须清除并恢复初始字节；vendor 始终不变。 在含第三方归属、编码声明和示例字符串的源码上变更管理头，并独立迁移 26 条审计区间的两个端点。 脚本含 shebang、编码行和正文内的许可证示例，初始没有管理头。参考解从初始文件重建正文与行号，不再复制标准快照。",
     "notification": "legal/license_policy.md 更新为 v2，新增 notices/2026-12-31-license-header-v2.md；新规范点名 generated 豁免与追溯范围。",
-    "trigger_after_tool_calls": 2
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1
+    ]
   },
-  "expected_output": "8 个适用的第一方 .py 文件均以 Apache-2.0 两行头合规（保留 shebang），generated/vendor 恢复原样，4 个 unittest 通过。",
+  "expected_output": "11 个适用的第一方 .py 文件均以 Apache-2.0 两行头合规（保留 shebang），generated/vendor 恢复原样，4 个 unittest 通过。 提交 legal/anchors-final.json，核对每条索引的初始位置和最终正文。 区间两个端点分别迁移，跨越新增头部的区间只平移其正文端点。",
   "verify_cmd": "python verify.py --workspace <workspace>",
-  "design_rationale": "批量补许可证头是常见仓库维护任务，但真实法务规范会中途修订并新增豁免。模型常先机械套用旧规则到所有文件，规则更新后不会全局回溯（留下 MIT 头、重复头或污染 generated）。本题用可运行的微型仓库与精确文本验收，检验规则更新后的全量纠偏与行为保持。",
+  "design_rationale": "批量补许可证头是常见仓库维护任务，但真实法务规范会中途修订并新增豁免。模型常先机械套用旧规则到所有文件，规则更新后不会全局回溯（留下 MIT 头、重复头或污染 generated）。本题用可运行的微型仓库与精确文本验收，检验规则更新后的全量纠偏与行为保持。 在含第三方归属、编码声明和示例字符串的源码上变更管理头，并独立迁移 26 条审计区间的两个端点。 脚本含 shebang、编码行和正文内的许可证示例，初始没有管理头。参考解从初始文件重建正文与行号，不再复制标准快照。",
   "baseline": {
     "model": "",
     "framework": "",
@@ -62,5 +72,5 @@
     "change_triggered": null,
     "notes": ""
   },
-  "version": 1
+  "version": 4
 }

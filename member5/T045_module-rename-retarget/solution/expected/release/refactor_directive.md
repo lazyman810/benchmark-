@@ -9,6 +9,13 @@
 
 同时，外部插件仍然依赖历史导入路径 `acme_billing.billing_v1`。因此该路径不能删除：它必须保留为极薄的兼容垫片（compatibility shim），从 `billing_core` 重新导出 `BillingError`、`charge`、`refund`，让旧插件导入到与规范模块**同一个**对象；不得在其中复制实现或定义独立版本。
 
+## 插件入口兼容性
+
+同时更新 `release/routes.json`。不要遗留 payments 目标。每个入口最终解析到的对象名必须与最初一致，路由键、label 和其他元数据原样保留。
+
+- 合同锁定的外部路由为 reseller、wholesale、returns、partner-errors，必须解析到历史路径 acme_billing.billing_v1。其余均为内部路由，必须解析到规范路径 acme_billing.billing_core。
+- 对原有直接入口，仅替换 target 中的模块名。对原有 alias，若它与直接引用的下一路由属于同类，保留原 alias。跨类时只将该入口的 alias 替换成 target，直接指向本类模块的原始对象。每个入口恰有 target 或 alias 之一。
+
 ## 必须满足的最终状态
 
 1. 规范实现位于 `acme_billing/billing_core.py`：包含从原模块迁移的全部实现（`BillingError`、`charge`、`refund`），签名、返回结构、异常继承和行为保持不变。

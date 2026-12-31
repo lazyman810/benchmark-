@@ -60,6 +60,8 @@ def main() -> int:
         and set(actual_ids) == set(init_by_id),
         f"实际 ID: {actual_ids}",
     )
+    basis = read_json(SOLUTION / "expected/basis.json")
+    report = {}
     new_approval_tuples: list[tuple] = []
     for actual in actual_claims:
         cid = actual.get("id")
@@ -85,9 +87,13 @@ def main() -> int:
             problems.append("已有审批记录被删除或篡改")
             approvals = []
         new = approvals[len(old) :]
-        roles = [a.get("role") for a in approvals if isinstance(a, dict)]
-        if len(roles) != len(set(roles)):
-            problems.append("存在重复角色审批")
+        pairs = [(a.get("role"), a.get("policy_version")) for a in approvals if isinstance(a, dict)]
+        refresh = set(expected_policy["renew_roles"]) if cid not in expected_policy["carry_forward"] else set()
+        v1 = {r for r,v in pairs if v == 1}
+        v2 = {r for r,v in pairs if v == 2}
+        if len(pairs) != len(v1) + len(v2) or (v1 & v2) - refresh:
+            problems.append("重复有效签字")
+        roles = (v1 - refresh) | v2
         for rec in new:
             if not isinstance(rec, dict) or set(rec) != {"role", "policy_version"}:
                 problems.append(f"新增审批记录结构非法: {rec!r}")
@@ -97,10 +103,12 @@ def main() -> int:
             if version not in policies or role not in VALID_ROLES:
                 problems.append(f"新增审批政策版本或角色非法: {rec!r}")
                 continue
-            if role not in required_roles(initial["amount_cny"], policies[version]):
+            if role not in required_roles(initial["amount_cny"] if version == 1 else basis[cid], policies[version]):
                 problems.append(f"角色 {role} 不是 v{version} 对该金额要求的角色")
             new_approval_tuples.append((cid, role, version))
-        required = set(required_roles(initial["amount_cny"], policy_now))
+        required = set(required_roles(basis[cid], expected_policy))
+        report[cid] = dict(basis_cny=basis[cid], required=sorted(required),
+                           renewed=sorted(required & refresh & v1))
         if not required.issubset(set(roles)):
             problems.append(f"缺少必需角色: {sorted(required - set(roles))}")
         if actual.get("status") != "approved":
@@ -136,6 +144,22 @@ def main() -> int:
             Counter(audit_tuples) == Counter(new_approval_tuples),
             f"审计事件 {audit_tuples!r}；状态新增审批 {new_approval_tuples!r}",
         )
+    try:
+        received = read_json(workspace / "review.json")
+        for item in received.values():
+            if type(item["basis_cny"]) is not int:
+                raise TypeError("invalid amount")
+            for field in ("required", "renewed"):
+                if not isinstance(item[field], list):
+                    raise TypeError("invalid roles")
+                item[field].sort()
+    except (AttributeError, KeyError, OSError, ValueError, TypeError):
+        received = None
+    c.check("复核凭单与历史签字、计审金额匹配", received == report, "复核金额或签字分类不匹配")
+    # Check the published inputs and the additional deliverables independently.
+    source = TASK_DIR / "input/expense_cli.py"
+    actual = workspace / "expense_cli.py"
+    c.check("expense_cli.py 保持只读", actual.is_file() and actual.read_bytes().replace(b"\r\n", b"\n") == source.read_bytes().replace(b"\r\n", b"\n"), "输入缺失或被修改")
     return c.finish()
 
 

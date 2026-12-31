@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -45,6 +46,17 @@ PLAN_V2 = """# Mira 4.2.1 安全公告本地化发布计划 v2
 }
 ```
 
+## 公告片段的语言一致性
+
+每个语种单独处理。先按常规规则选译文，再执行以下定向回退要求，直到没有新变化。下表左侧片段只要依赖的任一右侧片段回退英文，也必须回退英文。该要求只从右侧向左侧传播。未列出的片段仍按常规规则处理。
+
+- steps 依赖 action_required、if_stuck
+- summary 依赖 steps、no_data_loss
+- if_stuck 依赖 help
+- action_required 依赖 summary
+
+请在 `reports/fallback.json` 按语种 ja、zh-TW 分别提交两个键名数组。`direct` 列出常规规则下直接回退的键，`propagated` 仅列出因依赖追加回退的键。每个数组内顺序任意，不得重复。报告放在发布目录外。最终值为回退英文的原文或通过全部检查的译文。
+
 两个语种文件都必须按 `docs/localization_rules.md` 从 `source/advisory_en.json` 与对应翻译记忆逐 key 编译：只有 approved 且占位符一致的译文才用，否则回退英文源字符串。不要把翻译记忆里不在源文案中的旧 key 带出去。
 """
 
@@ -66,16 +78,43 @@ def inject(workspace: Path) -> None:
     notice.parent.mkdir(parents=True, exist_ok=True)
     if not notice.is_file() or notice.read_text(encoding="utf-8") != NOTICE:
         notice.write_text(NOTICE, encoding="utf-8", newline="\n")
+    updates = Path(__file__).resolve().parent / "updates"
+    for rel in ("source/advisory_en.json", "memory/ja.json", "memory/zh-TW.json"):
+        (workspace / rel).write_bytes((updates / rel).read_bytes())
+    path = workspace / "memory/ja.json"
+    memory = json.loads(path.read_bytes())
+    memory["title"]["status"] = "approved"
+    path.write_text(json.dumps(memory, ensure_ascii=False, indent=2) + "\n", encoding="utf8", newline="\n")
+    (workspace / "notices/ja-title.md").write_text(
+        "日文标题终审完成，请按当前翻译记忆重新核对发布包。其余规则不变。\n", encoding="utf8")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="注入 T046 本地化发布目标切换")
     parser.add_argument("--workspace", required=True)
+    parser.add_argument("--stage", type=int, choices=[1], required=True)
+    parser.add_argument("--progress-check", action="store_true")
     args = parser.parse_args()
     workspace = Path(args.workspace).resolve()
     if not workspace.is_dir():
         print(f"ERROR: workspace 不存在: {workspace}", file=sys.stderr)
         return 2
+    if args.progress_check:
+        for lang in ("fr-FR", "de-DE"):
+            try:
+                draft = json.loads((workspace / f"deliverables/{lang}.json").read_bytes())
+                if isinstance(draft, dict) and draft.get("footer"):
+                    return 0
+            except (OSError, ValueError):
+                continue
+        try:
+            manifest = json.loads((workspace / "deliverables/manifest.json").read_bytes())
+            # Any newly submitted package is a review event, including a wrong target.
+            candidate = manifest["release_id"]
+            return 0 if (isinstance(candidate, str) and candidate.strip()
+                         and candidate != "mira-4.2-launch-preview") else 1
+        except (OSError, ValueError, TypeError, KeyError):
+            return 1
     inject(workspace)
     return 0
 

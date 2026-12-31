@@ -38,6 +38,8 @@ def main() -> int:
                     item.unlink()
     for rel in MODIFIED:
         shutil.copy2(EXPECTED / rel, workspace / rel)
+    from reconcile import generate
+    generate(workspace)
     return 0
 
 

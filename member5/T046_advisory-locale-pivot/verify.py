@@ -74,6 +74,18 @@ def main() -> int:
                 c.check(f"{rel} 未带入源文案之外的旧 key", set(actual) == set(source), f"key 集合: {sorted(actual)}")
                 strings_ok = all(isinstance(v, str) and v.strip() for v in actual.values())
                 c.check(f"{rel} 所有译文值均为非空字符串", strings_ok, "存在空值或非字符串")
+    policy = ws / "release_plan.md"
+    c.check("保留生效发布计划", policy.is_file() and same_text_bytes(policy, EXPECTED/"release_plan.md"),
+            "发布计划缺失或被修改")
+    report, err = read_json(ws / "reports/fallback.json")
+    expected_report, _ = read_json(EXPECTED / "reports/fallback.json")
+    try:
+        for locale in report.values():
+            for field in ("direct", "propagated"):
+                locale[field].sort()
+    except (AttributeError, KeyError, TypeError):
+        report = None
+    c.check("逐语种回退原因", not err and report == expected_report, "直接回退与依赖传播分类错误")
     return c.finish()
 
 

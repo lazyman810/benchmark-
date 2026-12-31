@@ -4,47 +4,41 @@
 from __future__ import annotations
 
 import argparse
+import json
+import re
 from pathlib import Path
 
 SOLUTION_DIR = Path(__file__).resolve().parent
 TASK_DIR = SOLUTION_DIR.parent
-HEADER = (
-    "# Copyright (c) 2026 Acme Labs\n"
-    "# SPDX-License-Identifier: Apache-2.0\n"
-)
-APPLICABLE_DIRS = ("services", "scripts", "tools", "tests")
-EXEMPT_DIRS = ("generated", "vendor")
-
-
-def add_apache_header(text: str) -> str:
-    lines = text.splitlines(keepends=True)
-    prefix = ""
-    if lines and lines[0].startswith("#!"):
-        prefix = lines.pop(0)
-    while lines and (
-        lines[0].startswith("# Copyright (c) 2026 Acme Labs")
-        or lines[0].startswith("# SPDX-License-Identifier:")
-    ):
-        lines.pop(0)
-    return prefix + HEADER + "".join(lines)
-
-
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--workspace", required=True)
     workspace = Path(parser.parse_args().workspace).resolve()
-    for top in APPLICABLE_DIRS:
-        for path in sorted((workspace / top).rglob("*.py")):
-            text = path.read_bytes().decode("utf-8")
-            path.write_bytes(add_apache_header(text).encode("utf-8"))
-    for top in EXEMPT_DIRS:
-        source_root = TASK_DIR / "input" / top
-        for src in sorted(source_root.rglob("*")):
-            if not src.is_file():
-                continue
-            dst = workspace / src.relative_to(TASK_DIR / "input")
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            dst.write_bytes(src.read_bytes())
+    original = TASK_DIR / "input"
+    index = json.loads((original / "legal/anchors.json").read_bytes())
+    final = {}
+    header = ["# Copyright (c) 2026 Acme Labs", "# SPDX-License-Identifier: Apache-2.0"]
+    for src in original.rglob("*.py"):
+        rel = src.relative_to(original)
+        contents = src.read_bytes()
+        eol = "\r\n" if b"\r\n" in contents else "\n"
+        lines = contents.decode("utf8").splitlines(keepends=True)
+        at = int(lines[0].startswith("#!"))
+        if re.match(r"^#.*coding[:=]", lines[at]):
+            at += 1
+        shift = 0
+        if rel.parts[0] not in {"vendor", "generated"}:
+            existing = [v.rstrip("\r\n") for v in lines[at:at+2]]
+            width = 2 if existing == [header[0], "# SPDX-License-Identifier: MIT"] else 0
+            shift = 2 - width
+            lines[at:at+width] = [line + eol for line in header]
+        (workspace / rel).write_bytes("".join(lines).encode("utf8"))
+        for entry in index:
+            if entry["path"] == rel.as_posix():
+                final[entry["id"]] = {"path": entry["path"], **{
+                    k: entry[k] + (shift if entry[k] > at else 0) for k in ("start", "end")
+                }}
+    (workspace / "legal/anchors-final.json").write_text(json.dumps(final, indent=2), encoding="utf8")
     return 0
 
 

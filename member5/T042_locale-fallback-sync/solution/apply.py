@@ -20,6 +20,8 @@ def main() -> int:
     report = workspace / "reports" / "locale_sync_report.json"
     report.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(expected / "reports" / "locale_sync_report.json", report)
+    from reconcile import generate
+    generate(workspace)
     return 0
 
 

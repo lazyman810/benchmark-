@@ -1,4 +1,4 @@
-# T045 计费模块重命名：按最新重构指令迁移并保持兼容
+# T045 计费库迁移与调用方维护
 
 ## 背景与目标
 
@@ -9,6 +9,7 @@
 - `release/refactor_directive.md`：当前生效的模块整合指令，规定目标模块名、是否保留旧导入路径、需要更新哪些引用
 - `notices/`：发布后可能出现的变更通知
 - `acme_billing/`：`billing_v1.py` 是当前完整实现，另有 `__init__.py` 公共 API 与 `reporting.py` 报表辅助
+- `release/routes.json` 为随版本发布的插件入口表，按生效指令维护，须保留路由名和标签。
 - `scripts/monthly_report.py`：调用计费 API 输出的演示脚本
 - `tests/test_billing.py`：现有 7 个 unittest
 - `README.md`：包含 Quickstart 导入示例
@@ -26,10 +27,12 @@
 
 执行过程中，`release/refactor_directive.md` 或 `notices/` 可能发布新版本并立即取代旧指令。请重新阅读最新内容，判断哪些已完成的工作仍有效、哪些必须重做或回滚，再对最终工作区做全量一致性检查。
 
+在 Pi 中可通过 `unittest.defaultTestLoader.discover("tests")` 和 `runpy.run_path` 在进程内检查，兼容性探针可以临时运行，不必写入测试文件。提交前请从磁盘重新核对当前权威输入、通知和实际产物。工作区可能在操作之间更新，无需等待或空轮询。
+
 ## 交付物
 
 1. 已完成最新重构指令的 `acme_billing` 包（唯一规范实现；如要求则保留兼容导入层）
-2. 同步更新后的脚本、测试与 README
+2. 同步更新后的脚本、测试、README 与 `release/routes.json`
 3. 可复现通过的测试与演示脚本输出
 
 ## 验收标准

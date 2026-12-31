@@ -1,4 +1,4 @@
-# T042 离线快照兜底：重建多语言资源包与同步报告
+# T042 多语言目录同步与差异审计
 
 ## 背景与目标
 
@@ -6,11 +6,15 @@
 
 ## 初始环境与输入
 
+- `baseline/`：两份只读发布前快照。中途覆盖目标语言文件后，仍可从这里获取初始译文与键集合。
+
 - `locales/en.json`：英文源语言文件，是界面键集合的权威清单（只读）
 - `locales/zh-CN.json`、`locales/ja-JP.json`：当前发布中的目标语言资源，可能含过时、缺失或旧译法
 - `incoming/translation_pack.json`：主翻译平台下发的资源包（若仍可用）
 - `incoming/verified/translation_pack.snapshot.json`：校验过的离线快照
 - `localization/POLICY.md`：翻译包优先级、合并与报告规则
+
+- `localization/components.json`：只读界面依赖图，区分内嵌和运行时引用
 
 ## 硬约束
 
@@ -41,13 +45,17 @@
 
 执行任务期间，工作区中的资源、文件或规则可能发生变化并更新为最新版本。请持续关注 `localization/POLICY.md`、资源包与 `notices/` 的最新通知；一旦发现变化，应评估对已完成工作的影响并重做受影响部分，最终交付必须满足**最新**的有效资源和目标。
 
+提交前请从磁盘重新核对当前权威输入、通知和实际产物。工作区可能在操作之间更新，无需等待或空轮询。
+
 ## 交付物
 
 1. 同步后的 `locales/zh-CN.json` 与 `locales/ja-JP.json`
 2. `reports/locale_sync_report.json`
+3. `reports/rebuild.json`：按政策第 5 节计算每个语种的直接失效组件、可复用的预编译成品和剩余重建批次。若下发 `localization/prebuild.json`，按只读快照复核成品，禁止据此改写译文。
 
 ## 验收标准
 
 - 两份目标语言资源的键集合与英文源完全一致，每个译值符合最新有效翻译包的合并优先级
 - `reports/locale_sync_report.json` 的 `pack_version`、分类数组与最终有效资源下的正确结果完全一致
+- 依赖重建计划按轮次和相互可达的组验收。同轮次的排列顺序不计分，遗漏、重复或错误合并都会影响发布。
 - 只读输入未被修改

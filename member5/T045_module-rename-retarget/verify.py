@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import json
 import re
 import subprocess
 import sys
@@ -149,16 +150,24 @@ def main() -> int:
         except SyntaxError as exc:
             c.check("billing_core.py 可解析", False, str(exc))
 
+    c.json_equals("插件路由保留同类转发与跨类兼容入口", workspace/"release/routes.json",
+                  json.loads((EXPECTED/"release/routes.json").read_bytes()))
     for rel in INTERNAL_FILES:
         body = text_of(workspace / rel)
-        c.check(
-            f"{rel} 仅使用规范模块 billing_core",
-            body is not None
-            and "billing_core" in body
-            and "billing_v1" not in body
-            and "payments" not in body,
-            "缺失、未更新到 billing_core，或仍引用旧目标/旧路径",
-        )
+        modules = set()
+        try:
+            for node in ast.walk(ast.parse(body or "")):
+                if isinstance(node, ast.Import):
+                    modules.update(a.name.rsplit(".", 1)[-1] for a in node.names)
+                elif isinstance(node, ast.ImportFrom):
+                    modules.add((node.module or "").rsplit(".", 1)[-1])
+                    if node.module in (None, "acme_billing"):
+                        modules.update(a.name for a in node.names)
+        except SyntaxError:
+            modules.clear()
+        c.check(f"{rel} 仅使用规范模块 billing_core",
+                "billing_core" in modules and modules.isdisjoint({"billing_v1", "payments"}),
+                "核对实际导入语句，注释和标签不参与判断")
 
     readme = text_of(workspace / "README.md")
     canonical = "from acme_billing.billing_core import charge, refund"

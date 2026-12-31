@@ -4,7 +4,15 @@
 
 ## 安装和离线预检
 
-使用已配置 DeepSeek 的 Pi CLI，密钥交给 Pi 管理。Windows 采用托管安装版 Pi，另需 Node.js、npm、Python 3.10+。在 Windows 上已使用 Node 22、宿主 Python 3.14 验证。以下依赖安装需要联网，预检和复验无需调用模型。
+使用已配置 DeepSeek 的 Pi CLI，密钥交给 Pi 管理。另需 Node.js、npm、Python 3.10+。Windows 可使用托管安装版 Pi，也可在项目根目录安装本地版。
+
+```powershell
+npm.cmd install --prefix tmp/pi-cli --ignore-scripts --no-audit --no-fund @earendil-works/pi-coding-agent@1.12.0
+.\scripts\pi\pi.cmd --version
+.\scripts\pi\pi.cmd
+```
+
+在 Pi 中输入 `/login`，选择 DeepSeek 并按提示登录。本地版优先于托管版，使用独立的 `tmp/pi-agent` 配置目录。该目录可能含登录凭据，打包提交时排除整个 `tmp/`。使用本地版时，下面的 `pi` 命令请换成 `.\scripts\pi\pi.cmd`。依赖安装需要联网，预检和复验无需调用模型。
 
 ```sh
 pi --version

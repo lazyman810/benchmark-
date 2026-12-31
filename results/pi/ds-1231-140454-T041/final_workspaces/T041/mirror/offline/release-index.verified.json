@@ -1,0 +1,13 @@
+{
+  "index_id": "stable-2026-12-30-02",
+  "channel": "release",
+  "generated_at": "2026-12-30T09:10:00+08:00",
+  "verification": "offline-signed-snapshot",
+  "packages": [
+    {"name": "@acme/core", "status": "active", "target_version": "2.4.0"},
+    {"name": "@acme/cli", "status": "active", "target_version": "2.4.0"},
+    {"name": "@acme/connector", "status": "active", "target_version": "2.3.6"},
+    {"name": "@acme/theme-kit", "status": "active", "target_version": "2.4.1"},
+    {"name": "@acme/legacy-adapter", "status": "frozen", "target_version": "1.0.0"}
+  ]
+}

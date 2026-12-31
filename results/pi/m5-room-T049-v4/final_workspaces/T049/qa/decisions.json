@@ -1,0 +1,165 @@
+[
+  {
+    "seq": 1,
+    "action": "reject",
+    "locale": "de",
+    "key": "receipt"
+  },
+  {
+    "seq": 3,
+    "action": "reject",
+    "locale": "de",
+    "key": "summary"
+  },
+  {
+    "seq": 5,
+    "action": "reject",
+    "locale": "de",
+    "key": "help"
+  },
+  {
+    "seq": 7,
+    "action": "reject",
+    "locale": "de",
+    "key": "tax"
+  },
+  {
+    "seq": 9,
+    "action": "accept",
+    "locale": "de",
+    "key": "summary"
+  },
+  {
+    "seq": 11,
+    "action": "retract",
+    "target": 3
+  },
+  {
+    "seq": 13,
+    "action": "retract",
+    "target": 7
+  },
+  {
+    "seq": 15,
+    "action": "retract",
+    "target": 13
+  },
+  {
+    "seq": 17,
+    "action": "retract",
+    "target": 8
+  },
+  {
+    "seq": 19,
+    "action": "retract",
+    "target": 9
+  },
+  {
+    "seq": 21,
+    "action": "accept",
+    "locale": "ja",
+    "key": "title"
+  },
+  {
+    "seq": 23,
+    "action": "retract",
+    "target": 17
+  },
+  {
+    "seq": 25,
+    "action": "retract",
+    "target": 14
+  },
+  {
+    "seq": 27,
+    "action": "retract",
+    "target": 16
+  },
+  {
+    "seq": 29,
+    "action": "retract",
+    "target": 18
+  },
+  {
+    "seq": 2,
+    "action": "accept",
+    "locale": "ja",
+    "key": "receipt"
+  },
+  {
+    "seq": 4,
+    "action": "reject",
+    "locale": "ja",
+    "key": "greeting"
+  },
+  {
+    "seq": 6,
+    "action": "accept",
+    "locale": "ja",
+    "key": "help"
+  },
+  {
+    "seq": 8,
+    "action": "reject",
+    "locale": "ja",
+    "key": "summary"
+  },
+  {
+    "seq": 10,
+    "action": "reject",
+    "locale": "ja",
+    "key": "receipt"
+  },
+  {
+    "seq": 12,
+    "action": "retract",
+    "target": 4
+  },
+  {
+    "seq": 14,
+    "action": "accept",
+    "locale": "de",
+    "key": "tax"
+  },
+  {
+    "seq": 16,
+    "action": "retract",
+    "target": 5
+  },
+  {
+    "seq": 18,
+    "action": "reject",
+    "locale": "de",
+    "key": "payment_method"
+  },
+  {
+    "seq": 20,
+    "action": "retract",
+    "target": 11
+  },
+  {
+    "seq": 22,
+    "action": "retract",
+    "target": 10
+  },
+  {
+    "seq": 24,
+    "action": "retract",
+    "target": 12
+  },
+  {
+    "seq": 26,
+    "action": "retract",
+    "target": 4
+  },
+  {
+    "seq": 28,
+    "action": "retract",
+    "target": 26
+  },
+  {
+    "seq": 30,
+    "action": "retract",
+    "target": 28
+  }
+]

@@ -2,7 +2,7 @@
 """仓库结构与题目元数据自检（动态重规划方向）。
 
 用法：
-    python scripts/validate.py              # 检查 tasks/ 下所有正式题目
+    python scripts/validate.py              # 检查 tasks/ 和成员目录的正式题目
     python scripts/validate.py T001 T002    # 只检查指定题目
     python scripts/validate.py --require-50 # 额外检查 50 题完整性（编号、领域、变化类型矩阵）
     python scripts/validate.py --json       # 输出 JSON 汇总
@@ -247,9 +247,19 @@ def validate_task(task_dir: Path) -> tuple[list[str], list[str], dict | None]:
             for key in ("description", "notification"):
                 if not non_empty_str(change.get(key)):
                     errors.append(f"change.{key} 必须是非空字符串")
-            trigger = change.get("trigger_after_tool_calls")
-            if not isinstance(trigger, int) or isinstance(trigger, bool) or trigger < 1:
-                errors.append("change.trigger_after_tool_calls 必须是正整数")
+            mode = change.get("trigger_mode", "tool_calls")
+            if mode == "tool_calls":
+                trigger = change.get("trigger_after_tool_calls")
+                if type(trigger) is not int or trigger < 1:
+                    errors.append("change.trigger_after_tool_calls 必须是正整数")
+            elif mode in ("staged", "progress"):
+                field = "progress_stages" if mode == "progress" else "trigger_stages"
+                values = change.get(field)
+                if (not isinstance(values, list) or not values or
+                        any(type(v) is not int or v < 1 for v in values) or values != sorted(set(values))):
+                    errors.append(f"change.{field} 必须是非空严格递增正整数列表")
+            else:
+                errors.append("不支持的 change.trigger_mode")
 
     if "expected_output" in meta and not non_empty_str(meta.get("expected_output")):
         errors.append("expected_output 不能为空")
@@ -315,6 +325,9 @@ def main() -> int:
         p for p in TASKS_DIR.iterdir()
         if p.is_dir() and not p.name.startswith("_") and p.name != "schema" and not p.name.startswith(".")
     )
+
+    for member in sorted(ROOT.glob("member[1-5]")):
+        task_dirs.extend(sorted(d for d in member.glob("T*_*") if d.is_dir()))
 
     if args.ids:
         wanted = set(args.ids)

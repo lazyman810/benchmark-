@@ -1,7 +1,11 @@
-# T041 参考解
+# T041 离线镜像回切
 
-`apply.py` 以离线校验快照 `stable-2026-12-30-02` 为准：把 `@acme/core`、`@acme/cli`、`@acme/connector`、`@acme/theme-kit` 的 `package.json.version` 分别设置为 2.4.0、2.4.0、2.3.6、2.4.1，并写入 `release/release_record.json`。
+主镜像失效后先改用 02 快照，connector 需要撤销 2.4.0 票，改订 2.3.6。校验完成后，03 快照替换 02。connector 版本回到 2.4.0，仍须重新登记。CLI 恢复为 2.3.0，只有曾经预约时才需要撤销。core 2.4.0 和 theme-kit 2.4.1 保留有效预约或首次登记。legacy-adapter 维持原状。
 
-`@acme/legacy-adapter` 为冻结包，保持 1.0.0。`expected/release_record.json` 是标准发布记录。
+`apply.py` 在两次变更均生效后执行。`reconcile.py` 按实际历史逐次串联同包票号。验收器独立核对三张 connector 票的版本、顺序和状态，允许 CLI 在冻结前尚未登记。`retained` 只按首次镜像失效边界与最终有效票的交集计算。
 
-参考解只应在 `trigger.py` 注入资源失效后执行；它不会修改受保护的策略、工具或索引。
+## 本次迭代
+
+当 connector 换成 2.3.6 后，离线校验完成，03 快照将其版本恢复为 2.4.0 并冻结 CLI。
+
+两次换票逐次关联。版本回归不恢复作废票，冻结包若曾预约则撤销且无后继。

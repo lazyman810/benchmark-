@@ -1,0 +1,7 @@
+{
+  "name": "@acme/cli",
+  "version": "2.4.0",
+  "description": "Command line interface for Acme deployments.",
+  "private": true,
+  "main": "index.js"
+}

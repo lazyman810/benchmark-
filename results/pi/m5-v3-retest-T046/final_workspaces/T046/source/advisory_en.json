@@ -1,0 +1,10 @@
+{
+  "eyebrow": "SECURITY ADVISORY",
+  "title": "Important update for Mira {product}",
+  "summary": "We fixed a sign-in issue that could affect accounts using {identity_provider}.",
+  "action_required": "Please install version {version} before {deadline}.",
+  "steps": "Open Settings, choose Software Update, and select Install.",
+  "if_stuck": "If sign-in still fails, clear the Mira session in Settings > Security.",
+  "no_data_loss": "Your notes and attachments are not affected by this update.",
+  "help": "Need help? Contact {support_channel} and mention reference {reference}."
+}

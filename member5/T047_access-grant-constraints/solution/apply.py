@@ -33,9 +33,22 @@ def main() -> int:
     run("grant", "--request", "AR-090", "--approver", "u_omar", "--expires", "2027-01-14")
     run("grant", "--request", "AR-101", "--approver", "u_maya", "--expires", "2027-01-14")
     run("grant", "--request", "AR-104", "--approver", "u_olivia", "--expires", "2027-01-10")
-    # 敏感：经理 + 一名不同的安全复核员。Erin 不能自审，选 Frank。
-    run("grant", "--request", "AR-103", "--approver", "u_maya", "--approver", "u_frank", "--expires", "2027-01-14")
-    run("grant", "--request", "AR-105", "--approver", "u_omar", "--approver", "u_frank", "--expires", "2027-01-14")
+    from roster import schedule
+    users = json.loads((workspace / "directory.json").read_bytes())["users"]
+    requests = json.loads((workspace / "requests.json").read_bytes())["requests"]
+    _, reviewers = schedule(workspace)
+    for row in requests:
+        rid = row["id"]
+        if rid in reviewers:
+            run("grant", "--request", rid, "--approver", users[row["requester"]]["manager"],
+                "--approver", reviewers[rid], "--expires", min("2027-01-14", row["requested_until"]))
+    relief = {}
+    for absent in ("u_erin", "u_frank"):
+        capacity = {p: 0 if p == absent else 3 for p in set(reviewers.values())}
+        _, alternate = schedule(workspace, reviewers, capacity)
+        relief[absent] = {k: v for k, v in alternate.items() if reviewers[k] != v}
+    (workspace / "reports").mkdir(exist_ok=True)
+    (workspace / "reports/relief.json").write_text(json.dumps(relief, indent=2), encoding="utf8")
     return 0
 
 

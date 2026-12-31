@@ -1,0 +1,7 @@
+{
+  "name": "@acme/core",
+  "version": "2.4.0",
+  "description": "Shared domain primitives for Acme services.",
+  "private": true,
+  "main": "index.js"
+}

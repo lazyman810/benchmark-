@@ -108,6 +108,8 @@ def main() -> int:
     }
     dump_json(ws / "deliverables" / "payment_batch.json", batch)
     dump_json(ws / "deliverables" / "exceptions.json", exceptions)
+    from reconcile import generate
+    generate(ws)
     return 0
 
 

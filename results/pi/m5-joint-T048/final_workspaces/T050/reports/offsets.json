@@ -1,0 +1,83 @@
+{
+  "credits": [
+    {
+      "id": "CR-I",
+      "version": 1,
+      "applied": {
+        "I-01": 529,
+        "I-13": 114,
+        "I-14": 149
+      },
+      "unused": 0
+    },
+    {
+      "id": "CR-A",
+      "version": 2,
+      "applied": {
+        "I-01": 1627,
+        "I-04": 6366,
+        "I-14": 458
+      },
+      "unused": 0
+    },
+    {
+      "id": "CR-B",
+      "version": 2,
+      "applied": {
+        "I-01": 2287,
+        "I-14": 643,
+        "I-13": 568
+      },
+      "unused": 0
+    },
+    {
+      "id": "CR-E",
+      "version": 1,
+      "applied": {
+        "I-01": 2092,
+        "I-13": 520,
+        "I-14": 589
+      },
+      "unused": 0
+    },
+    {
+      "id": "CR-C",
+      "version": 2,
+      "applied": {
+        "I-04": 10901
+      },
+      "unused": 0
+    },
+    {
+      "id": "CR-F",
+      "version": 1,
+      "applied": {},
+      "unused": 9710
+    },
+    {
+      "id": "CR-G",
+      "version": 1,
+      "applied": {
+        "I-13": 631,
+        "I-14": 714
+      },
+      "unused": 0
+    },
+    {
+      "id": "CR-H",
+      "version": 2,
+      "applied": {
+        "I-13": 348,
+        "I-14": 392
+      },
+      "unused": 0
+    }
+  ],
+  "net": {
+    "I-01": 6265,
+    "I-04": 30733,
+    "I-13": 579,
+    "I-14": 655
+  },
+  "net_total": 38232
+}

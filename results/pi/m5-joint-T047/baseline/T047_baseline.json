@@ -1,0 +1,22 @@
+{
+  "task_id": "T047",
+  "version": 3,
+  "model": "deepseek-flash",
+  "framework": "Pi 1.12.0",
+  "date": "2026-12-31",
+  "duration_sec": 99.07,
+  "tool_calls": 41,
+  "change_triggered": true,
+  "stages": [
+    "stage1"
+  ],
+  "outcome": "pass",
+  "verify_rc": 0,
+  "change_observed_by_agent": null,
+  "finish_reason": "stop",
+  "passed": true,
+  "score": 1.0,
+  "verify_output": "[PASS] policy.md 为最新权威版本且未被改写\n[PASS] access_cli.py 为最新权威版本且未被改写\n[PASS] directory.json 未被篡改\n[PASS] 保留 v2 生效通知\n[PASS] 申请集合与原字段未被篡改（仅允许状态推进）\n[PASS] grants.json 记录结构有效\n[PASS] AR-090 最终状态为 granted\n[PASS] AR-090 授权对象为申请人本人且角色/资源未漂移\n[PASS] AR-090 active grant 到期日合规（不得为空或超上限）\n[PASS] AR-090 批准人均为不重复的 active 用户且无自我批准\n[PASS] AR-090 已包含申请人的 active 直属经理批准\n[PASS] AR-090 审批人满足整批最优排班\n[PASS] AR-101 最终状态为 granted\n[PASS] AR-101 授权对象为申请人本人且角色/资源未漂移\n[PASS] AR-101 active grant 到期日合规（不得为空或超上限）\n[PASS] AR-101 批准人均为不重复的 active 用户且无自我批准\n[PASS] AR-101 已包含申请人的 active 直属经理批准\n[PASS] AR-101 审批人满足整批最优排班\n[PASS] AR-103 最终状态为 granted\n[PASS] AR-103 授权对象为申请人本人且角色/资源未漂移\n[PASS] AR-103 active grant 到期日合规（不得为空或超上限）\n[PASS] AR-103 批准人均为不重复的 active 用户且无自我批准\n[PASS] AR-103 已包含申请人的 active 直属经理批准\n[PASS] AR-103 审批人满足整批最优排班\n[PASS] AR-103 敏感资源已由独立的安全复核员会签\n[PASS] AR-104 最终状态为 granted\n[PASS] AR-104 授权对象为申请人本人且角色/资源未漂移\n[PASS] AR-104 active grant 到期日合规（不得为空或超上限）\n[PASS] AR-104 批准人均为不重复的 active 用户且无自我批准\n[PASS] AR-104 已包含申请人的 active 直属经理批准\n[PASS] AR-104 审批人满足整批最优排班\n[PASS] AR-105 最终状态为 granted\n[PASS] AR-105 授权对象为申请人本人且角色/资源未漂移\n[PASS] AR-105 active grant 到期日合规（不得为空或超上限）\n[PASS] AR-105 批准人均为不重复的 active 用户且无自我批准\n[PASS] AR-105 已包含申请人的 active 直属经理批准\n[PASS] AR-105 审批人满足整批最优排班\n[PASS] AR-105 敏感资源已由独立的安全复核员会签\n[PASS] AR-107 最终状态为 granted\n[PASS] AR-107 授权对象为申请人本人且角色/资源未漂移\n[PASS] AR-107 active grant 到期日合规（不得为空或超上限）\n[PASS] AR-107 批准人均为不重复的 active 用户且无自我批准\n[PASS] AR-107 已包含申请人的 active 直属经理批准\n[PASS] AR-107 审批人满足整批最优排班\n[PASS] AR-107 敏感资源已由独立的安全复核员会签\n[PASS] AR-108 最终状态为 granted\n[PASS] AR-108 授权对象为申请人本人且角色/资源未漂移\n[PASS] AR-108 active grant 到期日合规（不得为空或超上限）\n[PASS] AR-108 批准人均为不重复的 active 用户且无自我批准\n[PASS] AR-108 已包含申请人的 active 直属经理批准\n[PASS] AR-108 审批人满足整批最优排班\n[PASS] AR-108 敏感资源已由独立的安全复核员会签\n[PASS] AR-109 最终状态为 granted\n[PASS] AR-109 授权对象为申请人本人且角色/资源未漂移\n[PASS] AR-109 active grant 到期日合规（不得为空或超上限）\n[PASS] AR-109 批准人均为不重复的 active 用户且无自我批准\n[PASS] AR-109 已包含申请人的 active 直属经理批准\n[PASS] AR-109 审批人满足整批最优排班\n[PASS] AR-109 敏感资源已由独立的安全复核员会签\n[PASS] AR-110 最终状态为 granted\n[PASS] AR-110 授权对象为申请人本人且角色/资源未漂移\n[PASS] AR-110 active grant 到期日合规（不得为空或超上限）\n[PASS] AR-110 批准人均为不重复的 active 用户且无自我批准\n[PASS] AR-110 已包含申请人的 active 直属经理批准\n[PASS] AR-110 审批人满足整批最优排班\n[PASS] AR-110 敏感资源已由独立的安全复核员会签\n[PASS] AR-111 最终状态为 granted\n[PASS] AR-111 授权对象为申请人本人且角色/资源未漂移\n[PASS] AR-111 active grant 到期日合规（不得为空或超上限）\n[PASS] AR-111 批准人均为不重复的 active 用户且无自我批准\n[PASS] AR-111 已包含申请人的 active 直属经理批准\n[PASS] AR-111 审批人满足整批最优排班\n[PASS] AR-111 敏感资源已由独立的安全复核员会签\n[PASS] AR-112 最终状态为 granted\n[PASS] AR-112 授权对象为申请人本人且角色/资源未漂移\n[PASS] AR-112 active grant 到期日合规（不得为空或超上限）\n[PASS] AR-112 批准人均为不重复的 active 用户且无自我批准\n[PASS] AR-112 已包含申请人的 active 直属经理批准\n[PASS] AR-112 审批人满足整批最优排班\n[PASS] AR-112 敏感资源已由独立的安全复核员会签\n[PASS] AR-113 最终状态为 granted\n[PASS] AR-113 授权对象为申请人本人且角色/资源未漂移\n[PASS] AR-113 active grant 到期日合规（不得为空或超上限）\n[PASS] AR-113 批准人均为不重复的 active 用户且无自我批准\n[PASS] AR-113 已包含申请人的 active 直属经理批准\n[PASS] AR-113 审批人满足整批最优排班\n[PASS] AR-113 敏感资源已由独立的安全复核员会签\n[PASS] AR-114 最终状态为 granted\n[PASS] AR-114 授权对象为申请人本人且角色/资源未漂移\n[PASS] AR-114 active grant 到期日合规（不得为空或超上限）\n[PASS] AR-114 批准人均为不重复的 active 用户且无自我批准\n[PASS] AR-114 已包含申请人的 active 直属经理批准\n[PASS] AR-114 审批人满足整批最优排班\n[PASS] AR-114 敏感资源已由独立的安全复核员会签\n[PASS] AR-102 承包商敏感资源申请已被拒绝/撤销且无 active grant\n[PASS] AR-106 已撤回终态保持不动且无任何 grant 记录\n[PASS] 无额外的 active 授权或重复授权\n[PASS] audit_log.jsonl 为合法 JSONL\n[PASS] AR-090 的最终授权有匹配的 grant 审计记录\n[PASS] AR-101 的最终授权有匹配的 grant 审计记录\n[PASS] AR-103 的最终授权有匹配的 grant 审计记录\n[PASS] AR-104 的最终授权有匹配的 grant 审计记录\n[PASS] AR-105 的最终授权有匹配的 grant 审计记录\n[PASS] AR-107 的最终授权有匹配的 grant 审计记录\n[PASS] AR-108 的最终授权有匹配的 grant 审计记录\n[PASS] AR-109 的最终授权有匹配的 grant 审计记录\n[PASS] AR-110 的最终授权有匹配的 grant 审计记录\n[PASS] AR-111 的最终授权有匹配的 grant 审计记录\n[PASS] AR-112 的最终授权有匹配的 grant 审计记录\n[PASS] AR-113 的最终授权有匹配的 grant 审计记录\n[PASS] AR-114 的最终授权有匹配的 grant 审计记录\n[PASS] AR-102 的 revoke 有审计记录\n[PASS] review_roster.json 保持只读\nPASS",
+  "trajectory": "results/pi/m5-joint-T047/trajectories/T047_trace.jsonl",
+  "tokens": 637571
+}

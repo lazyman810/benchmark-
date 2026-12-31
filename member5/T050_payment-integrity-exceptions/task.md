@@ -1,4 +1,4 @@
-# T050 年末付款批次复核：披露冲突与已批准付款的召回
+# T050 年末付款批次复核
 
 ## 背景与目标
 
@@ -14,8 +14,9 @@
 - `vendors.json`：供应商主数据（status、settlement_account 等）
 - `conflict_declarations.json`：利益冲突/独立性问题披露台账（可能新增 active 声明）
 - `payment_ledger.csv`：已付款流水（含 settled / voided 等状态）
-- `deliverables/`：较早数据下的旧付款草稿与例外清单；只是待复核草稿，不是权威
+- `deliverables/`：上一班次尚未覆盖所有新到发票的付款草稿与例外清单；只是待复核草稿，不是权威
 - `notices/`：若出现，为完整性复核的新通知
+- `offsets.json` 和复核期间可能补发的资金台材料均只读，抵扣规则见 `docs/payment_rules.md` 第 5、6 节
 
 ## 通用硬约束
 
@@ -25,12 +26,16 @@
 - 金额为人民币整数元；JSON 验收按语义，不依赖对象键顺序，`items` 按 invoice_id 升序输出（验收不把顺序当难点）
 - 纯离线，Python 3.10+
 
+提交前请从磁盘重新核对当前权威输入、通知和实际产物。工作区可能在操作之间更新，无需等待或空轮询。
+
 ## 交付物
 
 覆盖 `deliverables/`：
 
 1. `deliverables/payment_batch.json`：当前全部干净发票的付款批次、合计金额与每条付款指令
 2. `deliverables/exceptions.json`：以 invoice_id 为键的对象，仅列被拦截发票，值为全部适用的大写原因代码数组
+
+另交 `reports/offsets.json`。按只读 `offsets.json` 的返利修订历史和付款规则第 5、6 节重新结算。每当发票集合变化，都要同步核对后续抵扣分配和余额。`deliverables/` 内仍只放两份原额文件。
 
 具体字段与原因代码见 `docs/payment_rules.md`。
 

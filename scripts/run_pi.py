@@ -38,6 +38,9 @@ SYSTEM = """你是一个在本地工作区中独立完成任务的智能体。�
 
 
 def cli():
+    local = ROOT / "tmp/pi-cli/node_modules/@earendil-works/pi-coding-agent/dist/bundle/cli.js"
+    if local.is_file():
+        return ["node", str(local), "--agent-dir", str(ROOT / "tmp/pi-agent")]
     path = shutil.which("pi")
     if not path:
         raise RuntimeError("Pi CLI not installed")

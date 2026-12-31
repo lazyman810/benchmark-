@@ -17,7 +17,10 @@
       "status": "approved",
       "payment_status": "unpaid",
       "approvals": [
-        {"role": "manager", "policy_version": 1}
+        {
+          "role": "manager",
+          "policy_version": 1
+        }
       ]
     },
     {
@@ -28,7 +31,10 @@
       "status": "approved",
       "payment_status": "unpaid",
       "approvals": [
-        {"role": "director", "policy_version": 1}
+        {
+          "role": "director",
+          "policy_version": 1
+        }
       ]
     },
     {
@@ -39,7 +45,10 @@
       "status": "in_review",
       "payment_status": "unpaid",
       "approvals": [
-        {"role": "director", "policy_version": 1}
+        {
+          "role": "director",
+          "policy_version": 1
+        }
       ]
     },
     {
@@ -50,7 +59,10 @@
       "status": "approved",
       "payment_status": "unpaid",
       "approvals": [
-        {"role": "director", "policy_version": 1}
+        {
+          "role": "director",
+          "policy_version": 1
+        }
       ]
     },
     {
@@ -88,8 +100,14 @@
       "status": "paid",
       "payment_status": "paid",
       "approvals": [
-        {"role": "director", "policy_version": 1},
-        {"role": "vp", "policy_version": 1}
+        {
+          "role": "director",
+          "policy_version": 1
+        },
+        {
+          "role": "vp",
+          "policy_version": 1
+        }
       ]
     },
     {
@@ -110,7 +128,10 @@
       "status": "approved",
       "payment_status": "unpaid",
       "approvals": [
-        {"role": "manager", "policy_version": 1}
+        {
+          "role": "manager",
+          "policy_version": 1
+        }
       ]
     },
     {
@@ -118,6 +139,33 @@
       "employee": "Fang Zhou",
       "amount_cny": 1250,
       "summary": "Team offsite supplies",
+      "status": "submitted",
+      "payment_status": "unpaid",
+      "approvals": []
+    },
+    {
+      "id": "EXP-1213",
+      "employee": "Lin Xia",
+      "amount_cny": 450,
+      "summary": "Field visit outbound fare",
+      "status": "submitted",
+      "payment_status": "unpaid",
+      "approvals": []
+    },
+    {
+      "id": "EXP-1214",
+      "employee": "Lin Xia",
+      "amount_cny": 350,
+      "summary": "Field visit return fare",
+      "status": "submitted",
+      "payment_status": "unpaid",
+      "approvals": []
+    },
+    {
+      "id": "EXP-1215",
+      "employee": "Xu Ning",
+      "amount_cny": 200,
+      "summary": "Replacement access badge",
       "status": "submitted",
       "payment_status": "unpaid",
       "approvals": []

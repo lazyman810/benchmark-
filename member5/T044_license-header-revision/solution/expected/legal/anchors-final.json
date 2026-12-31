@@ -1,0 +1,132 @@
+{
+  "LIC-001": {
+    "path": "generated/schema_constants.py",
+    "start": 1,
+    "end": 4
+  },
+  "LIC-002": {
+    "path": "generated/schema_constants.py",
+    "start": 1,
+    "end": 2
+  },
+  "LIC-003": {
+    "path": "scripts/export_report.py",
+    "start": 1,
+    "end": 20
+  },
+  "LIC-004": {
+    "path": "scripts/export_report.py",
+    "start": 4,
+    "end": 5
+  },
+  "LIC-005": {
+    "path": "scripts/scan_licenses.py",
+    "start": 1,
+    "end": 13
+  },
+  "LIC-006": {
+    "path": "scripts/scan_licenses.py",
+    "start": 5,
+    "end": 6
+  },
+  "LIC-007": {
+    "path": "services/billing/__init__.py",
+    "start": 3,
+    "end": 7
+  },
+  "LIC-008": {
+    "path": "services/billing/__init__.py",
+    "start": 3,
+    "end": 4
+  },
+  "LIC-009": {
+    "path": "services/billing/invoice.py",
+    "start": 3,
+    "end": 18
+  },
+  "LIC-010": {
+    "path": "services/billing/invoice.py",
+    "start": 3,
+    "end": 4
+  },
+  "LIC-011": {
+    "path": "services/billing/receipts.py",
+    "start": 1,
+    "end": 8
+  },
+  "LIC-012": {
+    "path": "services/billing/receipts.py",
+    "start": 4,
+    "end": 5
+  },
+  "LIC-013": {
+    "path": "services/ledger/__init__.py",
+    "start": 3,
+    "end": 7
+  },
+  "LIC-014": {
+    "path": "services/ledger/__init__.py",
+    "start": 3,
+    "end": 4
+  },
+  "LIC-015": {
+    "path": "services/ledger/report.py",
+    "start": 3,
+    "end": 16
+  },
+  "LIC-016": {
+    "path": "services/ledger/report.py",
+    "start": 3,
+    "end": 4
+  },
+  "LIC-017": {
+    "path": "services/legacy/old_export.py",
+    "start": 3,
+    "end": 8
+  },
+  "LIC-018": {
+    "path": "services/legacy/old_export.py",
+    "start": 3,
+    "end": 4
+  },
+  "LIC-019": {
+    "path": "tests/test_repo.py",
+    "start": 3,
+    "end": 35
+  },
+  "LIC-020": {
+    "path": "tests/test_repo.py",
+    "start": 3,
+    "end": 4
+  },
+  "LIC-021": {
+    "path": "tools/cleanup.py",
+    "start": 1,
+    "end": 13
+  },
+  "LIC-022": {
+    "path": "tools/cleanup.py",
+    "start": 4,
+    "end": 5
+  },
+  "LIC-023": {
+    "path": "tools/reconcile.py",
+    "start": 3,
+    "end": 6
+  },
+  "LIC-024": {
+    "path": "tools/reconcile.py",
+    "start": 3,
+    "end": 4
+  },
+  "LIC-025": {
+    "path": "vendor/third_party/money.py",
+    "start": 1,
+    "end": 6
+  },
+  "LIC-026": {
+    "path": "vendor/third_party/money.py",
+    "start": 1,
+    "end": 2
+  }
+}

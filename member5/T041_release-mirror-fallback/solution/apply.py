@@ -11,8 +11,8 @@ from pathlib import Path
 SOLUTION_DIR = Path(__file__).resolve().parent
 TARGETS = {
     "core": "2.4.0",
-    "cli": "2.4.0",
-    "connector": "2.3.6",
+    "cli": "2.3.0",
+    "connector": "2.4.0",
     "theme-kit": "2.4.1",
     "legacy-adapter": "1.0.0",
 }
@@ -30,6 +30,8 @@ def main() -> int:
     out = workspace / "release" / "release_record.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(SOLUTION_DIR / "expected" / "release_record.json", out)
+    from reconcile import generate
+    generate(workspace)
     return 0
 
 

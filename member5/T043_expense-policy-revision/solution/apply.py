@@ -26,11 +26,18 @@ def main() -> int:
     workspace = Path(parser.parse_args().workspace).resolve()
     policy = json.loads((workspace / "policy.json").read_text(encoding="utf-8"))
     claims = json.loads((workspace / "claims.json").read_text(encoding="utf-8"))["claims"]
+    report = {}
+    basis = json.loads((HERE / "expected/basis.json").read_bytes())
     for claim in claims:
         if claim["status"] in ("paid", "rejected"):
             continue
-        required = required_roles(claim["amount_cny"], policy)
-        present = [a["role"] for a in claim["approvals"]]
+        cid = claim["id"]
+        required = required_roles(basis[cid], policy)
+        renew = set(policy["renew_roles"]) if cid not in policy["carry_forward"] else set()
+        old = {a["role"] for a in claim["approvals"] if a["policy_version"] == 1}
+        present = (old - renew) | {a["role"] for a in claim["approvals"] if a["policy_version"] == 2}
+        report[cid] = dict(basis_cny=basis[cid], required=sorted(required),
+                           renewed=sorted(old & renew & set(required)))
         for role in required:
             if role in present:
                 continue
@@ -46,6 +53,7 @@ def main() -> int:
                 cwd=workspace,
                 check=True,
             )
+    (workspace / "review.json").write_text(json.dumps(report, indent=2), encoding="utf8")
     return 0
 
 

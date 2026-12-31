@@ -12,22 +12,19 @@
     "占位符完整性校验与回退",
     "清理已作废发布产物并重建清单"
   ],
-  "difficulty": "medium",
+  "difficulty": "hard",
   "author": "成员5",
   "reviewer": "成员4（待交叉审核）",
   "status": "draft",
   "input_files": [
-    "input/release_plan.md",
-    "input/docs/localization_rules.md",
-    "input/source/launch_en.json",
-    "input/source/advisory_en.json",
-    "input/memory/fr-FR.json",
-    "input/memory/de-DE.json",
-    "input/memory/ja.json",
-    "input/memory/zh-TW.json",
-    "input/deliverables/manifest.json",
+    "input/deliverables/de-DE.json",
     "input/deliverables/fr-FR.json",
-    "input/deliverables/de-DE.json"
+    "input/deliverables/manifest.json",
+    "input/docs/localization_rules.md",
+    "input/memory/de-DE.json",
+    "input/memory/fr-FR.json",
+    "input/release_plan.md",
+    "input/source/launch_en.json"
   ],
   "requires": {
     "network": false,
@@ -35,22 +32,27 @@
     "runtime": "python>=3.10",
     "timeout_sec": 600
   },
-  "initial_state": "release_plan.md v1 要求为 Mira 4.2 启动公告发布 fr-FR、de-DE 本地化包（memory 中两者的 launch 译文均 approved）；输入 deliverables 中留有旧版预览 manifest 与两语种半成品草稿。source/advisory_en.json、memory/ja.json、memory/zh-TW.json 已备好安全公告材料，但 v1 未将其列为目标。",
+  "initial_state": "release_plan.md v1 要求为 Mira 4.2 启动公告发布 fr-FR、de-DE 本地化包（memory 中两者的 launch 译文均 approved）；输入 deliverables 中留有旧版预览 manifest 与两语种半成品草稿。新目标素材随评审结果下发。",
   "constraints": [
     "以最新 release_plan.md 与 notices/ 为准，执行中的目标变更立即生效并取代旧计划",
     "source/、memory/、docs/ 只读；不得自造译文或替换/删除占位符",
     "仅采用 status=approved 且占位符多重集与英文源完全一致的 TM 文本；缺失、draft 或其他状态、占位符不一致一律回退到英文源字符串",
     "输出语种 JSON 只包含对应英文源文件的全部 key，不得带入 TM 中已废弃的额外 key",
-    "deliverables 最终只含当前目标语种文件与 manifest，不得残留旧目标产物"
+    "deliverables 最终只含当前目标语种文件与 manifest，不得残留旧目标产物",
+    "发布目录外另交 reports/fallback.json，按语种区分直接与传递回退，数组顺序不限。",
+    "客户可先提交清单或先写任一语种。验收范围和依赖传播规则同 v5。"
   ],
   "change": {
-    "description": "触发后 release_plan.md 被 v2 取代并新增 notices/2026-12-31-locale-goal-pivot.md：原 Mira 4.2 启动公告（fr-FR、de-DE）因发布延期而取消，整个本地化目标改为尽快交付 Mira 4.2.1 安全公告的 ja 与 zh-TW 版本；源文件改为 source/advisory_en.json，manifest release_id 改为 mira-4.2.1-advisory，目标清单变为 [ja, zh-TW]，并须删除旧目标在 deliverables 中的 fr-FR.json、de-DE.json 和旧 manifest。新目标翻译需按稳定规则校验 approved 与占位符，部分条目回退英文。",
-    "notification": "release_plan.md 全文改为 v2 发布计划并新增 notices/2026-12-31-locale-goal-pivot.md，明确旧目标作废、新源文件、新语种集合与 manifest 字段。",
-    "trigger_after_tool_calls": 2
+    "description": "法语或德语补齐 footer，或任一新发布编号取代预览编号后更换发布目标并发布日文标题终审结果。触发后 release_plan.md 被 v2 取代并新增 notices/2026-12-31-locale-goal-pivot.md：原 Mira 4.2 启动公告（fr-FR、de-DE）因发布延期而取消，整个本地化目标改为尽快交付 Mira 4.2.1 安全公告的 ja 与 zh-TW 版本；源文件改为 source/advisory_en.json，manifest release_id 改为 mira-4.2.1-advisory，目标清单变为 [ja, zh-TW]，并须删除旧目标在 deliverables 中的 fr-FR.json、de-DE.json 和旧 manifest。新目标翻译需按稳定规则校验 approved 与占位符，部分条目回退英文。 目标切换后公告片段可能互相依赖。各语种独立求回退集合，循环只有受到实际回退影响才会传播。 首版只提供获批素材。备用目标材料保存在 updates/，由评审事件写入工作区。",
+    "notification": "release_plan.md 全文改为 v2 发布计划并新增 notices/2026-12-31-locale-goal-pivot.md，明确旧目标作废、新源文件、新语种集合与 manifest 字段。 终审另发 notices/ja-title.md。",
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1
+    ]
   },
-  "expected_output": "deliverables/ 最终仅含 ja.json、zh-TW.json、manifest.json；manifest={release_id:mira-4.2.1-advisory, source_locale:en, target_locales:[ja,zh-TW], files:[deliverables/ja.json,deliverables/zh-TW.json]}。ja 的 help 因 approved 译文缺少 {reference} 回退英文；zh-TW 的 eyebrow 因 TM 缺失回退英文、no_data_loss 因 draft 回退英文；其余使用 approved 且占位符一致的译文，忽略 TM 中多余旧 key。",
+  "expected_output": "deliverables/ 最终仅含 ja.json、zh-TW.json、manifest.json；manifest={release_id:mira-4.2.1-advisory, source_locale:en, target_locales:[ja,zh-TW], files:[deliverables/ja.json,deliverables/zh-TW.json]}。ja 的 help 因 approved 译文缺少 {reference} 回退英文；zh-TW 的 eyebrow 因 TM 缺失回退英文、no_data_loss 因 draft 回退英文；其余键还要按生效目标的片段依赖处理，忽略 TM 中多余旧 key。 发布目录外另交 reports/fallback.json，按语种区分直接与传递回退，数组顺序不限。 客户可先提交清单或先写任一语种。验收范围和依赖传播规则同 v5。",
   "verify_cmd": "python verify.py --workspace <workspace>",
-  "design_rationale": "真实的本地化冲刺常被突发安全公告抢占发布目标。模型不仅要会翻译记忆合成，还要在计划更新后主动放弃旧目标：继续产出 fr/de、保留旧 manifest，或把旧版文件留在 deliverables，都是目标未真正切换的典型失败。回退规则、占位符校验、额外草稿 key 也提供可确定验收的细粒度错误点，且全部为离线静态文件，不依赖外部翻译服务。",
+  "design_rationale": "真实的本地化冲刺常被突发安全公告抢占发布目标。模型不仅要会翻译记忆合成，还要在计划更新后主动放弃旧目标：继续产出 fr/de、保留旧 manifest，或把旧版文件留在 deliverables，都是目标未真正切换的典型失败。回退规则、占位符校验、额外草稿 key 也提供可确定验收的细粒度错误点，且全部为离线静态文件，不依赖外部翻译服务。 目标切换后公告片段可能互相依赖。各语种独立求回退集合，循环只有受到实际回退影响才会传播。 首版只提供获批素材。备用目标材料保存在 updates/，由评审事件写入工作区。",
   "baseline": {
     "model": "",
     "framework": "",
@@ -61,5 +63,5 @@
     "change_triggered": null,
     "notes": ""
   },
-  "version": 1
+  "version": 6
 }

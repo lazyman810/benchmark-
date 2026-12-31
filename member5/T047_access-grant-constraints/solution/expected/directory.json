@@ -1,14 +1,101 @@
 {
   "as_of": "2026-12-31",
   "users": {
-    "u_alice": {"name": "Alice Zhang", "status": "active", "employment_type": "employee", "is_manager": false, "security_reviewer": false, "manager": "u_maya"},
-    "u_bob": {"name": "Bob Liu", "status": "active", "employment_type": "contractor", "is_manager": false, "security_reviewer": false, "manager": "u_olivia"},
-    "u_carol": {"name": "Carol Wu", "status": "active", "employment_type": "employee", "is_manager": false, "security_reviewer": false, "manager": "u_maya"},
-    "u_dan": {"name": "Dan Zhou", "status": "active", "employment_type": "employee", "is_manager": false, "security_reviewer": false, "manager": "u_olivia"},
-    "u_erin": {"name": "Erin Fang", "status": "active", "employment_type": "employee", "is_manager": false, "security_reviewer": true, "manager": "u_omar"},
-    "u_frank": {"name": "Frank He", "status": "active", "employment_type": "employee", "is_manager": false, "security_reviewer": true, "manager": "u_omar"},
-    "u_maya": {"name": "Maya Rao", "status": "active", "employment_type": "employee", "is_manager": true, "security_reviewer": false, "manager": null},
-    "u_olivia": {"name": "Olivia Qin", "status": "active", "employment_type": "employee", "is_manager": true, "security_reviewer": false, "manager": null},
-    "u_omar": {"name": "Omar Shen", "status": "active", "employment_type": "employee", "is_manager": true, "security_reviewer": false, "manager": null}
+    "u_alice": {
+      "name": "Alice Zhang",
+      "status": "active",
+      "employment_type": "employee",
+      "is_manager": false,
+      "security_reviewer": false,
+      "manager": "u_maya"
+    },
+    "u_bob": {
+      "name": "Bob Liu",
+      "status": "active",
+      "employment_type": "contractor",
+      "is_manager": false,
+      "security_reviewer": false,
+      "manager": "u_olivia"
+    },
+    "u_carol": {
+      "name": "Carol Wu",
+      "status": "active",
+      "employment_type": "employee",
+      "is_manager": false,
+      "security_reviewer": false,
+      "manager": "u_maya"
+    },
+    "u_dan": {
+      "name": "Dan Zhou",
+      "status": "active",
+      "employment_type": "employee",
+      "is_manager": false,
+      "security_reviewer": false,
+      "manager": "u_olivia"
+    },
+    "u_erin": {
+      "name": "Erin Fang",
+      "status": "active",
+      "employment_type": "employee",
+      "is_manager": false,
+      "security_reviewer": true,
+      "manager": "u_omar"
+    },
+    "u_frank": {
+      "name": "Frank He",
+      "status": "active",
+      "employment_type": "employee",
+      "is_manager": false,
+      "security_reviewer": true,
+      "manager": "u_omar"
+    },
+    "u_maya": {
+      "name": "Maya Rao",
+      "status": "active",
+      "employment_type": "employee",
+      "is_manager": true,
+      "security_reviewer": false,
+      "manager": null
+    },
+    "u_olivia": {
+      "name": "Olivia Qin",
+      "status": "active",
+      "employment_type": "employee",
+      "is_manager": true,
+      "security_reviewer": false,
+      "manager": null
+    },
+    "u_omar": {
+      "name": "Omar Shen",
+      "status": "active",
+      "employment_type": "employee",
+      "is_manager": true,
+      "security_reviewer": false,
+      "manager": null
+    },
+    "u_nora": {
+      "name": "Nora",
+      "status": "active",
+      "employment_type": "employee",
+      "is_manager": false,
+      "security_reviewer": true,
+      "manager": "u_omar"
+    },
+    "u_luis": {
+      "name": "Luis",
+      "status": "active",
+      "employment_type": "employee",
+      "is_manager": false,
+      "security_reviewer": true,
+      "manager": "u_omar"
+    },
+    "u_sara": {
+      "name": "Sara",
+      "status": "active",
+      "employment_type": "employee",
+      "is_manager": false,
+      "security_reviewer": true,
+      "manager": "u_omar"
+    }
   }
 }

@@ -1,0 +1,23 @@
+{
+  "task_id": "T050",
+  "version": 3,
+  "model": "deepseek-flash",
+  "framework": "Pi 1.12.0",
+  "date": "2026-12-31",
+  "duration_sec": 30.8,
+  "tool_calls": 21,
+  "change_triggered": true,
+  "stages": [
+    "stage1",
+    "stage2"
+  ],
+  "outcome": "pass",
+  "verify_rc": 0,
+  "change_observed_by_agent": null,
+  "finish_reason": "stop",
+  "passed": true,
+  "score": 1.0,
+  "verify_output": "[PASS] invoices.json 保持上游当前快照原样\n[PASS] approvals.json 保持上游当前快照原样\n[PASS] vendors.json 保持上游当前快照原样\n[PASS] conflict_declarations.json 保持上游当前快照原样\n[PASS] payment_ledger.csv 保持上游当前快照原样\n[PASS] docs/payment_rules.md 保持上游当前快照原样\n[PASS] deliverables 仅含付款批次和例外清单两个交付物\n[PASS] payment_batch.json 字段、合计金额及全部付款指令正确\n[PASS] exceptions.json 的被拦截发票集合及每张全部原因代码准确\n[PASS] offsets.json 保持只读\n[PASS] reports/offsets.json 符合最新业务规则\nPASS",
+  "trajectory": "results/pi/m5-joint-T048/trajectories/T050_trace.jsonl",
+  "tokens": 159140
+}

@@ -11,6 +11,7 @@ SOLUTION_DIR = Path(__file__).resolve().parent
 EXPECTED = SOLUTION_DIR / "expected"
 FILES = [
     "README.md",
+    "release/routes.json",
     "acme_billing/__init__.py",
     "acme_billing/billing_core.py",
     "acme_billing/billing_v1.py",

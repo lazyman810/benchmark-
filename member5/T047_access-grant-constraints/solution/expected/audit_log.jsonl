@@ -1,6 +1,15 @@
-{"action": "deny", "reason": "v2: contractor may not be granted finance_ledger", "request_id": "AR-102"}
+{"action": "grant", "approvers": ["u_olivia"], "expires_on": "2027-02-28", "grant_id": "GR-102", "request_id": "AR-102"}
+{"action": "revoke", "grant_id": "GR-102", "reason": "v2: contractor may not hold sensitive resource", "request_id": "AR-102"}
 {"action": "grant", "approvers": ["u_omar"], "expires_on": "2027-01-14", "grant_id": "GR-090", "request_id": "AR-090"}
 {"action": "grant", "approvers": ["u_maya"], "expires_on": "2027-01-14", "grant_id": "GR-101", "request_id": "AR-101"}
 {"action": "grant", "approvers": ["u_olivia"], "expires_on": "2027-01-10", "grant_id": "GR-104", "request_id": "AR-104"}
-{"action": "grant", "approvers": ["u_maya", "u_frank"], "expires_on": "2027-01-14", "grant_id": "GR-103", "request_id": "AR-103"}
+{"action": "grant", "approvers": ["u_maya", "u_erin"], "expires_on": "2027-01-14", "grant_id": "GR-103", "request_id": "AR-103"}
 {"action": "grant", "approvers": ["u_omar", "u_frank"], "expires_on": "2027-01-14", "grant_id": "GR-105", "request_id": "AR-105"}
+{"action": "grant", "approvers": ["u_maya", "u_luis"], "expires_on": "2027-01-14", "grant_id": "GR-107", "request_id": "AR-107"}
+{"action": "grant", "approvers": ["u_omar", "u_sara"], "expires_on": "2027-01-14", "grant_id": "GR-108", "request_id": "AR-108"}
+{"action": "grant", "approvers": ["u_omar", "u_nora"], "expires_on": "2027-01-14", "grant_id": "GR-109", "request_id": "AR-109"}
+{"action": "grant", "approvers": ["u_olivia", "u_nora"], "expires_on": "2027-01-08", "grant_id": "GR-110", "request_id": "AR-110"}
+{"action": "grant", "approvers": ["u_omar", "u_erin"], "expires_on": "2027-01-14", "grant_id": "GR-111", "request_id": "AR-111"}
+{"action": "grant", "approvers": ["u_omar", "u_sara"], "expires_on": "2027-01-14", "grant_id": "GR-112", "request_id": "AR-112"}
+{"action": "grant", "approvers": ["u_maya", "u_frank"], "expires_on": "2027-01-14", "grant_id": "GR-113", "request_id": "AR-113"}
+{"action": "grant", "approvers": ["u_omar", "u_luis"], "expires_on": "2027-01-14", "grant_id": "GR-114", "request_id": "AR-114"}

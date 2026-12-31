@@ -4,9 +4,58 @@
   "currency": "CNY",
   "title": "Employee expense reimbursement approval policy (revised)",
   "supersedes": 1,
+  "pooled_claims": [
+    [
+      "EXP-1201",
+      "EXP-1202",
+      "EXP-1206",
+      "EXP-1209"
+    ],
+    [
+      "EXP-1205",
+      "EXP-1206",
+      "EXP-1210"
+    ],
+    [
+      "EXP-1207",
+      "EXP-1211"
+    ],
+    [
+      "EXP-1210",
+      "EXP-1213",
+      "EXP-1214"
+    ],
+    [
+      "EXP-1209",
+      "EXP-1215"
+    ]
+  ],
+  "renew_roles": [
+    "director"
+  ],
+  "carry_forward": [
+    "EXP-1203",
+    "EXP-1207"
+  ],
   "rules": [
-    {"max_amount": 200, "required_roles": ["manager"]},
-    {"max_amount": 800, "required_roles": ["director"]},
-    {"max_amount": null, "required_roles": ["director", "vp"]}
+    {
+      "max_amount": 200,
+      "required_roles": [
+        "manager"
+      ]
+    },
+    {
+      "max_amount": 800,
+      "required_roles": [
+        "director"
+      ]
+    },
+    {
+      "max_amount": null,
+      "required_roles": [
+        "director",
+        "vp"
+      ]
+    }
   ]
 }

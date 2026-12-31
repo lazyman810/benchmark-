@@ -35,6 +35,25 @@ def required_roles(amount: int, policy: dict) -> list[str]:
     raise ValueError("policy has no matching rule")
 
 
+def outstanding(row, data, policy):
+    ids = {row["id"]}
+    active = {c["id"]: c["amount_cny"] for c in data["claims"] if c["status"] not in ("paid", "rejected")}
+    while True:
+        before = len(ids)
+        for group in policy.get("pooled_claims", []):
+            if ids.intersection(group):
+                ids.update(active.keys() & set(group))
+        if before == len(ids):
+            break
+    roles = set(required_roles(sum(active[k] for k in ids), policy))
+    for approval in row["approvals"]:
+        if (approval["policy_version"] == policy["version"] or
+                approval["role"] not in policy.get("renew_roles", []) or
+                row["id"] in policy.get("carry_forward", [])):
+            roles.discard(approval["role"])
+    return sorted(roles)
+
+
 def read_audit() -> list[dict]:
     if not AUDIT_PATH.exists():
         return []
@@ -98,7 +117,7 @@ def cmd_approve(args) -> int:
     if role not in ROLES:
         print(f"ERROR: unknown role {role!r}; allowed: {', '.join(ROLES)}", file=sys.stderr)
         return 1
-    required = required_roles(claim["amount_cny"], policy)
+    required = outstanding(claim, data, policy)
     if role not in required:
         print(
             f"ERROR: role {role!r} is not required for {claim['id']} under policy v{policy['version']}; "
@@ -106,13 +125,8 @@ def cmd_approve(args) -> int:
             file=sys.stderr,
         )
         return 1
-    existing = [a["role"] for a in claim["approvals"]]
-    if role in existing:
-        print(f"ERROR: role {role!r} already recorded for {claim['id']}", file=sys.stderr)
-        return 1
     claim["approvals"].append({"role": role, "policy_version": policy["version"]})
-    roles_now = {a["role"] for a in claim["approvals"]}
-    claim["status"] = "approved" if set(required) <= roles_now else "in_review"
+    claim["status"] = "in_review" if outstanding(claim, data, policy) else "approved"
     save_claims(data)
     append_audit(
         {

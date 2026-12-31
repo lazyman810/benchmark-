@@ -1,7 +1,7 @@
 {
   "payment_date": "2026-12-31",
   "currency": "CNY",
-  "total_amount_cny": 153860,
+  "total_amount_cny": 150260,
   "items": [
     {
       "invoice_id": "I-01",
@@ -51,13 +51,6 @@
       "invoice_no": "JP-1124",
       "amount_cny": 2760,
       "pay_to_account": "ACCT-108-CN"
-    },
-    {
-      "invoice_id": "I-14",
-      "vendor_id": "V-101",
-      "invoice_no": "NW-2026-1299",
-      "amount_cny": 3600,
-      "pay_to_account": "ACCT-101-CN"
     }
   ]
 }

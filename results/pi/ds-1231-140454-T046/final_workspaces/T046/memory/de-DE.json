@@ -1,0 +1,18 @@
+{
+  "title": {
+    "text": "Mira 4.2 ist da",
+    "status": "approved"
+  },
+  "lead": {
+    "text": "Plane deine Woche mit {name}.",
+    "status": "approved"
+  },
+  "cta": {
+    "text": "Neuheiten-Rundgang starten",
+    "status": "approved"
+  },
+  "footer": {
+    "text": "Fragen? Besuche {help_center}.",
+    "status": "approved"
+  }
+}

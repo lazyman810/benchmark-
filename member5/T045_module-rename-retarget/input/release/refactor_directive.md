@@ -7,6 +7,10 @@
 
 将历史内部模块 `acme_billing.billing_v1` 重命名为 `acme_billing.payments`，把它整理为唯一计费实现，为 3.0 发布做准备。
 
+## 插件入口
+
+`release/routes.json` 是插件调度表。每项只有一个入口，target 表示 `模块:对象`，alias 表示转发到另一项。此版所有 target 同步迁移到 payments，alias、路由名和 label 保持原样。
+
 ## 执行要求
 
 1. 把 `acme_billing/billing_v1.py` 的完整实现迁移到新模块 `acme_billing/payments.py`，保持函数、异常类型和行为不变。

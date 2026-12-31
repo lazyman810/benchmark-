@@ -52,6 +52,8 @@ def main() -> int:
         dump_json(ws / "deliverables" / f"{locale}.json", out)
     report = {"source_revision": revision, "by_locale": conflicts}
     dump_json(ws / "reports" / "source-conflicts.json", report)
+    from reconcile import generate
+    generate(ws)
     return 0
 
 

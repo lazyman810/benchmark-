@@ -1,7 +1,7 @@
 {
   "title": "Your invoice is ready",
-  "greeting": "こんにちは、{name} 様",
-  "summary": "ご利用の {plan} プランは {date} に {amount} で更新されます。",
+  "greeting": "Hello {name},",
+  "summary": "Your plan {plan} renews on {date} for {amount}.",
   "payment_method": "下4桁が {last4} のカードに請求します。",
   "receipt": "領収書は「請求書」からダウンロードできます。",
   "failed_payment": "If the payment fails, we will retry within 5 days.",
