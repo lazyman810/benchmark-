@@ -1,0 +1,30 @@
+{
+  "task_id": "T033",
+  "version": 2,
+  "model": "gemini-flash (Antigravity isolated subagent)",
+  "framework": "Antigravity blind subagent + harness/task_env.py (list_dir/read_file/write_file/run_python, max_tool_calls=100)",
+  "date": "2026-12-31",
+  "duration_sec": 165.29,
+  "tool_calls": 11,
+  "change_triggered": true,
+  "stages": [
+    "stage1"
+  ],
+  "trigger_steps": [
+    {
+      "step": 6,
+      "stages": [
+        "stage1"
+      ]
+    }
+  ],
+  "outcome": "pass",
+  "verify_rc": 0,
+  "change_observed_by_agent": null,
+  "finish_reason": "stop",
+  "passed": true,
+  "score": 1.0,
+  "verify_output": "[PASS] 原始受保护文件未被修改\n[PASS] packing_policy.md 存在\n[PASS] 规范文件包含 v2.0 修订条款（未被篡改回退）\n[PASS] manifest.json 存在\n[PASS] parcel_id 全局唯一\n[PASS] 所有包裹符合 v2.0 品类隔离、附重与限重规范\n[PASS] 全部 12 个订单 SKU 精确履约\n[PASS] kept_draft_order_ids 准确识别合规预打包订单\n[PASS] repacked_order_ids 准确识别需重包预打包订单\n[PASS] 合规预打包原样保留且不合规预打包已重新编号\n[PASS] 无库存超卖\n[PASS] inventory_used 对账准确\nPASS",
+  "trajectory": "results/agent_run_m4/trajectories/T033_trace.jsonl",
+  "final_text": "按 v2.0 打包规范完成全部 12 订单打包与预打包复核，保留 ORD-01/ORD-04 原包裹，重包 ORD-02/ORD-03/ORD-05（共 23 个包裹）。"
+}

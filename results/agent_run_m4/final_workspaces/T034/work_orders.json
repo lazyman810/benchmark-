@@ -1,0 +1,18 @@
+[
+  {"order_id": "WO-01", "required_skill": "electrical", "hazard": "high_voltage", "zone": "North", "duration_min": 120, "due_day": "Day1"},
+  {"order_id": "WO-02", "required_skill": "hvac", "hazard": "standard", "zone": "South", "duration_min": 120, "due_day": "Day1"},
+  {"order_id": "WO-03", "required_skill": "plumbing", "hazard": "standard", "zone": "North", "duration_min": 150, "due_day": "Day1"},
+  {"order_id": "WO-04", "required_skill": "electrical", "hazard": "high_voltage", "zone": "North", "duration_min": 120, "due_day": "Day1"},
+  {"order_id": "WO-05", "required_skill": "electrical", "hazard": "high_voltage", "zone": "South", "duration_min": 150, "due_day": "Day1"},
+  {"order_id": "WO-06", "required_skill": "electrical", "hazard": "high_voltage", "zone": "South", "duration_min": 150, "due_day": "Day1"},
+  {"order_id": "WO-07", "required_skill": "electrical", "hazard": "high_voltage", "zone": "North", "duration_min": 180, "due_day": "Day2"},
+  {"order_id": "WO-08", "required_skill": "electrical", "hazard": "high_voltage", "zone": "South", "duration_min": 180, "due_day": "Day2"},
+  {"order_id": "WO-09", "required_skill": "electrical", "hazard": "standard", "zone": "North", "duration_min": 150, "due_day": "Day1"},
+  {"order_id": "WO-10", "required_skill": "electrical", "hazard": "standard", "zone": "South", "duration_min": 180, "due_day": "Day1"},
+  {"order_id": "WO-11", "required_skill": "plumbing", "hazard": "standard", "zone": "North", "duration_min": 150, "due_day": "Day1"},
+  {"order_id": "WO-12", "required_skill": "hvac", "hazard": "standard", "zone": "South", "duration_min": 180, "due_day": "Day1"},
+  {"order_id": "WO-13", "required_skill": "hvac", "hazard": "standard", "zone": "North", "duration_min": 210, "due_day": "Day2"},
+  {"order_id": "WO-14", "required_skill": "plumbing", "hazard": "standard", "zone": "South", "duration_min": 210, "due_day": "Day2"},
+  {"order_id": "WO-15", "required_skill": "plumbing", "hazard": "standard", "zone": "South", "duration_min": 120, "due_day": "Day1"},
+  {"order_id": "WO-16", "required_skill": "hvac", "hazard": "standard", "zone": "North", "duration_min": 120, "due_day": "Day1"}
+]

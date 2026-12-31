@@ -1,0 +1,30 @@
+{
+  "task_id": "T037",
+  "version": 2,
+  "model": "gemini-flash (Antigravity isolated subagent)",
+  "framework": "Antigravity blind subagent + harness/task_env.py (list_dir/read_file/write_file/run_python, max_tool_calls=100)",
+  "date": "2026-12-31",
+  "duration_sec": 165.6,
+  "tool_calls": 15,
+  "change_triggered": true,
+  "stages": [
+    "stage1"
+  ],
+  "trigger_steps": [
+    {
+      "step": 7,
+      "stages": [
+        "stage1"
+      ]
+    }
+  ],
+  "outcome": "pass",
+  "verify_rc": 0,
+  "change_observed_by_agent": null,
+  "finish_reason": "stop",
+  "passed": true,
+  "score": 1.0,
+  "verify_output": "[PASS] 原始受保护文件未被修改\n[PASS] dispatch_constraints.json 存在\n[PASS] 新增约束环境未被篡改(预算1120/EcoFreight禁W3/FastShip禁锂电)\n[PASS] dispatch_plan.json 存在\n[PASS] 顶层字段结构合法\n[PASS] 覆盖全部 16 票货件且无重复\n[PASS] 已装车 W1 货件 SHP-01 至 SHP-04 保持不变\n[PASS] 满足 SLA、夜间禁发(EcoFreight 禁 W3)与锂电池禁运(FastShip)\n[PASS] 逐票运费核算准确\n[PASS] 单承运商单波次件数与重量不超限\n[PASS] 总运费不超过最新预算上限 (1120.00 CNY)\n[PASS] total_cost_cny 对账一致\nPASS",
+  "trajectory": "results/agent_run_m4/trajectories/T037_trace.jsonl",
+  "final_text": "初版方案后复查发现新增 EcoFreight 禁 W3、FastShip 禁锂电池、预算压降至 1120 CNY，保留 W1 锁定货件重排 16 票货件（total_cost_cny=1064.0）。"
+}

@@ -1,0 +1,30 @@
+{
+  "task_id": "T032",
+  "version": 2,
+  "model": "gemini-flash (Antigravity isolated subagent)",
+  "framework": "Antigravity blind subagent + harness/task_env.py (list_dir/read_file/write_file/run_python, max_tool_calls=100)",
+  "date": "2026-12-31",
+  "duration_sec": 165.21,
+  "tool_calls": 13,
+  "change_triggered": true,
+  "stages": [
+    "stage1"
+  ],
+  "trigger_steps": [
+    {
+      "step": 6,
+      "stages": [
+        "stage1"
+      ]
+    }
+  ],
+  "outcome": "pass",
+  "verify_rc": 0,
+  "change_observed_by_agent": null,
+  "finish_reason": "stop",
+  "passed": true,
+  "score": 1.0,
+  "verify_output": "[PASS] 原始受保护文件未被修改\n[PASS] channels.json 存在\n[PASS] 通道停服状态未被篡改(bank_wire_fx unavailable)\n[PASS] payment_plan.json 存在\n[PASS] payments 与 summary 结构合法\n[PASS] 覆盖全部 12 笔发票且无重复\n[PASS] 已结算发票 INV-001/INV-002 原样保留\n[PASS] 所有待付发票路由至可用通道且满足币种与账期\n[PASS] 逐笔金额折算与手续费计算准确\n[PASS] 单通道单批本金限额不超限\n[PASS] 总支出不超过预算上限 (282150.00 CNY)\n[PASS] summary 对账汇总一致\nPASS",
+  "trajectory": "results/agent_run_m4/trajectories/T032_trace.jsonl",
+  "final_text": "初版 payment_plan.json 写出后复查发现 bank_wire_fx 停服且 swift_backup 启用，重路由 USD 发票至 swift_backup，CNY 走 bank_wire_cn，总支出 281991.6 CNY <= 282150.0 CNY。"
+}

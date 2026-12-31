@@ -1,0 +1,77 @@
+{
+  "assignments": [
+    {
+      "session_id": "S01",
+      "hall": "Hall-A",
+      "block": "B1",
+      "cost_cny": 3000
+    },
+    {
+      "session_id": "S02",
+      "hall": "Hall-B",
+      "block": "B1",
+      "cost_cny": 2200
+    },
+    {
+      "session_id": "S03",
+      "hall": "Hall-C",
+      "block": "B1",
+      "cost_cny": 1500
+    },
+    {
+      "session_id": "S04",
+      "hall": "Hall-D",
+      "block": "B1",
+      "cost_cny": 1000
+    },
+    {
+      "session_id": "S05",
+      "hall": "Hall-B",
+      "block": "B2",
+      "cost_cny": 2200
+    },
+    {
+      "session_id": "S06",
+      "hall": "Hall-C",
+      "block": "B2",
+      "cost_cny": 1500
+    },
+    {
+      "session_id": "S07",
+      "hall": "Hall-D",
+      "block": "B2",
+      "cost_cny": 1000
+    },
+    {
+      "session_id": "S08",
+      "hall": "Hall-C",
+      "block": "B3",
+      "cost_cny": 1500
+    },
+    {
+      "session_id": "S09",
+      "hall": "Hall-A",
+      "block": "B3",
+      "cost_cny": 3000
+    },
+    {
+      "session_id": "S10",
+      "hall": "Hall-D",
+      "block": "B3",
+      "cost_cny": 1000
+    },
+    {
+      "session_id": "S11",
+      "hall": "Hall-B",
+      "block": "B4",
+      "cost_cny": 2200
+    },
+    {
+      "session_id": "S12",
+      "hall": "Hall-D",
+      "block": "B4",
+      "cost_cny": 1000
+    }
+  ],
+  "total_cost_cny": 21100
+}

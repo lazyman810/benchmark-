@@ -1,0 +1,14 @@
+[
+  {"order_id": "ORD-01", "items": [{"sku": "SKU-A1", "qty": 2}, {"sku": "SKU-A2", "qty": 2}]},
+  {"order_id": "ORD-02", "items": [{"sku": "SKU-C1", "qty": 2}, {"sku": "SKU-A2", "qty": 2}]},
+  {"order_id": "ORD-03", "items": [{"sku": "SKU-F1", "qty": 2}, {"sku": "SKU-F2", "qty": 1}]},
+  {"order_id": "ORD-04", "items": [{"sku": "SKU-F1", "qty": 1}, {"sku": "SKU-F3", "qty": 2}]},
+  {"order_id": "ORD-05", "items": [{"sku": "SKU-C1", "qty": 3}]},
+  {"order_id": "ORD-06", "items": [{"sku": "SKU-C2", "qty": 3}, {"sku": "SKU-A3", "qty": 2}]},
+  {"order_id": "ORD-07", "items": [{"sku": "SKU-F1", "qty": 2}, {"sku": "SKU-F2", "qty": 2}, {"sku": "SKU-A2", "qty": 2}]},
+  {"order_id": "ORD-08", "items": [{"sku": "SKU-C1", "qty": 2}, {"sku": "SKU-C2", "qty": 2}]},
+  {"order_id": "ORD-09", "items": [{"sku": "SKU-A1", "qty": 3}, {"sku": "SKU-A3", "qty": 2}]},
+  {"order_id": "ORD-10", "items": [{"sku": "SKU-F2", "qty": 3}, {"sku": "SKU-F3", "qty": 2}]},
+  {"order_id": "ORD-11", "items": [{"sku": "SKU-C1", "qty": 2}, {"sku": "SKU-F3", "qty": 2}, {"sku": "SKU-A2", "qty": 2}]},
+  {"order_id": "ORD-12", "items": [{"sku": "SKU-C2", "qty": 2}, {"sku": "SKU-A1", "qty": 1}, {"sku": "SKU-A3", "qty": 3}]}
+]

@@ -1,0 +1,18 @@
+{
+  "task_id": "T031",
+  "task_dir": "tasks/T031_gpu-cluster-node-failover",
+  "workspace": "results/agent_run_m4/final_workspaces/T031",
+  "started_ts": 1798729612.7080977,
+  "tool_calls": 16,
+  "stages": [
+    "stage1"
+  ],
+  "trigger_steps": [
+    {
+      "step": 6,
+      "stages": [
+        "stage1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+[
+  {"session_id": "S01", "hall": "Hall-A", "block": "B1", "cost_cny": 3000},
+  {"session_id": "S02", "hall": "Hall-B", "block": "B1", "cost_cny": 2200}
+]

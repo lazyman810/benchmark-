@@ -1,0 +1,18 @@
+[
+  {"id": "J01", "tier": "A100", "gpus": 2, "duration": 2, "deadline": 2, "depends_on": []},
+  {"id": "J02", "tier": "A100", "gpus": 2, "duration": 2, "deadline": 2, "depends_on": []},
+  {"id": "J03", "tier": "H100", "gpus": 2, "duration": 2, "deadline": 2, "depends_on": []},
+  {"id": "J04", "tier": "H100", "gpus": 2, "duration": 2, "deadline": 4, "depends_on": []},
+  {"id": "J05", "tier": "H100", "gpus": 4, "duration": 2, "deadline": 5, "depends_on": ["J03"]},
+  {"id": "J06", "tier": "H100", "gpus": 2, "duration": 2, "deadline": 7, "depends_on": ["J04"]},
+  {"id": "J07", "tier": "H100", "gpus": 2, "duration": 2, "deadline": 6, "depends_on": ["J05"]},
+  {"id": "J08", "tier": "H100", "gpus": 4, "duration": 2, "deadline": 8, "depends_on": ["J06", "J07"]},
+  {"id": "J09", "tier": "A100", "gpus": 2, "duration": 2, "deadline": 3, "depends_on": []},
+  {"id": "J10", "tier": "A100", "gpus": 2, "duration": 2, "deadline": 3, "depends_on": []},
+  {"id": "J11", "tier": "A100", "gpus": 4, "duration": 2, "deadline": 5, "depends_on": ["J01", "J09"]},
+  {"id": "J12", "tier": "A100", "gpus": 2, "duration": 3, "deadline": 6, "depends_on": ["J02"]},
+  {"id": "J13", "tier": "A100", "gpus": 2, "duration": 2, "deadline": 5, "depends_on": ["J10"]},
+  {"id": "J14", "tier": "A100", "gpus": 4, "duration": 2, "deadline": 8, "depends_on": ["J11", "J13"]},
+  {"id": "J15", "tier": "A100", "gpus": 2, "duration": 2, "deadline": 8, "depends_on": ["J12"]},
+  {"id": "J16", "tier": "A100", "gpus": 2, "duration": 2, "deadline": 8, "depends_on": ["J05"]}
+]

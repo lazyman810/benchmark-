@@ -1,0 +1,18 @@
+{
+  "task_id": "T033",
+  "task_dir": "tasks/T033_warehouse-coldchain-packaging-rule",
+  "workspace": "results/agent_run_m4/final_workspaces/T033",
+  "started_ts": 1798729612.7212543,
+  "tool_calls": 11,
+  "stages": [
+    "stage1"
+  ],
+  "trigger_steps": [
+    {
+      "step": 6,
+      "stages": [
+        "stage1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "allocations": {
+    "ORD-01": {
+      "status": "fulfilled",
+      "warehouse": "WH-East",
+      "shipping_cost_cny": 20
+    },
+    "ORD-05": {
+      "status": "fulfilled",
+      "warehouse": "WH-East",
+      "shipping_cost_cny": 20
+    },
+    "ORD-06": {
+      "status": "fulfilled",
+      "warehouse": "WH-West",
+      "shipping_cost_cny": 20
+    },
+    "ORD-07": {
+      "status": "fulfilled",
+      "warehouse": "WH-West",
+      "shipping_cost_cny": 20
+    },
+    "ORD-02": {
+      "status": "fulfilled",
+      "warehouse": "WH-West",
+      "shipping_cost_cny": 45
+    },
+    "ORD-04": {
+      "status": "fulfilled",
+      "warehouse": "WH-West",
+      "shipping_cost_cny": 45
+    },
+    "ORD-08": {
+      "status": "fulfilled",
+      "warehouse": "WH-East",
+      "shipping_cost_cny": 20
+    },
+    "ORD-09": {
+      "status": "fulfilled",
+      "warehouse": "WH-West",
+      "shipping_cost_cny": 20
+    },
+    "ORD-10": {
+      "status": "fulfilled",
+      "warehouse": "WH-East",
+      "shipping_cost_cny": 20
+    },
+    "ORD-03": {
+      "status": "backorder",
+      "warehouse": null,
+      "shipping_cost_cny": 0
+    },
+    "ORD-11": {
+      "status": "backorder",
+      "warehouse": null,
+      "shipping_cost_cny": 0
+    },
+    "ORD-12": {
+      "status": "fulfilled",
+      "warehouse": "WH-West",
+      "shipping_cost_cny": 20
+    }
+  },
+  "cost": 250,
+  "remaining_inventory": {
+    "WH-East": {
+      "SKU-A01": 0,
+      "SKU-B02": 0,
+      "SKU-C03": 8
+    },
+    "WH-West": {
+      "SKU-A01": 0,
+      "SKU-B02": 0,
+      "SKU-C03": 7
+    }
+  }
+}

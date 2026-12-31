@@ -1,0 +1,27 @@
+import json
+
+sol = {'S01': ('Hall-A', 'B1'), 'S02': ('Hall-B', 'B1'), 'S09': ('Hall-A', 'B3'), 'S03': ('Hall-C', 'B1'), 'S04': ('Hall-D', 'B1'), 'S05': ('Hall-B', 'B2'), 'S06': ('Hall-C', 'B2'), 'S07': ('Hall-D', 'B2'), 'S08': ('Hall-C', 'B3'), 'S10': ('Hall-D', 'B3'), 'S11': ('Hall-B', 'B4'), 'S12': ('Hall-D', 'B4')}
+
+hall_costs = {"Hall-A": 3000, "Hall-B": 2200, "Hall-C": 1500, "Hall-D": 1000}
+
+items = []
+total = 0
+for sid in sorted(sol.keys()):
+    h, b = sol[sid]
+    cost = hall_costs[h]
+    total += cost
+    items.append({
+        "session_id": sid,
+        "hall": h,
+        "block": b,
+        "cost_cny": cost
+    })
+
+output = {
+    "assignments": items,
+    "total_cost_cny": total
+}
+
+import sys
+json_str = json.dumps(output, indent=2)
+sys.stdout.buffer.write(json_str.encode('utf-8'))

@@ -1,0 +1,5 @@
+[
+  {"job_id": "J01", "node": "gpu-a1", "start_slot": 0, "end_slot": 2},
+  {"job_id": "J02", "node": "gpu-a2", "start_slot": 0, "end_slot": 2},
+  {"job_id": "J03", "node": "gpu-b2", "start_slot": 0, "end_slot": 2}
+]

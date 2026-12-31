@@ -1,0 +1,21 @@
+{
+  "blocks": [
+    "B1",
+    "B2",
+    "B3",
+    "B4"
+  ],
+  "budget_cap_cny": 22000,
+  "blocked_slots": [
+    {
+      "hall": "Hall-A",
+      "block": "B2"
+    }
+  ],
+  "vip_fixed_session": {
+    "session_id": "S09",
+    "hall": "Hall-A",
+    "block": "B3",
+    "adjacent_empty_hall": "Hall-B"
+  }
+}

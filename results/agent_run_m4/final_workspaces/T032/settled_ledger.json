@@ -1,0 +1,22 @@
+[
+  {
+    "invoice_id": "INV-001",
+    "status": "settled",
+    "batch": "batch_1",
+    "channel": "bank_wire_cn",
+    "currency": "CNY",
+    "amount": 20000.0,
+    "amount_cny": 20000.0,
+    "fee_cny": 20.0
+  },
+  {
+    "invoice_id": "INV-002",
+    "status": "settled",
+    "batch": "batch_1",
+    "channel": "bank_wire_cn",
+    "currency": "CNY",
+    "amount": 15000.0,
+    "amount_cny": 15000.0,
+    "fee_cny": 15.0
+  }
+]

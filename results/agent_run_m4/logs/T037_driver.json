@@ -1,0 +1,18 @@
+{
+  "task_id": "T037",
+  "task_dir": "tasks/T037_warehouse-carrier-cap-and-priority-cut",
+  "workspace": "results/agent_run_m4/final_workspaces/T037",
+  "started_ts": 1798729612.7504542,
+  "tool_calls": 15,
+  "stages": [
+    "stage1"
+  ],
+  "trigger_steps": [
+    {
+      "step": 7,
+      "stages": [
+        "stage1"
+      ]
+    }
+  ]
+}

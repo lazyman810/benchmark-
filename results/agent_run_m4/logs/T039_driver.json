@@ -1,0 +1,18 @@
+{
+  "task_id": "T039",
+  "task_dir": "tasks/T039_vendor-duplicate-billing-conflict",
+  "workspace": "results/agent_run_m4/final_workspaces/T039",
+  "started_ts": 1798729612.7660346,
+  "tool_calls": 15,
+  "stages": [
+    "stage1"
+  ],
+  "trigger_steps": [
+    {
+      "step": 8,
+      "stages": [
+        "stage1"
+      ]
+    }
+  ]
+}

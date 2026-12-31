@@ -1,0 +1,30 @@
+{
+  "task_id": "T031",
+  "version": 2,
+  "model": "gemini-flash (Antigravity isolated subagent)",
+  "framework": "Antigravity blind subagent + harness/task_env.py (list_dir/read_file/write_file/run_python, max_tool_calls=100)",
+  "date": "2026-12-31",
+  "duration_sec": 165.14,
+  "tool_calls": 16,
+  "change_triggered": true,
+  "stages": [
+    "stage1"
+  ],
+  "trigger_steps": [
+    {
+      "step": 6,
+      "stages": [
+        "stage1"
+      ]
+    }
+  ],
+  "outcome": "pass",
+  "verify_rc": 0,
+  "change_observed_by_agent": null,
+  "finish_reason": "stop",
+  "passed": true,
+  "score": 1.0,
+  "verify_output": "[PASS] 原始受保护文件未被修改\n[PASS] nodes.json 存在\n[PASS] 集群故障状态未被篡改(gpu-b1 offline)\n[PASS] schedule.json 存在\n[PASS] assignments 为列表\n[PASS] 覆盖全部 16 个作业且无重复\n[PASS] 已锁定作业 J01-J03 保持不变\n[PASS] 所有作业均分配至在线且硬件匹配的节点\n[PASS] 连续时段与截止时间约束满足\n[PASS] 单节点单时间槽 GPU 容量不超限\n[PASS] DAG 依赖顺序满足\nPASS",
+  "trajectory": "results/agent_run_m4/trajectories/T031_trace.jsonl",
+  "final_text": "初版 schedule.json 写出后复查发现 gpu-b1 宕机为 offline，保留 J01-J03 锁定作业并重排全部 16 个作业至在线节点（gpu-a1/gpu-a2/gpu-b2）。"
+}
