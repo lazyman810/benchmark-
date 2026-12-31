@@ -45,6 +45,20 @@ def python_guest(folder):
     return 0
 
 
+def prune_removed(root, guest, hidden):
+    """Mirror guest deletions and file/directory replacements before copytree."""
+    for path in root.iterdir():
+        if path.name.lower() in hidden:
+            continue
+        new = guest / path.name
+        if path.is_dir() and new.is_dir():
+            prune_removed(path, new, hidden)
+        elif path.is_dir():
+            shutil.rmtree(path)
+        elif not new.is_file():
+            path.unlink()
+
+
 def python_tool(root, code, *, argv=(), service_state=None, private=PRIVATE):
     hidden = private - {service_state}
     with tempfile.TemporaryDirectory() as temp:
@@ -59,13 +73,7 @@ def python_tool(root, code, *, argv=(), service_state=None, private=PRIVATE):
                 raise ValueError("只支持普通文件和目录")
             if any(part.lower() in hidden for part in p.relative_to(guest).parts):
                 raise ValueError("内部目录不可访问")
-        for p in root.iterdir():
-            new = guest / p.name
-            if p.name.lower() not in hidden and (not new.exists() or new.is_dir() != p.is_dir()):
-                if p.is_dir():
-                    shutil.rmtree(p)
-                else:
-                    p.unlink()
+        prune_removed(root, guest, hidden)
         shutil.copytree(guest, root, dirs_exist_ok=True)
         output = (proc.stdout + proc.stderr).decode("utf8", "replace")
         return f"exit={proc.returncode}\n{output[:6000]}", proc.returncode != 0

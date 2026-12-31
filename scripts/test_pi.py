@@ -44,6 +44,24 @@ pathlib.Path('test').write_text(hashlib.sha256(b'x').hexdigest())
         self.assertTrue((self.root/"test").is_file())
         self.assertTrue((self.root/".harness_state/state.json").is_file())
 
+    def test_nested_deletions_persist(self):
+        folder = self.root / "release" / "store"
+        folder.mkdir(parents=True)
+        (folder / "stale").write_bytes(b"old")
+        (folder / "keep").write_bytes(b"keep")
+        (folder / "old_dir").mkdir()
+        out, error = tool(self.root, "run_python", {"code": """
+from pathlib import Path
+folder = Path("release/store")
+(folder / "stale").unlink()
+(folder / "old_dir").rmdir()
+(folder / "old_dir").write_bytes(b"new")
+"""})
+        self.assertFalse(error, out)
+        self.assertFalse((folder / "stale").exists())
+        self.assertEqual((folder / "keep").read_bytes(), b"keep")
+        self.assertEqual((folder / "old_dir").read_bytes(), b"new")
+
     def test_protected_bytes(self):
         path = self.root
         path.write_bytes(b"ok\r\n")
