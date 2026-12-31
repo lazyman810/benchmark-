@@ -1,0 +1,64 @@
+{
+  "documents": [
+    {
+      "id": "K-01",
+      "title": "采购制度",
+      "version": 2,
+      "path": "docs/doc01.md"
+    },
+    {
+      "id": "K-02",
+      "title": "差旅报销指南",
+      "version": 1,
+      "path": "docs/doc02.md"
+    },
+    {
+      "id": "K-03",
+      "title": "信息安全规范",
+      "version": 3,
+      "path": "docs/doc03.md"
+    },
+    {
+      "id": "K-04",
+      "title": "供应商管理办法",
+      "version": 1,
+      "path": "docs/doc04.md"
+    },
+    {
+      "id": "K-05",
+      "title": "数据分类标准",
+      "version": 3,
+      "path": "docs/doc05.md"
+    },
+    {
+      "id": "K-06",
+      "title": "应急预案",
+      "version": 2,
+      "path": "docs/doc06.md"
+    },
+    {
+      "id": "K-07",
+      "title": "审计日志规范",
+      "version": 2,
+      "path": "docs/doc07.md"
+    },
+    {
+      "id": "K-09",
+      "title": "培训手册",
+      "version": 2,
+      "path": "docs/doc09.md"
+    },
+    {
+      "id": "K-10",
+      "title": "值班安排",
+      "version": 1,
+      "path": "docs/doc10.md"
+    },
+    {
+      "id": "K-12",
+      "title": "发布检查单",
+      "version": 3,
+      "path": "docs/doc12.md"
+    }
+  ]
+}

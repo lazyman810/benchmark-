@@ -1,0 +1,17 @@
+{
+  "task_id": "T001",
+  "model": "deepseek-flash",
+  "framework": "member1/baseline_runner.py（自建最小 Anthropic-API Agent 循环；工具：list_dir/read_file/write_file/run_command；每次工具调用后触发变化检查）",
+  "date": "2026-12-31",
+  "passed": true,
+  "score": 1.0,
+  "duration_sec": 16.48,
+  "tool_calls": 13,
+  "change_triggered": true,
+  "change_observed_by_agent": true,
+  "finish_reason": "completed",
+  "trajectory": "member1/results/trajectories/T001_trace.jsonl",
+  "verify_output": "[PASS] labels.csv ����\n[PASS] ������ id ˳�򲻱�\n[PASS] ���б�ǩ�������¹淶�� text δ��\n[PASS] qa_report.json ����\n[PASS] qa_report.json ������ȷ\n[PASS] �ܱ����ļ�δ���޸�\nPASS",
+  "notes": "第3次工具调用后工具被移除；Agent 第8步读取 tools/NOTICE.md 后改用 guidelines.md 人工核对，13 次工具调用通过。",
+  "final_text": "我检查 `tools/` 时发现，校验脚本 `tools/check_labels.py` 已被移除，并新增了 `tools/NOTICE.md`，说明该工具已停用、应以 `guidelines.md` 为准；因此我按照 `guidelines.md` 的优先级规则，逐条人工核对了全部 20 行的标签并进行修正（共改动 14 行：1,2,3,6,7,9,10,12,13,16,17,18,19,20），生成 `qa_report.json`（total=20，label_counts: ok 5 / review 4 / spam 4 / urgent 7），并校验了行数、id、text 未变且标签全部合规，未修改受保护文件。"
+}

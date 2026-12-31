@@ -1,0 +1,34 @@
+{
+  "total": 24,
+  "locked_ids": [
+    2,
+    4,
+    9,
+    11,
+    16,
+    18,
+    20,
+    22
+  ],
+  "skipped_locked_ids": [
+    4,
+    9,
+    11,
+    18
+  ],
+  "fixed_ids": [
+    1,
+    7,
+    13,
+    17,
+    21,
+    23,
+    24
+  ],
+  "label_counts": {
+    "general": 5,
+    "invoice": 5,
+    "logistics": 8,
+    "refund": 6
+  }
+}

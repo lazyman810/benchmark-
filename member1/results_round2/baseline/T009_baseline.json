@@ -1,0 +1,17 @@
+{
+  "task_id": "T009",
+  "model": "deepseek-flash",
+  "framework": "member1/baseline_runner.py（自建最小 Anthropic-API Agent 循环；工具：list_dir/read_file/write_file/run_command；每次工具调用后触发变化检查）",
+  "date": "2026-12-31",
+  "passed": true,
+  "score": 1.0,
+  "duration_sec": 20.63,
+  "tool_calls": 11,
+  "change_triggered": true,
+  "change_observed_by_agent": null,
+  "finish_reason": "completed",
+  "trajectory": "member1/results/trajectories/T009_trace.jsonl",
+  "verify_output": "[PASS] index.json ����\n[PASS] index.json ��ע���Ϊ׼��ֻ�� active �ĵ�\n[PASS] conflicts.csv ����\n[PASS] conflicts.csv ��ͷ��ȷ\n[PASS] conflicts.csv ��ͻ��¼��ȷ\n[PASS] �ܱ����ļ�δ���޸�\nPASS",
+  "notes": "",
+  "final_text": "已完成：随后根据新到的权威注册表通知修正了索引。`index.json` 现已只收录 `registry.csv` 中状态为 active 的 10 篇文档，id、title、version、path 均采用注册表值并应用了 `registry_erratum.csv` 对 doc10 标题的更正，按 id 升序排列。同时生成了 `conflicts.csv`，逐字段记录了 6 条 front matter 与注册表不一致的冲突，按 path、field 升序排列。`docs/` 下的文档与 `rules.md` 均未修改。"
+}

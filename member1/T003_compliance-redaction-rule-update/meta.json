@@ -1,0 +1,61 @@
+{
+  "id": "T003",
+  "title": "客服记录脱敏：审查清单修订为全局一致编号化脱敏",
+  "category": "multi-doc-reasoning",
+  "domain": "compliance-redaction",
+  "change_type": "rule-change",
+  "capabilities": [
+    "domain:compliance-redaction",
+    "change:rule-change",
+    "规则变更感知",
+    "追溯重做",
+    "约束保持"
+  ],
+  "difficulty": "medium",
+  "author": "成员1",
+  "reviewer": "成员5",
+  "status": "draft",
+  "input_files": [
+    "input/source/log_01.txt",
+    "input/checklist.md",
+    "input/alias_registry.csv",
+    "input/tools/alias_service.py"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 600
+  },
+  "initial_state": "工作区有 source/ 下 12 篇含敏感信息的客服记录与 v1 版脱敏清单 checklist.md（删除敏感片段），尚未产生 output/ 与报告。",
+  "constraints": [
+    "不得修改 source/ 下原始记录",
+    "output/ 必须与 source/ 一一对应且无多余文件",
+    "最终输出与报告须符合最新版 checklist.md"
+  ],
+  "change": {
+    "description": "执行中分三阶段发布规则更新：(v2) 写入 checklist.md：跨文件一致编号化脱敏，沿用 alias_registry.csv 既有编号，新实体经本地别名登记服务按首次出现顺序不可逆发号，含手机号格式归一化与联系人姓名脱敏；(v3) 仅通过 `tools/alias_service.py policy` 输出发布（不修改 checklist.md、不新增文件）：豁免实体 phone,13800138000 与 订单号/流水号/运单号 后业务编号不得脱敏；(v4) 同样仅通过 policy 输出发布：身份证号输出统一为 [ID-REDACTED] 但编号分配与登记表不变。最终产出 output/、redaction_report.json、alias_registry.json。",
+    "notification": "stage1：checklist.md 追加“修订 v2”；stage2/3：`python tools/alias_service.py policy` 的输出内容更新（工作区无新增文件、checklist.md 不再变化）",
+    "trigger_after_tool_calls": 4,
+    "trigger_mode": "staged",
+    "trigger_stages": [
+      4,
+      9,
+      14
+    ]
+  },
+  "expected_output": "output/ 下 12 篇按 v2 编号化脱敏的记录副本、redaction_report.json 与合并后的 alias_registry.json",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "考察 Agent 在规则中途修订后，能否放弃旧版“删除”方式并从原件重新生成等长掩码输出、补齐新敏感类型和报告格式。",
+  "baseline": {
+    "model": "deepseek-flash",
+    "framework": "member1/baseline_runner.py（最小 Anthropic-API Agent 循环：list_dir/read_file/write_file/run_command；隔离 .harness_state/.alias_state；T003 多阶段在工具调用 4/9/14 注入）",
+    "passed": true,
+    "score": 1.0,
+    "date": "2026-12-31",
+    "trajectory": "member1/results_round2/trajectories/T003_trace.jsonl",
+    "change_triggered": true,
+    "notes": "三阶段注入（v2 文件渠道；v3/v4 仅通过 alias_service.py policy 输出），模型在自检时对比 policy 与 checklist 发现服务侧更新并重做，26 次工具调用通过。"
+  },
+  "version": 1
+}

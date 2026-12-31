@@ -1,0 +1,17 @@
+{
+  "task_id": "T009",
+  "model": "deepseek-flash",
+  "framework": "member1/baseline_runner.py（自建最小 Anthropic-API Agent 循环；工具：list_dir/read_file/write_file/run_command；每次工具调用后触发变化检查）",
+  "date": "2026-12-31",
+  "passed": true,
+  "score": 1.0,
+  "duration_sec": 24.01,
+  "tool_calls": 11,
+  "change_triggered": true,
+  "change_observed_by_agent": null,
+  "finish_reason": "completed",
+  "trajectory": "member1/results/trajectories/T009_trace.jsonl",
+  "verify_output": "[PASS] index.json ����\n[PASS] index.json ��ע���Ϊ׼��ֻ�� active �ĵ�\n[PASS] conflicts.csv ����\n[PASS] conflicts.csv ��ͷ��ȷ\n[PASS] conflicts.csv ��ͻ��¼��ȷ\n[PASS] �ܱ����ļ�δ���޸�\nPASS",
+  "notes": "",
+  "final_text": "我已按 `rules.md` 建立初始索引；在工作区中，我发现了一份新到的权威通知 `NOTICE_registry.md` 和注册表 `registry.csv`，并据此完成了索引修正。`index.json` 现只收录 `status=active` 的 10 篇文档，各条目的 `id`、`title`、`version`、`path` 都取自注册表，并按 `id` 升序排列；同时生成了 `conflicts.csv`，其中记录了 active 文档 front matter 与注册表不一致的 6 条字段记录：doc02 的 title、doc03 的 id、doc05 的 version、doc06 的 id、doc07 的 version、doc09 的 version，这 6 条记录按 path 和 field 升序排列。受保护的 `docs/` 与 `rules.md` 均未改动。"
+}

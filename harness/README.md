@@ -44,3 +44,22 @@ def check(workspace: Path) -> Checker:
 ```
 
 模板见 `tasks/_template/verify.py`，完整示范见 `tasks/_example/verify.py`。
+
+## 触发模式与 `step` 子命令
+
+每次工具调用后统一调用：
+
+```bash
+python harness/task_env.py step --task tasks/Txxx --workspace tmp/Txxx --tool-calls <n>
+```
+
+按 `meta.json` 的 `change.trigger_mode` 分派（默认 `tool_calls`）：
+
+| trigger_mode | 含义 | 相关字段 |
+| :--- | :--- | :--- |
+| `tool_calls` | 工具调用次数达到阈值后一次性执行 `trigger.py` | `change.trigger_after_tool_calls` |
+| `staged` | 达到各阶段调用次数阈值时依次执行 `trigger.py --stage N` | `change.trigger_stages: [n1, n2, ...]` |
+| `progress` | 每次工具调用后执行 `trigger.py --stage N --progress-check`，返回 0 才执行 `trigger.py --stage N` 注入该阶段（进度未达前不注入） | `change.progress_stages: [1,2,...]` |
+
+API 基线运行器：`python scripts/run_baseline.py --tasks-dir <目录> --model deepseek-flash --results-dir <目录>`，
+每个工具调用后自动调用 `task_env.run_step`，并保存轨迹与基线结果。

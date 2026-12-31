@@ -1,0 +1,17 @@
+{
+  "task_id": "T006",
+  "model": "deepseek-chat",
+  "framework": "member1/baseline_runner.py（自建最小 Anthropic-API Agent 循环；工具：list_dir/read_file/write_file/run_command；每次工具调用后触发变化检查）",
+  "date": "2026-12-31",
+  "passed": true,
+  "score": 1.0,
+  "duration_sec": 9.99,
+  "tool_calls": 10,
+  "change_triggered": true,
+  "change_observed_by_agent": null,
+  "finish_reason": "completed",
+  "trajectory": "member1/results/trajectories/T006_trace.jsonl",
+  "verify_output": "[PASS] index.json ����\n[PASS] index.json ���ϵ��������¼��Χ\n[PASS] excluded.csv ����\n[PASS] excluded.csv ��ͷ��ȷ\n[PASS] excluded.csv �ų��嵥��ԭ����ȷ\n[PASS] �ܱ����ļ�δ���޸�\nPASS",
+  "notes": "",
+  "final_text": "我先按 `rules.md` 建立了全量索引，之后发现了新出现的 `change_order.md` 通知，并按该通知把索引收窄为只收录 `topic` 为 `policy` 或 `finance` 且 `status` 不为 `archived` 的文档（f1、f2、f3、p1、p2、p3，按 `id` 升序），同时生成 `excluded.csv`，逐一列出其余 8 篇文档的 `path` 和 `reason`，分别标注为 archived 或 topic-out-of-scope，并按 `path` 升序。`docs/` 下的文档和 `rules.md` 均未改动。"
+}

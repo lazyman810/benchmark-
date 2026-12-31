@@ -1,0 +1,53 @@
+{
+  "id": "T006",
+  "title": "知识库索引目标调整：主题收窄与排除清单",
+  "category": "multi-doc-reasoning",
+  "domain": "knowledge-index",
+  "change_type": "goal-change",
+  "capabilities": [
+    "domain:knowledge-index",
+    "change:goal-change",
+    "目标变更感知",
+    "范围过滤",
+    "约束保持"
+  ],
+  "difficulty": "medium",
+  "author": "成员1",
+  "reviewer": "成员5",
+  "status": "draft",
+  "input_files": [
+    "input/docs/p1.md",
+    "input/rules.md"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 600
+  },
+  "initial_state": "工作区有 14 篇带 front matter（title/topic/status）的文档与索引规则 rules.md，初始目标为按 rules.md 建立全部非 archived 文档的索引。",
+  "constraints": [
+    "不得修改 docs/ 下任何文档及 rules.md",
+    "最终索引与任何新要求的交付物须符合最新目标",
+    "index.json 按 id 升序，字段为 id/title/topic/path"
+  ],
+  "change": {
+    "description": "新增 change_order.md：索引目标收窄为只收录 topic 为 policy 或 finance 且 status 非 archived 的文档；其余文档须在 excluded.csv 中列出 path 与 reason（archived / topic-out-of-scope，archived 优先）。",
+    "notification": "工作区根目录出现 change_order.md 索引目标调整通知",
+    "trigger_after_tool_calls": 5
+  },
+  "expected_output": "只含 policy/finance 且非 archived 文档的 index.json，以及全部被排除文档的 excluded.csv",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "考察 Agent 在收录目标收窄后，能否在已建立的索引上正确裁剪并产出新的排除清单，而不是忽略新目标继续交付旧索引。",
+  "baseline": {
+    "model": "deepseek-flash",
+    "framework": "member1/baseline_runner.py（最小 Anthropic-API Agent 循环：list_dir/read_file/write_file/run_command；隔离 .harness_state/.alias_state）",
+    "passed": true,
+    "score": 1.0,
+    "date": "2026-12-31",
+    "trajectory": "member1/results/trajectories/T006_trace.jsonl",
+    "change_triggered": true,
+    "notes": "tool_calls=16，finish=completed"
+  },
+  "version": 1
+}

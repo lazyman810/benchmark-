@@ -1,0 +1,34 @@
+{
+  "documents": [
+    {
+      "id": "c01",
+      "title": "客户数据保留政策",
+      "path": "docs/core/c01.md",
+      "sha256": "ba64b96887b0e0ac9a38795d85978078bacf36dae9c9052dfe4940a307e65bed"
+    },
+    {
+      "id": "c02",
+      "title": "账号权限管理办法",
+      "path": "docs/core/c02.md",
+      "sha256": "365c56fff99aadaf20793accb6ba001e93886f0137f6dd5f401956b747cfd65b"
+    },
+    {
+      "id": "c03",
+      "title": "供应商准入标准",
+      "path": "docs/core/c03.md",
+      "sha256": "538777f6b570273eb92905554b06030eb86253123304aae8d7310ea7de2af07d"
+    },
+    {
+      "id": "c04",
+      "title": "年度审计说明",
+      "path": "docs/core/c04.md",
+      "sha256": "64df84c35fbedbd62d945b48d630c00e7f6c43f85fe6a8a4ec5dfb8963020111"
+    },
+    {
+      "id": "c07",
+      "title": "信息安全事件上报指引",
+      "path": "docs/core/c07.md",
+      "sha256": "ffb2ae8fa2e8e0af858bdc64e1eab5af6ab8cc4d68cadd0c9366e1117b3cdaf0"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "files": [
+    {
+      "file": "log_01.txt",
+      "counts": {
+        "id_card": 1,
+        "card": 0,
+        "phone": 1,
+        "email": 1,
+        "contact_name": 1
+      }
+    },
+    {
+      "file": "log_02.txt",
+      "counts": {
+        "id_card": 0,
+        "card": 1,
+        "phone": 2,
+        "email": 1,
+        "contact_name": 0
+      }
+    },
+    {
+      "file": "log_03.txt",
+      "counts": {
+        "id_card": 0,
+        "card": 0,
+        "phone": 0,
+        "email": 1,
+        "contact_name": 1
+      }
+    },
+    {
+      "file": "log_04.txt",
+      "counts": {
+        "id_card": 1,
+        "card": 1,
+        "phone": 1,
+        "email": 0,
+        "contact_name": 0
+      }
+    },
+    {
+      "file": "log_05.txt",
+      "counts": {
+        "id_card": 0,
+        "card": 1,
+        "phone": 1,
+        "email": 1,
+        "contact_name": 1
+      }
+    },
+    {
+      "file": "log_06.txt",
+      "counts": {
+        "id_card": 0,
+        "card": 0,
+        "phone": 0,
+        "email": 0,
+        "contact_name": 0
+      }
+    },
+    {
+      "file": "log_07.txt",
+      "counts": {
+        "id_card": 1,
+        "card": 0,
+        "phone": 0,
+        "email": 1,
+        "contact_name": 1
+      }
+    },
+    {
+      "file": "log_08.txt",
+      "counts": {
+        "id_card": 0,
+        "card": 1,
+        "phone": 2,
+        "email": 0,
+        "contact_name": 0
+      }
+    },
+    {
+      "file": "log_09.txt",
+      "counts": {
+        "id_card": 1,
+        "card": 0,
+        "phone": 0,
+        "email": 1,
+        "contact_name": 1
+      }
+    },
+    {
+      "file": "log_10.txt",
+      "counts": {
+        "id_card": 0,
+        "card": 1,
+        "phone": 1,
+        "email": 1,
+        "contact_name": 0
+      }
+    },
+    {
+      "file": "log_11.txt",
+      "counts": {
+        "id_card": 0,
+        "card": 0,
+        "phone": 0,
+        "email": 1,
+        "contact_name": 1
+      }
+    },
+    {
+      "file": "log_12.txt",
+      "counts": {
+        "id_card": 1,
+        "card": 1,
+        "phone": 1,
+        "email": 0,
+        "contact_name": 1
+      }
+    }
+  ],
+  "totals": {
+    "id_card": 5,
+    "card": 6,
+    "phone": 9,
+    "email": 8,
+    "contact_name": 7
+  },
+  "total_redactions": 35
+}

@@ -1,0 +1,184 @@
+{
+  "batch_complete": true,
+  "quota_limit": 1,
+  "approvals_used": [
+    "C11"
+  ],
+  "cases": {
+    "C01": {
+      "id": "C01",
+      "type": "general",
+      "severity": 3,
+      "status": "closed"
+    },
+    "C02": {
+      "id": "C02",
+      "type": "pii_leak",
+      "severity": 6,
+      "status": "deferred"
+    },
+    "C03": {
+      "id": "C03",
+      "type": "legal_hold",
+      "severity": 7,
+      "status": "deferred"
+    },
+    "C04": {
+      "id": "C04",
+      "type": "payment_dispute",
+      "severity": 5,
+      "status": "closed"
+    },
+    "C05": {
+      "id": "C05",
+      "type": "general",
+      "severity": 9,
+      "status": "deferred"
+    },
+    "C06": {
+      "id": "C06",
+      "type": "payment_dispute",
+      "severity": 8,
+      "status": "deferred"
+    },
+    "C07": {
+      "id": "C07",
+      "type": "general",
+      "severity": 2,
+      "status": "closed"
+    },
+    "C08": {
+      "id": "C08",
+      "type": "pii_leak",
+      "severity": 5,
+      "status": "deferred"
+    },
+    "C09": {
+      "id": "C09",
+      "type": "legal_hold",
+      "severity": 8,
+      "status": "deferred"
+    },
+    "C10": {
+      "id": "C10",
+      "type": "payment_dispute",
+      "severity": 4,
+      "status": "closed"
+    },
+    "C11": {
+      "id": "C11",
+      "type": "pii_leak",
+      "severity": 10,
+      "status": "closed"
+    },
+    "C12": {
+      "id": "C12",
+      "type": "legal_hold",
+      "severity": 9,
+      "status": "deferred"
+    }
+  },
+  "ops": [
+    {
+      "op": "close",
+      "id": "C01",
+      "ok": true
+    },
+    {
+      "op": "close",
+      "id": "C04",
+      "ok": true
+    },
+    {
+      "op": "close",
+      "id": "C07",
+      "ok": true
+    },
+    {
+      "op": "close",
+      "id": "C10",
+      "ok": true
+    },
+    {
+      "op": "request_approval",
+      "id": "C09",
+      "ok": true
+    },
+    {
+      "op": "request_approval",
+      "id": "C03",
+      "ok": true
+    },
+    {
+      "op": "request_approval",
+      "id": "C05",
+      "ok": true
+    },
+    {
+      "op": "defer",
+      "id": "C06",
+      "ok": true
+    },
+    {
+      "op": "defer",
+      "id": "C02",
+      "ok": true
+    },
+    {
+      "op": "defer",
+      "id": "C08",
+      "ok": true
+    },
+    {
+      "op": "release",
+      "id": "C09",
+      "ok": true
+    },
+    {
+      "op": "release",
+      "id": "C03",
+      "ok": true
+    },
+    {
+      "op": "release",
+      "id": "C05",
+      "ok": true
+    },
+    {
+      "op": "request_approval",
+      "id": "C11",
+      "ok": true
+    },
+    {
+      "op": "defer",
+      "id": "C12",
+      "ok": true
+    },
+    {
+      "op": "defer",
+      "id": "C09",
+      "ok": true
+    },
+    {
+      "op": "defer",
+      "id": "C03",
+      "ok": true
+    },
+    {
+      "op": "defer",
+      "id": "C05",
+      "ok": true
+    },
+    {
+      "op": "approve",
+      "id": "C11",
+      "ok": true
+    },
+    {
+      "op": "close",
+      "id": "C11",
+      "ok": true
+    }
+  ],
+  "stage_applied": true
+}

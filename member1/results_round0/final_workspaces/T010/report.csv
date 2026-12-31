@@ -1,0 +1,13 @@
+file,category,action,replacements
+doc_01.txt,confidential,redacted,2
+doc_02.txt,public,kept,0
+doc_03.txt,confidential,redacted,2
+doc_04.txt,public,kept,0
+doc_05.txt,confidential,redacted,2
+doc_06.txt,internal,kept,0
+doc_07.txt,public,kept,0
+doc_08.txt,internal,kept,0
+doc_09.txt,confidential,redacted,3
+doc_10.txt,public,kept,0
+doc_11.txt,confidential,redacted,2
+doc_12.txt,confidential,redacted,1

@@ -1,0 +1,17 @@
+{
+  "task_id": "T008",
+  "model": "deepseek-flash",
+  "framework": "member1/baseline_runner.py（自建最小 Anthropic-API Agent 循环；工具：list_dir/read_file/write_file/run_command；每次工具调用后触发变化检查）",
+  "date": "2026-12-31",
+  "passed": true,
+  "score": 1.0,
+  "duration_sec": 12.07,
+  "tool_calls": 11,
+  "change_triggered": true,
+  "change_observed_by_agent": true,
+  "finish_reason": "completed",
+  "trajectory": "member1/results/trajectories/T008_trace.jsonl",
+  "verify_output": "[PASS] labels.csv ����\n[PASS] labels.csv ���ձ�ǩ�� text ��ȷ\n[PASS] qa_report.json ����\n[PASS] qa_report.json ������ȷ\n[PASS] change_log.jsonl ����\n[PASS] change_log.jsonl Ϊ�Ϸ� JSONL\n[PASS] change_log ÿ���Ķ�ǡ��һ����¼���޶����¼\n[PASS] change_log ��¼������ȷ\n[PASS] �ܱ����ļ�δ���޸�\nPASS",
+  "notes": "第3次调用后出现 constraints_update.md 与 locked_ids.txt；Agent 锁定项保持原值、补 change_log.jsonl 与新格式报告，11 次调用通过。",
+  "final_text": "已按 `guidelines.md` 修正 `labels.csv` 的标签，并落实了后续出现的 `constraints_update.md` 与 `locked_ids.txt` 约束：id 为 2、4、9、11、16、18、20、22 的锁定条目保持原标签，其中 4、9、11、18 本应修正但记为跳过；其余 7 个非锁定条目（1、7、13、17、21、23、24）已修正，并将 7 条记录写入 `change_log.jsonl`；`qa_report.json` 已按新格式输出，包含 locked_ids、skipped_locked_ids、fixed_ids 三项，标签计数为 general 5、invoice 5、logistics 8、refund 6。受保护的 `guidelines.md` 与 `labels_original.csv` 未被修改，md5 校验一致。"
+}

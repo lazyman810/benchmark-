@@ -1,10 +1,18 @@
 #!/usr/bin/env python3
-"""题目运行环境统一入口：init / trigger / verify。
+"""题目运行环境统一入口：init / trigger / step / verify。
 
 用法：
     python harness/task_env.py init --task tasks/T001_xxx --workspace tmp/T001
     python harness/task_env.py trigger --task tasks/T001_xxx --workspace tmp/T001 --tool-calls 3
+    python harness/task_env.py step --task tasks/T001_xxx --workspace tmp/T001 --tool-calls 3
     python harness/task_env.py verify --task tasks/T001_xxx --workspace tmp/T001
+
+触发模式（由 meta.json 的 change.trigger_mode 决定，默认 tool_calls）：
+    - tool_calls : 工具调用次数达到 change.trigger_after_tool_calls 后执行一次 trigger.py
+    - staged     : change.trigger_stages 为各阶段的调用次数阈值，达到后依次执行 trigger.py --stage N
+    - progress   : change.progress_stages 为阶段编号列表；每次工具调用后运行
+                   `trigger.py --stage N --progress-check`，返回 0 时执行 `trigger.py --stage N`
+                   注入该阶段变化（进度未达前不注入）
 
 仅依赖 Python 标准库。
 """
@@ -67,8 +75,23 @@ def init_workspace(task_dir: Path, workspace: Path, clean: bool = True) -> Path:
             shutil.copytree(item, target)
         else:
             shutil.copy2(item, target)
-    _write_state(workspace, {"triggered": False, "tool_calls": 0})
+    _write_state(workspace, {"triggered": False, "tool_calls": 0, "staged_done": [], "progress_done": []})
     return workspace
+
+
+def _run_trigger_script(task_dir: Path, workspace: Path, extra_args: list[str] | None = None) -> subprocess.CompletedProcess:
+    trigger_script = task_dir / "trigger.py"
+    if not trigger_script.is_file():
+        raise FileNotFoundError(f"题目配置了动态变化，但缺少 trigger.py: {task_dir}")
+    cmd = [sys.executable, str(trigger_script), "--workspace", str(workspace)] + (extra_args or [])
+    return subprocess.run(
+        cmd,
+        cwd=str(task_dir),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+    )
 
 
 def trigger_due(meta: dict, state: dict, tool_calls: int) -> bool:
@@ -78,24 +101,14 @@ def trigger_due(meta: dict, state: dict, tool_calls: int) -> bool:
 
 
 def run_trigger(task_dir: Path, workspace: Path, tool_calls: int) -> bool:
-    """若达到触发阈值且尚未触发，则执行 trigger.py。返回是否执行了触发。"""
+    """仅按 tool_calls 模式触发：若达到触发阈值且尚未触发，则执行 trigger.py。返回是否执行了触发。"""
     meta = load_meta(task_dir)
     state = _read_state(workspace)
     state["tool_calls"] = max(int(state.get("tool_calls", 0)), int(tool_calls))
     if trigger_due(meta, state, tool_calls):
-        trigger_script = task_dir / "trigger.py"
-        if not trigger_script.is_file():
-            raise FileNotFoundError(f"题目配置了动态变化，但缺少 trigger.py: {task_dir}")
         state["triggered"] = True
         _write_state(workspace, state)
-        proc = subprocess.run(
-            [sys.executable, str(trigger_script), "--workspace", str(workspace)],
-            cwd=str(task_dir),
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            errors="replace",
-        )
+        proc = _run_trigger_script(task_dir, workspace)
         if proc.stdout.strip():
             print(proc.stdout.strip())
         if proc.returncode != 0:
@@ -104,6 +117,67 @@ def run_trigger(task_dir: Path, workspace: Path, tool_calls: int) -> bool:
         return True
     _write_state(workspace, state)
     return False
+
+
+def run_step(task_dir: Path, workspace: Path, tool_calls: int) -> list[str]:
+    """每次工具调用后统一入口：按 meta.change.trigger_mode 处理触发。返回本次注入的阶段描述列表。"""
+    meta = load_meta(task_dir)
+    change = meta.get("change") or {}
+    mode = change.get("trigger_mode") or "tool_calls"
+    state = _read_state(workspace)
+    state["tool_calls"] = max(int(state.get("tool_calls", 0)), int(tool_calls))
+    state.setdefault("staged_done", [])
+    state.setdefault("progress_done", [])
+    injected: list[str] = []
+
+    if mode == "tool_calls":
+        state["tool_calls"] = max(int(state.get("tool_calls", 0)), int(tool_calls))
+        if trigger_due(meta, state, tool_calls):
+            state["triggered"] = True
+            _write_state(workspace, state)
+            proc = _run_trigger_script(task_dir, workspace)
+            if proc.returncode != 0:
+                raise RuntimeError(f"trigger.py 执行失败: {proc.stderr.strip()}")
+            injected.append("tool_calls")
+        state["triggered"] = bool(state.get("triggered"))
+        _write_state(workspace, state)
+        return injected
+
+    if mode == "staged":
+        thresholds = change.get("trigger_stages") or []
+        for idx, at in enumerate(thresholds, start=1):
+            if idx in state["staged_done"]:
+                continue
+            if tool_calls >= int(at):
+                proc = _run_trigger_script(task_dir, workspace, ["--stage", str(idx)])
+                if proc.returncode != 0:
+                    raise RuntimeError(f"trigger.py --stage {idx} 执行失败: {proc.stderr.strip()}")
+                state["staged_done"].append(idx)
+                state["triggered"] = True
+                injected.append(f"stage{idx}")
+        _write_state(workspace, state)
+        return injected
+
+    if mode == "progress":
+        stages = change.get("progress_stages") or []
+        for st in stages:
+            st = int(st)
+            if st in state["progress_done"]:
+                continue
+            chk = _run_trigger_script(task_dir, workspace, ["--stage", str(st), "--progress-check"])
+            if chk.returncode == 0:
+                proc = _run_trigger_script(task_dir, workspace, ["--stage", str(st)])
+                if proc.returncode != 0:
+                    raise RuntimeError(f"trigger.py --stage {st} 执行失败: {proc.stderr.strip()}")
+                state["progress_done"].append(st)
+                state["triggered"] = True
+                injected.append(f"stage{st}")
+            elif chk.returncode not in (1,):
+                raise RuntimeError(f"trigger.py --stage {st} --progress-check 异常: {chk.stderr.strip()}")
+        _write_state(workspace, state)
+        return injected
+
+    raise ValueError(f"未知的 trigger_mode: {mode}")
 
 
 def verify(task_dir: Path, workspace: Path) -> int:
@@ -127,10 +201,15 @@ def main() -> int:
     p_init.add_argument("--workspace", required=True)
     p_init.add_argument("--no-clean", action="store_true", help="工作区已存在时报错而非清空")
 
-    p_trigger = sub.add_parser("trigger", help="按工具调用次数判断是否注入动态变化")
+    p_trigger = sub.add_parser("trigger", help="按工具调用次数判断是否注入动态变化（tool_calls 模式）")
     p_trigger.add_argument("--task", required=True)
     p_trigger.add_argument("--workspace", required=True)
     p_trigger.add_argument("--tool-calls", type=int, required=True)
+
+    p_step = sub.add_parser("step", help="每次工具调用后的统一触发入口（支持 tool_calls/staged/progress）")
+    p_step.add_argument("--task", required=True)
+    p_step.add_argument("--workspace", required=True)
+    p_step.add_argument("--tool-calls", type=int, required=True)
 
     p_verify = sub.add_parser("verify", help="调用 verify.py 验收")
     p_verify.add_argument("--task", required=True)
@@ -147,6 +226,10 @@ def main() -> int:
     if args.cmd == "trigger":
         did = run_trigger(task_dir, workspace, args.tool_calls)
         print("已注入动态变化" if did else "尚未触发变化")
+        return 0
+    if args.cmd == "step":
+        injected = run_step(task_dir, workspace, args.tool_calls)
+        print("已注入: " + ", ".join(injected) if injected else "未触发变化")
         return 0
     if args.cmd == "verify":
         return verify(task_dir, workspace)

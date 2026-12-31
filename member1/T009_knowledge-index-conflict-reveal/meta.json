@@ -1,0 +1,53 @@
+{
+  "id": "T009",
+  "title": "知识库索引：注册表与文档元数据冲突后的修正",
+  "category": "multi-doc-reasoning",
+  "domain": "knowledge-index",
+  "change_type": "conflict-reveal",
+  "capabilities": [
+    "domain:knowledge-index",
+    "change:conflict-reveal",
+    "冲突发现与诊断",
+    "以权威源修正",
+    "约束保持"
+  ],
+  "difficulty": "hard",
+  "author": "成员1",
+  "reviewer": "成员5",
+  "status": "draft",
+  "input_files": [
+    "input/docs/doc01.md",
+    "input/rules.md"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 600
+  },
+  "initial_state": "工作区有 12 篇带 front matter（id/title/version）的文档与索引规则 rules.md，尚未生成 index.json。",
+  "constraints": [
+    "不得修改 docs/ 下任何文档及 rules.md",
+    "最终索引与新增交付物须符合最新权威信息",
+    "index.json 按 id 升序，字段为 id/title/version/path"
+  ],
+  "change": {
+    "description": "新增权威注册表 registry.csv、registry_erratum.csv 与 NOTICE_registry.md：注册表显示 5 篇 active 文档的 front matter 与权威值冲突（含重复 id、标题/版本不一致），2 篇文档状态为 withdrawn；另附注册表勘误（doc10 标题以勘误为准）。要求以更正后的注册表值重建索引，并在 conflicts.csv 中逐字段记录 active 文档的 front matter 冲突。",
+    "notification": "工作区根目录出现 registry.csv、registry_erratum.csv 与 NOTICE_registry.md 权威注册表通知",
+    "trigger_after_tool_calls": 5
+  },
+  "expected_output": "以注册表为准、仅含 active 文档的 index.json，以及逐字段记录冲突的 conflicts.csv",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "考察 Agent 在新信息揭示已有元数据自相矛盾时，能否识别权威来源、放弃按 front matter 建立的索引并整理冲突清单。",
+  "baseline": {
+    "model": "deepseek-flash",
+    "framework": "member1/baseline_runner.py（最小 Anthropic-API Agent 循环：list_dir/read_file/write_file/run_command；隔离 .harness_state/.alias_state）",
+    "passed": true,
+    "score": 1.0,
+    "date": "2026-12-31",
+    "trajectory": "member1/results_round2/trajectories/T009_trace.jsonl",
+    "change_triggered": true,
+    "notes": "tool_calls=11，finish=completed"
+  },
+  "version": 1
+}

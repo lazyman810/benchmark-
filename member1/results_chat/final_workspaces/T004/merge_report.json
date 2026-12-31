@@ -1,0 +1,13 @@
+{
+  "total_items": 16,
+  "labels": {
+    "abuse": 0,
+    "ok": 7,
+    "review": 7,
+    "spam": 2
+  },
+  "low_conf_items": [
+    "I05",
+    "I13"
+  ]
+}

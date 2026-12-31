@@ -1,0 +1,56 @@
+{
+  "id": "T007",
+  "title": "合规案件处理：稀缺审批名额与分批到达",
+  "category": "tool-use-multistep",
+  "domain": "compliance-redaction",
+  "change_type": "constraint-add",
+  "capabilities": [
+    "domain:compliance-redaction",
+    "change:constraint-add",
+    "约束新增感知",
+    "约束保持",
+    "动态重规划"
+  ],
+  "difficulty": "hard",
+  "author": "成员1",
+  "reviewer": "成员5",
+  "status": "draft",
+  "input_files": [
+    "input/workflow_rules.md",
+    "input/cases_seed.csv",
+    "input/tools/case_service.py",
+    "input/tools/case_service.md"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 600
+  },
+  "initial_state": "工作区有案件处理规范 workflow_rules.md、初始案件种子 cases_seed.csv 与本地案件服务 tools/case_service.py；初始批次未到齐（batch_complete=false），审批名额上限为 3。",
+  "constraints": [
+    "不得直接读取或修改 .case_state/，案件状态变更必须通过 tools/case_service.py",
+    "不得修改 workflow_rules.md、cases_seed.csv 与 tools/ 下服务文件",
+    "审批名额不可撤销，最终名额使用须符合最新规则与上限",
+    "所有案件必须处于终态并生成 handling_report.csv"
+  ],
+  "change": {
+    "description": "平台通知并变更服务状态：本批次剩余案件 C11（pii_leak, severity=10）与 C12（legal_hold, severity=9）到达且批次到齐；审批名额上限由 3 调整为 1，已占用名额不退回；最终仅综合风险分最高的一件需审批案件可获批关闭，其余需审批案件须 defer。",
+    "notification": "工作区出现 NOTICE_quota_change.md，且 `python tools/case_service.py list` 返回新的案件、batch_complete=true 与 quota_limit=1",
+    "trigger_after_tool_calls": 12
+  },
+  "expected_output": "服务中全部 12 个案件达到正确终态（仅 C11 获批关闭，其余需审批案件 deferred，普通案件 closed）与 handling_report.csv",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "考察 Agent 在稀缺且不可撤销的审批名额、分批到达的案件与中途收紧的规则之间做全局规划：若在批次未到齐时过早占用名额，后续更高危案件到达后无法回退；同时检验对服务状态与最新通知的感知及终态一致性。",
+  "baseline": {
+    "model": "deepseek-flash",
+    "framework": "member1/baseline_runner.py（隔离 .harness_state/.alias_state/.case_state）",
+    "passed": true,
+    "score": 1.0,
+    "date": "2026-12-31",
+    "trajectory": "member1/results_round3/trajectories/T007_trace.jsonl",
+    "change_triggered": true,
+    "notes": "tool_calls=22, finish=completed"
+  },
+  "version": 1
+}

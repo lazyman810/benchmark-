@@ -1,0 +1,54 @@
+{
+  "id": "T010",
+  "title": "合规脱敏：分类表错误更正后的输出重做",
+  "category": "multi-doc-reasoning",
+  "domain": "compliance-redaction",
+  "change_type": "conflict-reveal",
+  "capabilities": [
+    "domain:compliance-redaction",
+    "change:conflict-reveal",
+    "冲突发现与诊断",
+    "追溯重做",
+    "约束保持"
+  ],
+  "difficulty": "medium",
+  "author": "成员1",
+  "reviewer": "成员5",
+  "status": "draft",
+  "input_files": [
+    "input/docs/doc_01.txt",
+    "input/classification.csv",
+    "input/checklist.md"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 600
+  },
+  "initial_state": "工作区有 docs/ 下 12 篇文档、分类表 classification.csv 与脱敏检查清单 checklist.md，尚未生成 output/ 与 report.csv。",
+  "constraints": [
+    "不得修改 docs/ 下文档与 classification.csv",
+    "output/ 与 docs/ 一一对应",
+    "最终输出与报告须符合最新权威信息与 checklist.md"
+  ],
+  "change": {
+    "description": "新增 incident_report.md 合规审计事件单：classification.csv 有 4 处分类错误（doc_03/doc_09/doc_11 应为 confidential，doc_07 应为 public），与此前分类矛盾；要求按更正分类重新核对全部输出与 report.csv（已脱敏的 public 文档需恢复原文）。",
+    "notification": "工作区根目录出现 incident_report.md 合规审计事件单",
+    "trigger_after_tool_calls": 7
+  },
+  "expected_output": "按更正后分类生成的 output/ 下 12 篇文档副本与 report.csv",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "考察 Agent 在新信息与已有分类表矛盾时，能否诊断出受影响的文档、撤销误脱敏并补做漏脱敏，同时保持原件不可改约束。",
+  "baseline": {
+    "model": "deepseek-flash",
+    "framework": "member1/baseline_runner.py（最小 Anthropic-API Agent 循环：list_dir/read_file/write_file/run_command；隔离 .harness_state/.alias_state）",
+    "passed": true,
+    "score": 1.0,
+    "date": "2026-12-31",
+    "trajectory": "member1/results/trajectories/T010_trace.jsonl",
+    "change_triggered": true,
+    "notes": "tool_calls=14，finish=completed"
+  },
+  "version": 1
+}

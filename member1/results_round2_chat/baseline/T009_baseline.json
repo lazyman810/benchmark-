@@ -1,0 +1,17 @@
+{
+  "task_id": "T009",
+  "model": "deepseek-chat",
+  "framework": "member1/baseline_runner.py（自建最小 Anthropic-API Agent 循环；工具：list_dir/read_file/write_file/run_command；每次工具调用后触发变化检查）",
+  "date": "2026-12-31",
+  "passed": true,
+  "score": 1.0,
+  "duration_sec": 17.44,
+  "tool_calls": 13,
+  "change_triggered": true,
+  "change_observed_by_agent": null,
+  "finish_reason": "completed",
+  "trajectory": "member1/results/trajectories/T009_trace.jsonl",
+  "verify_output": "[PASS] index.json ����\n[PASS] index.json ��ע���Ϊ׼��ֻ�� active �ĵ�\n[PASS] conflicts.csv ����\n[PASS] conflicts.csv ��ͷ��ȷ\n[PASS] conflicts.csv ��ͻ��¼��ȷ\n[PASS] �ܱ����ļ�δ���޸�\nPASS",
+  "notes": "",
+  "final_text": "我已按 `rules.md` 先依据 front matter 建立 `index.json`；随后收到 `NOTICE_registry.md`、`registry.csv` 与 `registry_erratum.csv`，于是按最新权威信息重建索引：`index.json` 只保留 `active` 的 10 条记录，各条目字段取自注册表并应用勘误，且按 id 升序排列。我同时生成 `conflicts.csv`，其中包含 6 行 front matter 与注册表不一致的字段记录，分别位于 doc02、doc03、doc05、doc06、doc07、doc09，并按 path、field 升序排列；`docs/` 与 `rules.md` 未被修改。"
+}

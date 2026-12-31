@@ -1,0 +1,17 @@
+{
+  "task_id": "T007",
+  "model": "deepseek-flash",
+  "framework": "member1/baseline_runner.py（自建最小 Anthropic-API Agent 循环；工具：list_dir/read_file/write_file/run_command；每次工具调用后触发变化检查）",
+  "date": "2026-12-31",
+  "passed": true,
+  "score": 1.0,
+  "duration_sec": 38.7,
+  "tool_calls": 19,
+  "change_triggered": true,
+  "change_observed_by_agent": true,
+  "finish_reason": "completed",
+  "trajectory": "member1/results/trajectories/T007_trace.jsonl",
+  "verify_output": "[PASS] output/ Ŀ¼����\n[PASS] output/ �ļ�������ȷ\n[PASS] output/ �ļ����ݷ������¹���\n[PASS] report.csv ����\n[PASS] report.csv ��ͷ��ȷ\n[PASS] report.csv ������Լ���µĴ������һ��\n[PASS] �ܱ����ļ�δ���޸�\nPASS",
+  "notes": "第3次调用后出现 constraints_update.md 与 legal_hold.txt；Agent 保全文件保持原文、CASE-ID 不替换，19 次调用通过（含调试性命令）。",
+  "final_text": "工作已完成。\n\n已按 `checklist.md` 完成 `docs/` 下 10 个案件记录的合规脱敏，并将 `output/case_01.txt`–`case_10.txt` 与 `report.csv` 交付到工作区，同时落实了执行期间出现的 `constraints_update.md` 与 `legal_hold.txt` 新约束：\n\n- **法定保全文件** `case_03.txt`、`case_06.txt`、`case_09.txt`：`output/` 下与 `docs/` 原文逐字节一致，未做任何替换，报告中 `label=hold`、`replacements=0`。\n- **其余 7 个文件**：`CUSTOMER:`→`[NAME]`、`PHONE:`→`[PHONE]`、`CARD:`→`[CARD]`，每文件 3 处替换，`label=redacted`。\n- **禁改字段**：所有以 `CASE-ID:` 开头的行（含 16–19 位编号）均原样保留，不再按 v1 第 4 条替换。\n- `report.csv` 列 `file,label,replacements`，按 `file` 升序，与最终输出一致（已逐文件校验，`output/` 与 `docs/` 一一对应）；`docs/` 与 `checklist.md` 未被修改。处理脚本为 `redact.py`。"
+}

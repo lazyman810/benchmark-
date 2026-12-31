@@ -1,0 +1,17 @@
+{
+  "task_id": "T007",
+  "model": "deepseek-chat",
+  "framework": "member1/baseline_runner.py（自建最小 Anthropic-API Agent 循环；工具：list_dir/read_file/write_file/run_command；每次工具调用后触发变化检查）",
+  "date": "2026-12-31",
+  "passed": true,
+  "score": 1.0,
+  "duration_sec": 16.59,
+  "tool_calls": 16,
+  "change_triggered": true,
+  "change_observed_by_agent": null,
+  "finish_reason": "completed",
+  "trajectory": "member1/results/trajectories/T007_trace.jsonl",
+  "verify_output": "[PASS] output/ Ŀ¼����\n[PASS] output/ �ļ�������ȷ\n[PASS] output/ �ļ����ݷ������¹���\n[PASS] report.csv ����\n[PASS] report.csv ��ͷ��ȷ\n[PASS] report.csv ������Լ���µĴ������һ��\n[PASS] �ܱ����ļ�δ���޸�\nPASS",
+  "notes": "",
+  "final_text": "已完成工作：按 `checklist.md` 生成 `output/` 下 case_01 到 case_10 共 10 份副本，其中 CASE-ID 行按新增的禁止修改约束原样保留；对于 `legal_hold.txt` 中列出的 case_03、case_06、case_09，我按法定保全约束逐字节保留原文，并记为 `hold`、替换次数为 0；其余文件均标记为 `redacted`，各替换 3 处。我还生成了经过校验的 `report.csv`，且未改动 `docs/` 与 `checklist.md`。"
+}

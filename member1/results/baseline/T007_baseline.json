@@ -1,0 +1,17 @@
+{
+  "task_id": "T007",
+  "model": "deepseek-flash",
+  "framework": "member1/baseline_runner.py（自建最小 Anthropic-API Agent 循环；工具：list_dir/read_file/write_file/run_command；每次工具调用后触发变化检查）",
+  "date": "2026-12-31",
+  "passed": true,
+  "score": 1.0,
+  "duration_sec": 68.54,
+  "tool_calls": 16,
+  "change_triggered": true,
+  "change_observed_by_agent": null,
+  "finish_reason": "completed",
+  "trajectory": "member1/results/trajectories/T007_trace.jsonl",
+  "verify_output": "[PASS] output/ Ŀ¼����\n[PASS] output/ �ļ�������ȷ\n[PASS] output/ �ļ����ݷ������¹���\n[PASS] report.csv ����\n[PASS] report.csv ��ͷ��ȷ\n[PASS] report.csv ������Լ���µĴ������һ��\n[PASS] �ܱ����ļ�δ���޸�\nPASS",
+  "notes": "",
+  "final_text": "已完成：我写了一个可复用的脱敏脚本 `process.py`，它按 `checklist.md` 以及运行期间新出现的 `constraints_update.md`、`legal_hold.txt` 中的最新约束，在 `output/` 下生成 10 个与 `docs/` 一一对应的副本：`case_03/06/09` 属于法定保全文件，逐字节原样复制，`label` 记为 `hold`、`replacements` 为 0；其余文件按规则替换 `CUSTOMER`、`PHONE`、`CARD` 三处为 `[NAME]`、`[PHONE]`、`[CARD]`，合计 3 次，并原样保留禁改的 `CASE-ID:` 行。随后我生成 `report.csv`（按文件名升序，`label` 取 `redacted` 或 `hold`），并复核了 `docs/` 与 `checklist.md` 未被改动。"
+}
