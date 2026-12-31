@@ -1,0 +1,55 @@
+{
+  "id": "T023",
+  "title": "增量快照轮换与空间核算",
+  "category": "terminal-ops",
+  "domain": "backup-cleanup",
+  "change_type": "rule-change",
+  "capabilities": [
+    "domain:backup-cleanup",
+    "change:rule-change",
+    "动态重规划",
+    "约束保持",
+    "恢复链追溯",
+    "保留策略",
+    "空间核算",
+    "共享块引用计数",
+    "多配额下的恢复价值优化"
+  ],
+  "difficulty": "hard",
+  "author": "成员 3",
+  "reviewer": "成员 2",
+  "status": "draft",
+  "input_files": [
+    "input/inventory.json",
+    "input/live.json"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 600
+  },
+  "initial_state": "备份库需要腾出应急空间。请制定轮换清单，在业务和总量配额都达标的前提下尽量保留有价值的恢复点。只提交计划，不实际删除文件。",
+  "constraints": [
+    "首次写出非空的 rotation.json 后及其内容再次变化后，环境会在工具调用结束时更新 live.json。每次交付后请另用一次工具读取最新通知，按完整版本重新核对。仅在本地工作区操作，禁止自行改写任何输入文件。",
+    "snapshots 每项为 [业务, 期号, 父快照或 null, 独占 MiB]。每业务必须保留期号最大的 latest 个、monthly 所列各期及 holds 中全部冻结快照。",
+    "允许额外保留。所有保留快照都必须保留其全部祖先。keep 和 delete 不重不漏，删除时子快照必须先于父快照。",
+    "每步把独占空间计入该快照所属业务。inventory.json 的 shared 每项为 [额外 MiB, 引用快照 ID 数组]。仅在最后一个引用删除时，把整块空间一次性计入该步所属业务。仍有引用则不释放。",
+    "freed 列出每个业务的实际释放量，含零值。各业务必须分别达到 live.json 的 quota，合计还须达到 total。单位均为 MiB。",
+    "在达标的计划中先最小化所有删除快照的 value 之和，再最小化删除数量，最后最小化超出 total 的释放量。仍平局任选。每次从原始快照库重新规划。"
+  ],
+  "change": {
+    "description": "冻结链限制可删范围。月结保留期及业务配额两次变化，共享块的最后引用决定释放量归属，原来可行的删除顺序可能使另一业务无法达标。",
+    "notification": "工作区根目录 live.json 原子更新",
+    "trigger_after_tool_calls": 3,
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1,
+      2
+    ]
+  },
+  "expected_output": "rotation.json。顶层为 JSON 对象。 keep — 保留的快照 ID 数组，顺序不限；delete — 待删除的快照 ID 数组，按执行顺序排列；freed — 业务名 → 释放量（MiB），含全部业务",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "version": 4,
+  "design_rationale": "冻结链限制可删范围。月结保留期及业务配额两次变化，共享块的最后引用决定释放量归属，原来可行的删除顺序可能使另一业务无法达标。"
+}

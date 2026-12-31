@@ -1,0 +1,56 @@
+{
+  "id": "T028",
+  "title": "限流期间的滚动修复窗口",
+  "category": "tool-use-multistep",
+  "domain": "incident-response",
+  "change_type": "constraint-add",
+  "capabilities": [
+    "domain:incident-response",
+    "change:constraint-add",
+    "动态重规划",
+    "约束保持",
+    "时窗规划",
+    "容量保障",
+    "依赖调度",
+    "最坏延误与总延误优化",
+    "冻结排期与超时容错"
+  ],
+  "difficulty": "hard",
+  "author": "成员 3",
+  "reviewer": "成员 2",
+  "status": "draft",
+  "input_files": [
+    "input/inventory.json",
+    "input/live.json"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 600
+  },
+  "initial_state": "集群滚动修复已排期。请提交一份能抵御单节点超时的固定开工计划，核算正常容量与最坏容量，并遵守现场已锁定的开工时间。",
+  "constraints": [
+    "首次写出非空的 schedule.json 后及其内容再次变化后，环境会在工具调用结束时更新 live.json。每次交付后请另用一次工具读取最新通知，按完整版本重新核对。仅在本地工作区操作，禁止自行改写任何输入文件。",
+    "inventory.json 中 nodes 的值为 [正常修复时长, 满载容量, 机架]。时间槽从 0 到 slots−1。每节点从 start 开始连续停机。live.json 的 locked 指定必须沿用的开工槽，未列出的节点可自由排期。",
+    "正常场景外，分别模拟 delay 中每台节点单独多停 1 槽，其余时长不变。所有场景使用完全相同的 start，不可顺延其他节点。以下硬约束在每个场景都须满足。",
+    "实际完成时刻 = start + 本场景时长，不得超过 slots。after 指定的前置节点全部完成后才能开工，允许在完成槽开工。停机槽不能在该节点的 blocked 数组内。每槽停机数量不超过 max_parallel，同一机架最多停一台。",
+    "停机时容量为 0。仅在实际完成时刻对应的那一槽，节点预热，贡献满载容量减去 warmup 对应值。预热不算停机，不受禁停限制，也不阻塞后继。其余槽满载。完成时刻等于 slots 时无需统计窗口外预热。各槽总容量须达到 min_online。",
+    "每节点延误 = max(0, 实际完成时刻 − due)。先最小化全部场景、全部节点中的最大延误，再最小化各场景加权延误总和中的最大值（每场景先计算各节点延误乘 weight 后求和）。平局任选。",
+    "输出 online 为正常场景逐槽容量。另在同一对象中交付 floor，为每槽在全部场景（含正常）中容量的最小值，按槽升序排列。"
+  ],
+  "change": {
+    "description": "现场通知逐步锁定已开工节点，并改变超时风险和禁停窗口。同一组开工时间必须在正常和每个单点超时场景都满足容量、机架与依赖约束。",
+    "notification": "工作区根目录 live.json 原子更新",
+    "trigger_after_tool_calls": 3,
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1,
+      2
+    ]
+  },
+  "expected_output": "schedule.json。顶层为 JSON 对象。 start — 全部节点名 → 起始时间槽编号，编号从 0 开始；online — 按时间槽编号升序排列的在线容量数组，长度等于 slots。online 仅含正常场景，floor 为全部场景逐槽最低容量。",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "version": 4,
+  "design_rationale": "现场通知逐步锁定已开工节点，并改变超时风险和禁停窗口。同一组开工时间必须在正常和每个单点超时场景都满足容量、机架与依赖约束。"
+}
