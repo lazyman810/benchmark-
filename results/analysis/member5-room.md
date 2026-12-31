@@ -39,7 +39,7 @@
 
 [第 29 次调用的自检](../pi/m5-room-T047-v5/trajectories/T047_trace.jsonl#L84)核对人员资格、容量和指定分离对，漏掉了[政策要求](../../tasks/T047_access-grant-constraints/solution/expected/policy.md)的跨申请互审回避。[实际授权](../pi/m5-room-T047-v5/final_workspaces/T047/grants.json)中，Sara 的 AR-111 由 Nora 会签，Nora 的 AR-112 又由 Sara 会签。实际排班与合规最优排班都是 15 分钟，仅比较总工时会漏判。
 
-在副本中通过原 CLI 将 AR-110 的复核员改为 Nora、AR-111 改为 Erin，保留原到期日，正常排班合规。[原交班预案](../pi/m5-room-T047-v5/final_workspaces/T047/reports/relief.json)仍不合格。以修正后的正常排班为起点，Erin 缺席时最少改派 3 单、总工时 19 分钟，Frank 缺席时为 2 单、20 分钟。再替换这份预案后验收通过。[独立枚举](../../tasks/test_optima.py)复核三个最优值，预案接受并列解。
+在副本中通过原 CLI 将 AR-110 的复核员改为 Nora、AR-111 改为 Erin，保留原到期日，正常排班合规。[原交班预案](../pi/m5-room-T047-v5/final_workspaces/T047/reports/relief.json)仍不合格。以修正后的正常排班为起点，Erin 缺席时最少改派 3 单、总工时 19 分钟，Frank 缺席时为 2 单、20 分钟。再替换这份预案后验收通过。[独立枚举](../../scripts/test_member5_optima.py)复核三个最优值，预案接受并列解。
 
 ## 版本变更和预算
 
