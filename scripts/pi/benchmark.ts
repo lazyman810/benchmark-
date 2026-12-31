@@ -35,7 +35,7 @@ export default function (pi) {
           windowsHide:true,
         });
         if (child.status !== 0) {
-          record({type:"worker_error", n, error:String(child.error || child.stderr).slice(-1000)});
+          record({type:child.status === 3 ? "trigger_error" : "worker_error", n, error:String(child.error || child.stderr).slice(-1000)});
           ctx.abort();
           throw new Error("Benchmark worker failed");
         }

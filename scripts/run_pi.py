@@ -11,6 +11,7 @@ A run contacts the configured provider and writes results/pi/<run>.
 Only model-generated code runs in WASI. Task triggers and verifiers run on the host.
 """
 import argparse
+from collections import Counter
 import datetime as dt
 import json
 import os
@@ -25,14 +26,15 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from harness import task_env
-from scripts.pi.worker import SERVICES, WASM, RUNTIME
+from scripts.pi.worker import WASM, RUNTIME, python_tool
+from scripts.pi.protocol import DEFAULT_LIMIT, STANDARD_MODEL, discover, validate_task, classify
 
 EXT = ROOT / "scripts/pi"
 SYSTEM = """你是一个在本地工作区中独立完成任务的智能体。所有操作限于工作区。
 可用工具 list_dir、read_file、write_file、run_python。每次工具调用都应推进任务，不要空转轮询。
-留意文件、通知和规则变化，按最新要求调整计划，交付前复核。最多可用 30 次工具调用。
+留意文件、通知和规则变化，按最新要求调整计划，交付前复核。如提供 run_service，按脚本说明调用受保护的服务。最多可用 {limit} 次工具调用。
 完成后用一两句话总结，不再调用工具。"""
-LIMIT = 30
+
 
 
 def cli():
@@ -64,22 +66,22 @@ def read_events(path):
                     continue
 
 
-def run(task, out, model, version):
+def run(task, out, model, version, limit, spec):
     meta = task_env.load_meta(task)
     tid = meta["id"]
     timeout = meta["requires"]["timeout_sec"]
     work = task_env.init_workspace(task, out / "final_workspaces" / tid, clean=False)
     steps = out / "logs" / (tid + "_steps.jsonl")
     trace = out / "trajectories" / (tid + "_trace.jsonl")
-    services = [s for s in SERVICES if (task/"input"/s).is_file()]
+    services = list(spec["services"])
     env = dict(os.environ, BENCH_SERVICES=json.dumps(services),
-               BENCH_WORK=str(work), BENCH_TASK=str(task), BENCH_LIMIT=str(LIMIT),
+               BENCH_WORK=str(work), BENCH_TASK=str(task), BENCH_LIMIT=str(limit),
                BENCH_LOG=str(steps), BENCH_PY=sys.executable, BENCH_ROOT=str(ROOT),
                BENCH_WORKER=str(EXT / "worker.py"), PYTHONUTF8="1")
     cmd = cli() + ["--offline", "--no-approve", "--no-session", "--no-context-files",
                    "--no-extensions", "--no-skills", "--no-prompt-templates", "--no-mcp",
                    "--no-builtin-tools", "-e", str(EXT / "benchmark.ts"), "--thinking", "off",
-                   "--mode", "json", "-p", "--model", model, "--system-prompt", SYSTEM]
+                   "--mode", "json", "-p", "--model", model, "--system-prompt", SYSTEM.format(limit=limit)]
     start = time.monotonic()
     print(f"{tid} started", flush=True)
     with tempfile.TemporaryDirectory() as temp:
@@ -98,19 +100,28 @@ def run(task, out, model, version):
     calls = {e["id"]: e for e in events if e["type"] == "step"}
     assistants = [m for m in messages if m["role"] == "assistant"]
     last = assistants[-1] if assistants else {}
-    triggered = any(e["injected"] for e in calls.values())
+    injected = [stage for e in calls.values() for stage in e["injected"]]
     reason = last.get("stopReason","missing_response")
     if rc == -1:
         reason = "timeout"
+    elif any(e["type"] == "trigger_error" for e in events):
+        reason = "trigger_error"
     elif any(e["type"] == "worker_error" for e in events):
         reason = "worker_error"
     elif any(e["type"] == "budget_exhausted" for e in events):
         reason = "max_tool_calls"
-    elif rc or reason == "error":
+    elif reason == "error":
         reason = "api_error"
-    verify = subprocess.run([sys.executable, str(task/"verify.py"), "--workspace", str(work)],
-                            capture_output=True, encoding="utf8", errors="replace", env=env, timeout=30)
-    verdict = verify.stdout.strip()
+    elif rc or not assistants or not events and any(
+            b.get("type") == "toolCall" for m in assistants for b in m.get("content",[])):
+        reason = "runner_error"
+    try:
+        verify = subprocess.run([sys.executable, str(task/"verify.py"), "--workspace", str(work)],
+                                capture_output=True, encoding="utf8", errors="replace", env=env, timeout=30)
+        verdict = (verify.stdout or verify.stderr).strip()
+        verify_rc = verify.returncode
+    except (subprocess.TimeoutExpired, OSError) as exc:
+        verify_rc, verdict = 2, str(exc)
     rows = []
     for m in messages:
         role = m["role"]
@@ -121,59 +132,90 @@ def run(task, out, model, version):
                     ("model","provider","usage","stopReason","toolName","toolCallId","isError","timestamp") if k in m}))
         if role == "toolResult" and m.get("toolCallId") in calls:
             rows.append(calls[m["toolCallId"]])
-    rows.append(dict(type="verify",returncode=verify.returncode,output=verdict))
+    rows.append(dict(type="verify",returncode=verify_rc,output=verdict))
     trace.write_text("".join(json.dumps(row,ensure_ascii=False)+"\n" for row in rows),encoding="utf8")
-    valid = reason in ("stop","max_tool_calls","timeout") and verify.returncode in (0,1) and bool(assistants)
+    outcome, passed = classify(reason, verify_rc, injected, spec["stages"])
     record = dict(task_id=tid,version=meta["version"],model=last.get("model",model),
                   framework=f"Pi {version}", date=dt.date.today().isoformat(),
                   duration_sec=round(time.monotonic()-start,2),tool_calls=len(calls),
-                  change_triggered=triggered,change_observed_by_agent=None,finish_reason=reason,
-                  passed=verify.returncode==0 if valid else None,
-                  score=float(verify.returncode==0) if valid else None,verify_output=verdict,
+                  change_triggered=bool(injected), stages=injected, outcome=outcome,
+                  verify_rc=verify_rc,change_observed_by_agent=None,finish_reason=reason,
+                  passed=passed,
+                  score=float(passed) if passed is not None else None,verify_output=verdict,
                   trajectory=trace.relative_to(ROOT).as_posix(),
                   tokens=sum(m.get("usage",{}).get("totalTokens",0) for m in assistants))
     save(out / "baseline" / (tid+"_baseline.json"),record)
-    print(tid,reason,len(calls),"triggered",triggered,"passed",record["passed"],flush=True)
-    if not valid:
-        error = re.sub(r"sk-[a-zA-Z0-9_-]+","[redacted]",last.get("errorMessage",""))
-        print(error[:400], flush=True)
+    print(tid, outcome, len(calls), "stages", injected, flush=True)
     return record
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--tasks",nargs="+",required=True)
-    p.add_argument("--tasks-dir",type=Path,default=ROOT/"tasks")
-    p.add_argument("--model",default="deepseek/deepseek-flash")
-    p.add_argument("--run",required=True)
+    scope = p.add_mutually_exclusive_group(required=True)
+    scope.add_argument("--tasks", nargs="+")
+    scope.add_argument("--all", action="store_true", help="all discovered tasks")
+    scope.add_argument("--require-50", action="store_true", help="require exactly T001-T050")
+    p.add_argument("--tasks-dir", type=Path, action="append", help="repeat for multiple roots")
+    p.add_argument("--model", default=STANDARD_MODEL)
+    p.add_argument("--max-tool-calls", type=int, default=DEFAULT_LIMIT)
+    p.add_argument("--preflight", action="store_true", help="offline checks only, no API calls")
+    p.add_argument("--run")
     args = p.parse_args()
-    if not re.fullmatch(r"[A-Za-z0-9_-]+",args.run):
-        p.error("invalid run name")
-    if not WASM.is_file() or not (RUNTIME / "packages/wasmtime").is_dir():
-        p.error("missing Python WASI runtime")
-    version = subprocess.check_output(cli()+["--version"],text=True).strip()
-    tasks = []
-    for tid in args.tasks:
-        if not re.fullmatch(r"T[0-9]{3}",tid):
-            p.error("invalid task ID")
-        task, = args.tasks_dir.resolve().glob(tid+"_*")
-        if task_env.load_meta(task)["id"] != tid or task in tasks:
-            p.error("duplicate or inconsistent task ID")
-        tasks.append(task)
-    out = ROOT / "results/pi" / args.run
-    out.mkdir(parents=True,exist_ok=False)
+    if not args.preflight and not re.fullmatch(r"[A-Za-z0-9_-]+", args.run or ""):
+        p.error("provide a new --run name")
+    try:
+        tasks = discover(args.tasks_dir, args.tasks)
+    except ValueError as exc:
+        p.error(str(exc))
+    ids = [d.name.split("_")[0] for d in tasks]
+    if args.require_50 and ids != [f"T{i:03}" for i in range(1,51)]:
+        p.error(f"expected T001-T050, found {len(ids)} tasks")
+    specs = {}
+    for tid, task in zip(ids, tasks):
+        try:
+            spec = validate_task(task, args.max_tool_calls)
+            specs[tid] = spec
+            print(tid, spec["mode"], "minimum", spec["minimum_calls"], list(spec["services"]))
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            print(f"{tid} incompatible: {exc}", file=sys.stderr)
+    if len(specs) != len(tasks):
+        return 2
+    if not WASM.is_file() or not (RUNTIME/"packages/wasmtime").is_dir():
+        p.error("missing Python WASI runtime (see --help)")
+    version = subprocess.check_output(cli()+["--version"], text=True).strip()
+    if args.require_50 and (args.max_tool_calls != DEFAULT_LIMIT or args.model != STANDARD_MODEL
+                            or version != "1.12.0"):
+        p.error("team run requires Pi 1.12.0, deepseek/deepseek-flash and 100 calls")
+    with tempfile.TemporaryDirectory() as tmp:
+        result, error = python_tool(Path(tmp), "import json, hashlib, pathlib; print('ready')")
+        if error or "ready" not in result:
+            p.error(f"WASI self-test failed: {result[:300]}")
+    print(f"Pi {version}, {len(tasks)} tasks, tool budget {args.max_tool_calls}")
+
+    if args.preflight:
+        return 0
+
+    out = ROOT/"results/pi"/args.run
+    if out.exists():
+        p.error("run already exists, use a new --run name")
+    out.mkdir(parents=True)
     for sub in ["baseline","trajectories","logs","final_workspaces"]:
         (out/sub).mkdir()
-    save(out/"config.json",dict(pi=version,model=args.model,thinking="off",max_tools=LIMIT,
-         services={d.name:[s for s in SERVICES if (d/"input"/s).is_file()] for d in tasks},
-         tasks=args.tasks,system=SYSTEM,tools=["list_dir","read_file","write_file","run_python"]))
+    locations = {tid:(task.relative_to(ROOT) if task.is_relative_to(ROOT) else task).as_posix()
+                 for tid, task in zip(ids,tasks)}
+    save(out/"config.json",dict(protocol=2, pi=version, model=args.model, thinking="off",
+         max_tools=args.max_tool_calls, tasks=ids, task_dirs=locations, specs=specs,
+         system=SYSTEM.format(limit=args.max_tool_calls)))
     summary = []
-    for task in tasks:
-        summary.append(run(task,out,args.model,version))
+    infra = {"api_error","runner_error","worker_error","trigger_error","verifier_error"}
+    for tid, task in zip(ids, tasks):
+        row = run(task, out, args.model, version, args.max_tool_calls, specs[tid])
+        summary.append(row)
         save(out/"baseline_summary_raw.json",summary)
-        if summary[-1]["passed"] is None:
-            return 2
-    return 0
+        save(out/"outcomes.json", dict(Counter(r["outcome"] for r in summary)))
+        if row["outcome"] == "api_error":
+            break
+    return 2 if any(r["outcome"] in infra for r in summary) else 0
 
 
 if __name__ == "__main__":

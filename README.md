@@ -57,6 +57,18 @@
 
 每题的具体 `(domain, change_type)` 分配模式见方向清单第 3.2 节，`validate.py --require-50` 会强制校验。
 
+## 全组统一测评 · Pi
+
+正式基线统一使用 Pi 1.12.0、`deepseek/deepseek-flash`、思考关闭、每题最多 100 次工具调用。题目运行时限取自 `requires.timeout_sec`。使用已登录 DeepSeek 的 Pi CLI，凭据由 Pi 管理。详见 [安装、服务接入和结果判读](scripts/pi/README.md)。
+
+```sh
+python scripts/run_pi.py --all --preflight
+python scripts/run_pi.py --require-50 --run team-v1
+python scripts/check_pi.py team-v1
+```
+
+第一条离线检查本地已有题目。第二条仅在 T001–T050 齐备时运行并消耗 API 额度。第三条离线复核。按成员试跑可用 `python scripts/run_pi.py --tasks T001 T002 --run member1-trial`。
+
 ## 快速开始
 
 1. 查看示范题 `tasks/_example/`，跑通工具链：

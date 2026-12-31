@@ -140,7 +140,19 @@
           "type": "string",
           "minLength": 1
         },
-        "timeout_sec": {
+          "min_tool_calls": {"type": "integer", "minimum": 1},
+          "tools": {
+            "type": "array", "uniqueItems": true,
+            "items": {"enum": ["list_dir", "read_file", "write_file", "run_python", "run_service"]}
+          },
+          "services": {
+            "type": "object",
+            "propertyNames": {"pattern": "^tools/[a-zA-Z0-9_-]+\\.py$"},
+            "additionalProperties": {
+              "type": "string", "pattern": "^\\.[a-z0-9_]+_state$", "not": {"const": ".harness_state"}
+            }
+          },
+          "timeout_sec": {
           "type": "integer",
           "minimum": 1
         }

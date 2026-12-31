@@ -20,6 +20,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import shutil
 import subprocess
@@ -58,6 +59,27 @@ def _write_state(workspace: Path, state: dict) -> None:
     path.write_text(json.dumps(state, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def protected_bytes(source: Path, digest: str) -> bytes:
+    """Accept checkout line-ending conversion only if the exact pinned bytes are recovered."""
+    data = source.read_bytes()
+    if hashlib.sha256(data).hexdigest() == digest:
+        return data
+    lf = data.replace(b"\r\n", b"\n")
+    if hashlib.sha256(lf).hexdigest() == digest:
+        return lf
+    raise ValueError(f"Protected input hash mismatch: {source}")
+
+
+def protected_inputs(task_dir: Path):
+    manifest = task_dir / "solution/protected_hashes.json"
+    if manifest.is_file():
+        base = (task_dir / "input").resolve()
+        for name, digest in json.loads(manifest.read_bytes()).items():
+            source = (base / name).resolve()
+            rel = source.relative_to(base)
+            yield rel, protected_bytes(source, digest)
+
+
 def init_workspace(task_dir: Path, workspace: Path, clean: bool = True) -> Path:
     """把 input/ 复制到 workspace。"""
     input_dir = task_dir / "input"
@@ -75,6 +97,9 @@ def init_workspace(task_dir: Path, workspace: Path, clean: bool = True) -> Path:
             shutil.copytree(item, target)
         else:
             shutil.copy2(item, target)
+    for rel, data in protected_inputs(task_dir):
+        if (workspace / rel).read_bytes() != data:
+            (workspace / rel).write_bytes(data)
     _write_state(workspace, {"triggered": False, "tool_calls": 0, "staged_done": [], "progress_done": []})
     return workspace
 
@@ -133,11 +158,10 @@ def run_step(task_dir: Path, workspace: Path, tool_calls: int) -> list[str]:
     if mode == "tool_calls":
         state["tool_calls"] = max(int(state.get("tool_calls", 0)), int(tool_calls))
         if trigger_due(meta, state, tool_calls):
-            state["triggered"] = True
-            _write_state(workspace, state)
             proc = _run_trigger_script(task_dir, workspace)
             if proc.returncode != 0:
                 raise RuntimeError(f"trigger.py 执行失败: {proc.stderr.strip()}")
+            state["triggered"] = True
             injected.append("tool_calls")
         state["triggered"] = bool(state.get("triggered"))
         _write_state(workspace, state)
@@ -172,7 +196,9 @@ def run_step(task_dir: Path, workspace: Path, tool_calls: int) -> list[str]:
                 state["progress_done"].append(st)
                 state["triggered"] = True
                 injected.append(f"stage{st}")
-            elif chk.returncode not in (1,):
+            elif chk.returncode == 1:
+                break  # Later phases cannot precede an unmet prerequisite.
+            else:
                 raise RuntimeError(f"trigger.py --stage {st} --progress-check 异常: {chk.stderr.strip()}")
         _write_state(workspace, state)
         return injected

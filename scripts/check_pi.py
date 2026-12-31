@@ -6,6 +6,8 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from scripts.pi.protocol import classify, stages
 
 
 def load(path):
@@ -24,13 +26,16 @@ def passes(task, workspace):
     return proc.returncode == 0
 
 
-def review(folder, task_dir):
+def review(folder, task_dir=None):
     config = load(folder/"config.json")
     records = load(folder/"baseline_summary_raw.json")
     check(config["tasks"] == [r["task_id"] for r in records], "incomplete batch")
     for row in records:
         tid = row["task_id"]
-        task, = task_dir.glob(tid+"_*")
+        if task_dir or "task_dirs" not in config:
+            task, = (task_dir or ROOT/"tasks").glob(tid+"_*")
+        else:
+            task = ROOT/config["task_dirs"][tid]
         meta = load(task/"meta.json")
         check(row == load(folder/"baseline"/f"{tid}_baseline.json"), "summary mismatch")
         check(meta["version"] == row["version"], "different task version")
@@ -43,18 +48,32 @@ def review(folder, task_dir):
               [s["id"] for s in steps], "tool result mismatch")
         changes = [s["n"] for s in steps if s["injected"]]
         check(bool(changes) == row["change_triggered"], "inconsistent trigger flag")
-        if meta["change"].get("trigger_mode","tool_calls") == "tool_calls":
+        mode = meta["change"].get("trigger_mode","tool_calls")
+        if mode == "tool_calls":
             threshold = meta["change"]["trigger_after_tool_calls"]
             check(changes == ([threshold] if len(steps)>=threshold else []), "trigger threshold")
+        if mode == "staged":
+            expected = [(n,f"stage{i}") for i,n in enumerate(meta["change"]["trigger_stages"],1)
+                        if n <= len(steps)]
+            check([(s["n"],stage) for s in steps for stage in s["injected"]] == expected, "stage timing")
         final = passes(task, folder/"final_workspaces"/tid)
-        check(final == row["passed"] == (events[-1]["returncode"] == 0), "verdict mismatch")
-        print(folder.name, tid, f"trigger={changes} final={final}")
+        rc = events[-1]["returncode"]
+        check(final == (rc == 0), "verdict mismatch")
+        if config.get("protocol") == 2:
+            injected = [v for step in steps for v in step["injected"]]
+            check(injected == row["stages"] and rc == row["verify_rc"], "evidence mismatch")
+            check(len(steps) <= config["max_tools"], "budget exceeded")
+            outcome, score = classify(row["finish_reason"], rc, injected, stages(meta["change"]))
+            check(outcome == row["outcome"] and score == row["passed"], "classification mismatch")
+        else:
+            check(final == row["passed"], "verdict mismatch")
+        print(folder.name, tid, f"trigger={changes} final={final}", row.get("outcome",""))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("runs", nargs="+")
-    parser.add_argument("--tasks-dir",type=Path,default=ROOT/"tasks")
+    parser.add_argument("--tasks-dir",type=Path)
     args = parser.parse_args()
     for run in args.runs:
-        review(ROOT/"results/pi"/run, args.tasks_dir.resolve())
+        review(ROOT/"results/pi"/run, args.tasks_dir.resolve() if args.tasks_dir else None)

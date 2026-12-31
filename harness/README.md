@@ -14,9 +14,9 @@
    ```bash
    python harness/task_env.py init --task tasks/T001_xxx --workspace tmp/T001
    ```
-2. **Agent 执行**：Agent 在 `<workspace>` 中工作。基线运行框架每完成一次工具调用，调用：
+2. **Agent 执行**：Pi 在 `<workspace>` 中工作。每完成一次工具调用，运行器执行与下列命令等价的步骤：
    ```bash
-   python harness/task_env.py trigger --task tasks/T001_xxx --workspace tmp/T001 --tool-calls <n>
+   python harness/task_env.py step --task tasks/T001_xxx --workspace tmp/T001 --tool-calls <n>
    ```
    `meta.json` 中的 `change.trigger_after_tool_calls` 为触发阈值；到达阈值后 `trigger.py` 只执行一次（由 `.harness_state/` 标记幂等）。
 3. **验收**：Agent 结束后执行：
@@ -61,5 +61,4 @@ python harness/task_env.py step --task tasks/Txxx --workspace tmp/Txxx --tool-ca
 | `staged` | 达到各阶段调用次数阈值时依次执行 `trigger.py --stage N` | `change.trigger_stages: [n1, n2, ...]` |
 | `progress` | 每次工具调用后执行 `trigger.py --stage N --progress-check`，返回 0 才执行 `trigger.py --stage N` 注入该阶段（进度未达前不注入） | `change.progress_stages: [1,2,...]` |
 
-API 基线运行器：`python scripts/run_baseline.py --tasks-dir <目录> --model deepseek-flash --results-dir <目录>`，
-每个工具调用后自动调用 `task_env.run_step`，并保存轨迹与基线结果。
+全组正式基线使用 [Pi 统一运行器](../scripts/pi/README.md)。每次工具执行后调用 `task_env.run_step`。进度模式按阶段顺序检查，遇到尚未满足的前置阶段即停止本轮检查。旧版 `scripts/run_baseline.py` 仅用于复现实验历史。

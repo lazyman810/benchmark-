@@ -10,9 +10,9 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from harness import task_env
+from scripts.pi.protocol import services_for
 
 PRIVATE = {".harness_state", ".alias_state", ".case_state"}
-SERVICES = {"tools/alias_service.py": ".alias_state", "tools/case_service.py": ".case_state"}
 RUNTIME = ROOT / "tmp/pi-wasi"
 WASM_PATH = "node_modules/@antonz/python-wasi/dist/python.wasm"
 WASM = Path(__file__).parent / WASM_PATH
@@ -45,8 +45,8 @@ def python_guest(folder):
     return 0
 
 
-def python_tool(root, code, *, argv=(), service_state=None):
-    hidden = PRIVATE - {service_state}
+def python_tool(root, code, *, argv=(), service_state=None, private=PRIVATE):
+    hidden = private - {service_state}
     with tempfile.TemporaryDirectory() as temp:
         guest = Path(temp) / "work"
         shutil.copytree(root, guest, ignore=shutil.ignore_patterns(*hidden))
@@ -72,29 +72,34 @@ def python_tool(root, code, *, argv=(), service_state=None):
 
 
 def tool(root, name, args):
+    task = Path(os.environ["BENCH_TASK"]) if "BENCH_TASK" in os.environ else None
+    services = services_for(task) if task else {}
+    private = PRIVATE.union(services.values())
     if name == "run_python":
-        return python_tool(root, args["code"])
+        return python_tool(root, args["code"], private=private)
     if name == "run_service":
         # Only the original trusted service can see its state, never guest code.
         service = args["service"]
-        if service not in SERVICES:
+        if service not in services:
             raise ValueError("未知服务")
         source = Path(os.environ["BENCH_TASK"]) / "input" / service
-        if not source.is_file() or (root / service).read_bytes() != source.read_bytes():
+        trusted = dict(task_env.protected_inputs(task)).get(Path(service), source.read_bytes())
+        if (root / service).read_bytes() != trusted:
             raise ValueError("服务缺失或已修改")
         argv = args["argv"]
-        if any(s.startswith("--") for s in argv) and argv != ["export","--out","alias_registry.json"]:
+        if (service == "tools/alias_service.py" and any(s.startswith("--") for s in argv)
+                and argv != ["export","--out","alias_registry.json"]):
             raise ValueError("仅支持默认登记表导出路径")
         return python_tool(root, source.read_text(encoding="utf8"),
-                           argv=argv, service_state=SERVICES[service])
+                           argv=argv, service_state=services[service], private=private)
     path = (root / args.get("path", ".")).resolve()
     rel = path.relative_to(root)
-    if any(part.lower() in PRIVATE or ":" in part for part in rel.parts):
+    if any(part.lower() in private or ":" in part for part in rel.parts):
         raise ValueError("内部路径不可访问")
     if name == "list_dir":
         rows = [f"{p.relative_to(root).as_posix()} ({p.stat().st_size} bytes)"
                 for p in sorted(path.rglob("*")) if p.is_file()
-                and not PRIVATE.intersection(p.relative_to(root).parts)]
+                and not private.intersection(p.relative_to(root).parts)]
         return "\n".join(rows[:300]), False
     if name == "read_file":
         return path.read_text(encoding="utf8")[:20000], False
@@ -115,7 +120,11 @@ def main():
         output, error = tool(root, req["name"], req["args"])
     except (ValueError, OSError, subprocess.TimeoutExpired) as exc:
         output, error = str(exc).replace(str(root), "."), True
-    injected = task_env.run_step(task, root, req["n"])
+    try:
+        injected = task_env.run_step(task, root, req["n"])
+    except Exception as exc:
+        print(str(exc), file=sys.stderr)
+        sys.exit(3)
     print(json.dumps(dict(output=output, error=error, injected=injected)))
 
 
