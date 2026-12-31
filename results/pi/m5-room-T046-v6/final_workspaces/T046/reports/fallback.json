@@ -1,0 +1,24 @@
+{
+  "ja": {
+    "direct": [
+      "help"
+    ],
+    "propagated": [
+      "action_required",
+      "if_stuck",
+      "steps",
+      "summary"
+    ]
+  },
+  "zh-TW": {
+    "direct": [
+      "eyebrow",
+      "no_data_loss"
+    ],
+    "propagated": [
+      "action_required",
+      "steps",
+      "summary"
+    ]
+  }
+}

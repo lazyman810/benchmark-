@@ -1,0 +1,62 @@
+{
+  "title": {
+    "status": "approved",
+    "source_revision": "billing-2026.12-r1",
+    "source_snapshot": "Your January invoice is ready",
+    "text": "1月の請求書の準備ができました"
+  },
+  "greeting": {
+    "status": "approved",
+    "source_revision": "billing-2026.12-r1",
+    "source_snapshot": "Hello {name},",
+    "text": "こんにちは、{name} 様"
+  },
+  "summary": {
+    "status": "approved",
+    "source_revision": "billing-2026.12-r1",
+    "source_snapshot": "Your plan {plan} renews on {date} for {amount}.",
+    "text": "ご利用の {plan} プランは {date} に {amount} で更新されます。"
+  },
+  "payment_method": {
+    "status": "approved",
+    "source_revision": "billing-2026.12-r1",
+    "source_snapshot": "We will charge the card ending in {last4}.",
+    "text": "下4桁が {last4} のカードに請求します。"
+  },
+  "receipt": {
+    "status": "approved",
+    "source_revision": "billing-2026.12-r2",
+    "source_snapshot": "Download your receipt from Invoices.",
+    "text": "領収書は「請求書」からダウンロードできます。"
+  },
+  "failed_payment": {
+    "status": "approved",
+    "source_revision": "billing-2026.12-r1",
+    "source_snapshot": "If the payment fails, we will retry within 3 days.",
+    "text": "お支払いに失敗した場合、3日以内に再試行します。"
+  },
+  "price_change": {
+    "status": "approved",
+    "source_revision": "billing-2026.12-r1",
+    "source_snapshot": "Your monthly price will stay the same.",
+    "text": "月額料金は変わりません。"
+  },
+  "tax": {
+    "status": "approved",
+    "source_revision": "billing-2026.12-r1",
+    "source_snapshot": "Taxes are calculated based on your billing address.",
+    "text": "税額はご請求先住所に基づいて計算されます。"
+  },
+  "cancel": {
+    "status": "approved",
+    "source_revision": "billing-2026.12-r1",
+    "source_snapshot": "You can cancel at any time from Account Settings.",
+    "text": "アカウント設定からいつでもキャンセルできます。"
+  },
+  "help": {
+    "status": "approved",
+    "source_revision": "billing-2026.12-r1",
+    "source_snapshot": "Questions? Visit {help_center}.",
+    "text": "ご質問は {help_center} をご覧ください。"
+  }
+}

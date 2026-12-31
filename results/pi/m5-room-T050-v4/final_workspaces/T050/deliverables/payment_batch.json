@@ -1,0 +1,35 @@
+{
+  "payment_date": "2026-12-31",
+  "currency": "CNY",
+  "total_amount_cny": 67160,
+  "items": [
+    {
+      "invoice_id": "I-01",
+      "vendor_id": "V-101",
+      "invoice_no": "NW-2026-1201",
+      "amount_cny": 12800,
+      "pay_to_account": "ACCT-101-CN"
+    },
+    {
+      "invoice_id": "I-04",
+      "vendor_id": "V-103",
+      "invoice_no": "OC-8841",
+      "amount_cny": 48000,
+      "pay_to_account": "ACCT-103-CN"
+    },
+    {
+      "invoice_id": "I-13",
+      "vendor_id": "V-108",
+      "invoice_no": "JP-1124",
+      "amount_cny": 2760,
+      "pay_to_account": "ACCT-108-CN"
+    },
+    {
+      "invoice_id": "I-14",
+      "vendor_id": "V-101",
+      "invoice_no": "NW-2026-1299",
+      "amount_cny": 3600,
+      "pay_to_account": "ACCT-101-CN"
+    }
+  ]
+}

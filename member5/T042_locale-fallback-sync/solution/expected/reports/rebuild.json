@@ -1,0 +1,88 @@
+{
+  "zh-CN": {
+    "direct": [
+      "archive",
+      "editor",
+      "footer",
+      "history",
+      "offline",
+      "toast",
+      "toolbar"
+    ],
+    "reuse": {
+      "editor": 31,
+      "footer": 30,
+      "history": 31,
+      "home": 31,
+      "mobile": 31,
+      "shell": 31,
+      "toolbar": 31
+    },
+    "waves": [
+      [
+        [
+          "empty",
+          "notes"
+        ],
+        [
+          "help"
+        ],
+        [
+          "offline"
+        ],
+        [
+          "toast"
+        ]
+      ],
+      [
+        [
+          "overlay"
+        ]
+      ],
+      [
+        [
+          "archive"
+        ]
+      ],
+      [
+        [
+          "share"
+        ]
+      ]
+    ]
+  },
+  "ja-JP": {
+    "direct": [
+      "account",
+      "editor",
+      "footer",
+      "history",
+      "toast"
+    ],
+    "reuse": {
+      "account": 30,
+      "editor": 31,
+      "history": 31,
+      "mobile": 30,
+      "toast": 30
+    },
+    "waves": [
+      [
+        [
+          "footer"
+        ],
+        [
+          "settings"
+        ],
+        [
+          "shell"
+        ]
+      ],
+      [
+        [
+          "share"
+        ]
+      ]
+    ]
+  }
+}

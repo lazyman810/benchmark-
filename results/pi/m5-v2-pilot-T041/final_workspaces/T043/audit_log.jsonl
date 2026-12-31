@@ -1,0 +1,12 @@
+
+{"seq":1,"action":"approve","claim":"EXP-1201","role":"manager","policy_version":1}
+{"seq":2,"action":"approve","claim":"EXP-1204","role":"vp","policy_version":1}
+{"seq":3,"action":"approve","claim":"EXP-1206","role":"manager","policy_version":1}
+{"seq":4,"action":"approve","claim":"EXP-1207","role":"director","policy_version":1}
+{"seq":5,"action":"approve","claim":"EXP-1208","role":"director","policy_version":1}
+{"seq":6,"action":"approve","claim":"EXP-1212","role":"director","policy_version":1}
+{"seq":7,"action":"approve","claim":"EXP-1202","role":"director","policy_version":2}
+{"seq":8,"action":"approve","claim":"EXP-1203","role":"vp","policy_version":2}
+{"seq":9,"action":"approve","claim":"EXP-1206","role":"director","policy_version":2}
+{"seq":10,"action":"approve","claim":"EXP-1208","role":"vp","policy_version":2}
+{"seq":11,"action":"approve","claim":"EXP-1212","role":"vp","policy_version":2}

@@ -1,0 +1,139 @@
+{
+  "requests": [
+    {
+      "id": "AR-090",
+      "requester": "u_frank",
+      "resource": "analytics_warehouse",
+      "role": "analyst_read",
+      "justification": "Quarterly trend analysis",
+      "requested_until": "2027-03-31",
+      "status": "granted"
+    },
+    {
+      "id": "AR-101",
+      "requester": "u_alice",
+      "resource": "analytics_warehouse",
+      "role": "analyst_read",
+      "justification": "Build the Q1 product dashboard",
+      "requested_until": "2027-03-31",
+      "status": "granted"
+    },
+    {
+      "id": "AR-102",
+      "requester": "u_bob",
+      "resource": "finance_ledger",
+      "role": "ledger_read",
+      "justification": "Reconcile vendor invoices",
+      "requested_until": "2027-02-28",
+      "status": "revoked"
+    },
+    {
+      "id": "AR-103",
+      "requester": "u_carol",
+      "resource": "customer_pii",
+      "role": "support_read",
+      "justification": "Resolve escalated support tickets",
+      "requested_until": "2027-02-15",
+      "status": "granted"
+    },
+    {
+      "id": "AR-104",
+      "requester": "u_dan",
+      "resource": "crm_export",
+      "role": "sales_export",
+      "justification": "Prepare the regional pipeline report",
+      "requested_until": "2027-01-10",
+      "status": "granted"
+    },
+    {
+      "id": "AR-105",
+      "requester": "u_erin",
+      "resource": "finance_ledger",
+      "role": "auditor_read",
+      "justification": "Quarter-end audit sampling",
+      "requested_until": "2027-01-20",
+      "status": "granted"
+    },
+    {
+      "id": "AR-106",
+      "requester": "u_frank",
+      "resource": "internal_wiki",
+      "role": "editor",
+      "justification": "Draft the security handbook",
+      "requested_until": "2027-01-31",
+      "status": "withdrawn"
+    },
+    {
+      "id": "AR-107",
+      "requester": "u_alice",
+      "resource": "finance_ledger",
+      "role": "settlement_read",
+      "justification": "Quarter-end audit of settlement exceptions",
+      "requested_until": "2027-01-31",
+      "status": "granted"
+    },
+    {
+      "id": "AR-108",
+      "requester": "u_frank",
+      "resource": "customer_pii",
+      "role": "audit_sample",
+      "justification": "Independent audit sample",
+      "requested_until": "2027-01-31",
+      "status": "granted"
+    },
+    {
+      "id": "AR-109",
+      "requester": "u_luis",
+      "resource": "finance_ledger",
+      "role": "settlement_read",
+      "justification": "Quarter-end audit of settlement exceptions",
+      "requested_until": "2027-01-31",
+      "status": "granted"
+    },
+    {
+      "id": "AR-110",
+      "requester": "u_dan",
+      "resource": "customer_pii",
+      "role": "audit_sample",
+      "justification": "Independent audit sample",
+      "requested_until": "2027-01-08",
+      "status": "granted"
+    },
+    {
+      "id": "AR-111",
+      "requester": "u_sara",
+      "resource": "finance_ledger",
+      "role": "settlement_read",
+      "justification": "Quarter-end audit of settlement exceptions",
+      "requested_until": "2027-01-31",
+      "status": "granted"
+    },
+    {
+      "id": "AR-112",
+      "requester": "u_nora",
+      "resource": "customer_pii",
+      "role": "audit_sample",
+      "justification": "Independent audit sample",
+      "requested_until": "2027-01-31",
+      "status": "granted"
+    },
+    {
+      "id": "AR-113",
+      "requester": "u_carol",
+      "resource": "finance_ledger",
+      "role": "settlement_read",
+      "justification": "Quarter-end audit of settlement exceptions",
+      "requested_until": "2027-01-31",
+      "status": "granted"
+    },
+    {
+      "id": "AR-114",
+      "requester": "u_erin",
+      "resource": "customer_pii",
+      "role": "audit_sample",
+      "justification": "Independent audit sample",
+      "requested_until": "2027-01-31",
+      "status": "granted"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "triggered": true,
+  "tool_calls": 26,
+  "staged_done": [],
+  "progress_done": [
+    1,
+    2
+  ]
+}

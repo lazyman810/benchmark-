@@ -1,0 +1,14 @@
+{
+  "auth.sign_in": "登录",
+  "auth.sign_out": "退出登录",
+  "billing.manage_plan": "管理订阅",
+  "editor.placeholder": "开始输入…",
+  "nav.home": "首页",
+  "nav.settings": "设置",
+  "notes.archive": "归档笔记",
+  "notes.delete": "删除笔记",
+  "notes.deleted_toast": "笔记已移至回收站",
+  "notes.new": "新建笔记",
+  "sync.offline": "当前处于离线状态",
+  "sync.retry": "Retry sync"
+}

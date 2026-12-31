@@ -1,0 +1,74 @@
+{
+  "approvals": {
+    "I-01": {
+      "status": "approved",
+      "approver": "m_sun",
+      "approved_at": "2026-12-28T10:15:00+08:00"
+    },
+    "I-02": {
+      "status": "approved",
+      "approver": "m_sun",
+      "approved_at": "2026-12-28T10:20:00+08:00"
+    },
+    "I-03": {
+      "status": "approved",
+      "approver": "m_zhao",
+      "approved_at": "2026-12-29T09:10:00+08:00"
+    },
+    "I-04": {
+      "status": "approved",
+      "approver": "m_zhao",
+      "approved_at": "2026-12-28T11:05:00+08:00"
+    },
+    "I-05": {
+      "status": "approved",
+      "approver": "m_he",
+      "approved_at": "2026-12-28T14:20:00+08:00"
+    },
+    "I-06": {
+      "status": "approved",
+      "approver": "m_he",
+      "approved_at": "2026-12-29T09:25:00+08:00"
+    },
+    "I-07": {
+      "status": "approved",
+      "approver": "m_sun",
+      "approved_at": "2026-12-28T15:00:00+08:00"
+    },
+    "I-08": {
+      "status": "approved",
+      "approver": "m_qiao",
+      "approved_at": "2026-12-29T10:40:00+08:00"
+    },
+    "I-09": {
+      "status": "approved",
+      "approver": "e_lin",
+      "approved_at": "2026-12-29T11:00:00+08:00"
+    },
+    "I-10": {
+      "status": "approved",
+      "approver": "m_qiao",
+      "approved_at": "2026-12-29T11:15:00+08:00"
+    },
+    "I-11": {
+      "status": "approved",
+      "approver": "m_he",
+      "approved_at": "2026-12-29T13:30:00+08:00"
+    },
+    "I-12": {
+      "status": "pending",
+      "approver": "m_zhao",
+      "approved_at": null
+    },
+    "I-13": {
+      "status": "approved",
+      "approver": "m_qiao",
+      "approved_at": "2026-12-30T09:20:00+08:00"
+    },
+    "I-14": {
+      "status": "approved",
+      "approver": "m_zhao",
+      "approved_at": "2026-12-30T10:05:00+08:00"
+    }
+  }
+}

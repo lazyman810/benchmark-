@@ -1,0 +1,10 @@
+{
+  "u_erin": {
+    "AR-103": "u_frank",
+    "AR-110": "u_nora"
+  },
+  "u_frank": {
+    "AR-105": "u_nora",
+    "AR-113": "u_erin"
+  }
+}

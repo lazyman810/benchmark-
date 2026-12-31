@@ -1,0 +1,14 @@
+{
+  "nav.home": "ホーム",
+  "nav.settings": "設定",
+  "auth.sign_in": "サインイン",
+  "auth.sign_out": "ログアウト",
+  "notes.new": "New note",
+  "notes.archive": "ノートをアーカイブ",
+  "notes.delete": "ノートを削除",
+  "notes.deleted_toast": "ノートをゴミ箱へ移動しました",
+  "editor.placeholder": "入力を開始…",
+  "sync.offline": "オフラインです",
+  "sync.retry": "同期を再試行",
+  "billing.manage_plan": "プランを管理"
+}

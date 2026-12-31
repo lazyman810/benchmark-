@@ -1,6 +1,7 @@
 """Regrade archived Pi outputs and reconcile tool events, without calling Pi."""
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -21,9 +22,26 @@ def check(condition, error):
 
 def passes(task, workspace):
     proc = subprocess.run([sys.executable, str(task/"verify.py"), "--workspace", str(workspace)],
-                          capture_output=True, timeout=30)
+                          capture_output=True, timeout=30, env={**os.environ, "PYTHONUTF8": "1"})
     check(proc.returncode in (0, 1), f"verifier error {proc.stderr!r}")
+    check(b"Traceback (most recent call last)" not in proc.stderr, f"verifier crashed {proc.stderr!r}")
     return proc.returncode == 0
+
+
+def check_tool_results(events, log, limit, reason):
+    steps = [e for e in log if e["type"] == "step"]
+    results = [e for e in events if e["type"] == "toolResult"]
+    # Pi reports the denied request as a result, but the worker never ran it.
+    if reason == "max_tool_calls" and len(results) > len(steps):
+        extra = results.pop()
+        check(len(steps) == limit and log[-1]["type"] == "budget_exhausted"
+              and extra.get("isError") is True
+              and extra.get("content") == [{"type": "text", "text": "Tool budget exhausted"}]
+              and extra["toolCallId"] not in {s["id"] for s in steps}
+              and any(c.get("type") == "toolCall" and c["id"] == extra["toolCallId"]
+                      for e in events if e["type"] == "assistant" for c in e["content"]),
+              "missing or inconsistent budget rejection")
+    check([e["toolCallId"] for e in results] == [s["id"] for s in steps], "tool result mismatch")
 
 
 def review(folder, task_dir=None):
@@ -44,15 +62,7 @@ def review(folder, task_dir=None):
         log = [json.loads(line) for line in (folder/"logs"/f"{tid}_steps.jsonl").read_bytes().splitlines()]
         check(steps == [e for e in log if e["type"]=="step"], "step log mismatch")
         check([s["n"] for s in steps] == list(range(1,row["tool_calls"]+1)), "step count")
-        result_ids = [e["toolCallId"] for e in events if e["type"]=="toolResult"]
-        step_ids = [s["id"] for s in steps]
-        if result_ids == step_ids:
-            pass
-        elif (len(result_ids) >= len(step_ids) and result_ids[:len(step_ids)] == step_ids
-              and any(e.get("type") == "budget_exhausted" for e in log)):
-            pass  # 预算耗尽时被中止的工具调用仍会产生 toolResult，但没有对应 step
-        else:
-            check(False, "tool result mismatch")
+        check_tool_results(events, log, config.get("max_tools"), row.get("finish_reason"))
         changes = [s["n"] for s in steps if s["injected"]]
         check(bool(changes) == row["change_triggered"], "inconsistent trigger flag")
         mode = meta["change"].get("trigger_mode","tool_calls")

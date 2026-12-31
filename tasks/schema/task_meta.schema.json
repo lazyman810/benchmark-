@@ -174,8 +174,7 @@
       "type": "object",
       "required": [
         "description",
-        "notification",
-        "trigger_after_tool_calls"
+        "notification"
       ],
       "properties": {
         "description": {
@@ -203,16 +202,54 @@
           "items": {
             "type": "integer",
             "minimum": 1
-          }
+          },
+          "minItems": 1,
+          "uniqueItems": true
         },
         "progress_stages": {
           "type": "array",
           "items": {
             "type": "integer",
             "minimum": 1
-          }
+          },
+          "minItems": 1,
+          "uniqueItems": true
         }
-      }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "trigger_mode": {
+              "const": "tool_calls"
+            }
+          },
+          "required": [
+            "trigger_after_tool_calls"
+          ]
+        },
+        {
+          "properties": {
+            "trigger_mode": {
+              "const": "staged"
+            }
+          },
+          "required": [
+            "trigger_mode",
+            "trigger_stages"
+          ]
+        },
+        {
+          "properties": {
+            "trigger_mode": {
+              "const": "progress"
+            }
+          },
+          "required": [
+            "trigger_mode",
+            "progress_stages"
+          ]
+        }
+      ]
     },
     "expected_output": {
       "type": "string",

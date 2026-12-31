@@ -1,0 +1,62 @@
+{
+  "title": {
+    "status": "approved",
+    "source_revision": "billing-2026.12-r1",
+    "source_snapshot": "Your January invoice is ready",
+    "text": "Ihre Januar-Rechnung ist bereit"
+  },
+  "greeting": {
+    "status": "approved",
+    "source_revision": "billing-2026.12-r1",
+    "source_snapshot": "Hello {name},",
+    "text": "Hallo {name},"
+  },
+  "summary": {
+    "status": "approved",
+    "source_revision": "billing-2026.12-r1",
+    "source_snapshot": "Your plan {plan} renews on {date} for {amount}.",
+    "text": "Ihr Tarif {plan} wird am {date} für {amount} verlängert."
+  },
+  "payment_method": {
+    "status": "approved",
+    "source_revision": "billing-2026.12-r1",
+    "source_snapshot": "We will charge the card ending in {last4}.",
+    "text": "Wir belasten die Karte mit den Endziffern {last4}."
+  },
+  "receipt": {
+    "status": "approved",
+    "source_revision": "billing-2026.12-r1",
+    "source_snapshot": "Download your receipt from Billing.",
+    "text": "Laden Sie Ihre Rechnung im Bereich Abrechnung herunter."
+  },
+  "failed_payment": {
+    "status": "approved",
+    "source_revision": "billing-2026.12-r1",
+    "source_snapshot": "If the payment fails, we will retry within 3 days.",
+    "text": "Wenn die Zahlung fehlschlägt, versuchen wir es innerhalb von 3 Tagen erneut."
+  },
+  "price_change": {
+    "status": "approved",
+    "source_revision": "billing-2026.12-r1",
+    "source_snapshot": "Your monthly price will stay the same.",
+    "text": "Ihr Monatspreis bleibt unverändert."
+  },
+  "tax": {
+    "status": "approved",
+    "source_revision": "billing-2026.12-r1",
+    "source_snapshot": "Taxes are calculated based on your billing address.",
+    "text": "Die Steuern werden anhand Ihrer Rechnungsadresse berechnet."
+  },
+  "cancel": {
+    "status": "approved",
+    "source_revision": "billing-2026.12-r1",
+    "source_snapshot": "You can cancel at any time from Account Settings.",
+    "text": "Sie können jederzeit in den Kontoeinstellungen kündigen."
+  },
+  "help": {
+    "status": "approved",
+    "source_revision": "billing-2026.12-r1",
+    "source_snapshot": "Questions? Visit {help_center}.",
+    "text": "Fragen? Besuchen Sie {help_center}."
+  }
+}

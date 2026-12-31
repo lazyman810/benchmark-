@@ -11,6 +11,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from harness import task_env
+from scripts.check_pi import check_tool_results
 from scripts.pi.worker import tool
 from scripts.pi.protocol import classify, validate_task, services_for
 
@@ -20,6 +21,19 @@ class PiTest(unittest.TestCase):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name) / "work"
+
+    def test_budget_rejection_is_not_an_execution(self):
+        log = [{"type": "step", "id": "a"}, {"type": "budget_exhausted"}]
+        events = [{"type": "toolResult", "toolCallId": "a"},
+                  {"type": "assistant", "content": [{"type": "toolCall", "id": "b"}]},
+                  {"type": "toolResult", "toolCallId": "b", "isError": True,
+                   "content": [{"type": "text", "text": "Tool budget exhausted"}]}]
+        check_tool_results(events, log, 1, "max_tool_calls")
+        for invalid in [(events, log, 1, "stop"), (events, log, 2, "max_tool_calls"),
+                        (events, log[:1], 1, "max_tool_calls"),
+                        (events[1:], log, 1, "max_tool_calls")]:
+            with self.assertRaises(ValueError):
+                check_tool_results(*invalid)
 
     def test_private_state(self):
         task = ROOT / "tasks/_example"
@@ -61,6 +75,23 @@ folder = Path("release/store")
         self.assertFalse((folder / "stale").exists())
         self.assertEqual((folder / "keep").read_bytes(), b"keep")
         self.assertEqual((folder / "old_dir").read_bytes(), b"new")
+
+    def test_nested_workspace_changes(self):
+        task_env.init_workspace(ROOT / "tasks/_example", self.root)
+        directory = self.root / "deliverables" / "locale"
+        directory.mkdir(parents=True)
+        (directory / "old.json").write_text("old")
+        (directory / "empty").mkdir()
+        out, error = tool(self.root, "run_python", {"code": """
+from pathlib import Path
+d = Path('deliverables/locale')
+(d / 'old.json').unlink()
+(d / 'empty').rmdir()
+(d / 'new.json').write_text('new')
+"""})
+        self.assertFalse(error, out)
+        self.assertEqual([p.name for p in directory.iterdir()], ["new.json"])
+        self.assertTrue((self.root / ".harness_state/state.json").is_file())
 
     def test_protected_bytes(self):
         path = self.root

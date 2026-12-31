@@ -1,0 +1,7 @@
+{
+  "name": "@acme/theme-kit",
+  "version": "2.3.0",
+  "description": "Design tokens shared by console packages.",
+  "private": true,
+  "main": "index.js"
+}

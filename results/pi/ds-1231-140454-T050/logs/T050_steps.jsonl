@@ -1,0 +1,10 @@
+{"type":"step","id":"call_00_PxEg0ACs58QMqJWv6GHr3529","n":1,"name":"list_dir","injected":[],"error":false}
+{"type":"step","id":"call_01_Kw4Phpr5VqpPlr7TbzpM3564","n":2,"name":"read_file","injected":["tool_calls"],"error":false}
+{"type":"step","id":"call_00_VrgSt2HXQeS0ruYZJuVg5012","n":3,"name":"read_file","injected":[],"error":false}
+{"type":"step","id":"call_01_ZHjeTK9dL9YhXu9HPVLq5373","n":4,"name":"read_file","injected":[],"error":false}
+{"type":"step","id":"call_02_o3jcXVnhgo09MrQiqLyF7824","n":5,"name":"read_file","injected":[],"error":false}
+{"type":"step","id":"call_03_4EjBxE3JcMeG8XvhFUMl7197","n":6,"name":"read_file","injected":[],"error":false}
+{"type":"step","id":"call_04_g3sMUFaj3TA7cHdQD5Oo0048","n":7,"name":"read_file","injected":[],"error":false}
+{"type":"step","id":"call_00_LNKwdA1WI9P4dUTsThoH9223","n":8,"name":"read_file","injected":[],"error":false}
+{"type":"step","id":"call_01_hZftIf4DIzASrRpKhetr8356","n":9,"name":"read_file","injected":[],"error":false}
+{"type":"step","id":"call_00_2rl62LQjqC4xfEP1Pp0m8608","n":10,"name":"run_python","injected":[],"error":false}

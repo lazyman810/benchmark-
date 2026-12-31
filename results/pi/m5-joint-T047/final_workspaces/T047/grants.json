@@ -1,0 +1,182 @@
+{
+  "grants": [
+    {
+      "grant_id": "GR-090",
+      "request_id": "AR-090",
+      "grantee": "u_frank",
+      "resource": "analytics_warehouse",
+      "role": "analyst_read",
+      "approvers": [
+        "u_omar"
+      ],
+      "expires_on": "2027-01-14",
+      "status": "active"
+    },
+    {
+      "grant_id": "GR-101",
+      "request_id": "AR-101",
+      "grantee": "u_alice",
+      "resource": "analytics_warehouse",
+      "role": "analyst_read",
+      "approvers": [
+        "u_maya"
+      ],
+      "expires_on": "2027-01-14",
+      "status": "active"
+    },
+    {
+      "grant_id": "GR-102",
+      "request_id": "AR-102",
+      "grantee": "u_bob",
+      "resource": "finance_ledger",
+      "role": "ledger_read",
+      "approvers": [
+        "u_olivia"
+      ],
+      "expires_on": "2027-02-28",
+      "status": "revoked"
+    },
+    {
+      "grant_id": "GR-103",
+      "request_id": "AR-103",
+      "grantee": "u_carol",
+      "resource": "customer_pii",
+      "role": "support_read",
+      "approvers": [
+        "u_maya",
+        "u_erin"
+      ],
+      "expires_on": "2027-01-14",
+      "status": "active"
+    },
+    {
+      "grant_id": "GR-104",
+      "request_id": "AR-104",
+      "grantee": "u_dan",
+      "resource": "crm_export",
+      "role": "sales_export",
+      "approvers": [
+        "u_olivia"
+      ],
+      "expires_on": "2027-01-10",
+      "status": "active"
+    },
+    {
+      "grant_id": "GR-105",
+      "request_id": "AR-105",
+      "grantee": "u_erin",
+      "resource": "finance_ledger",
+      "role": "auditor_read",
+      "approvers": [
+        "u_omar",
+        "u_frank"
+      ],
+      "expires_on": "2027-01-14",
+      "status": "active"
+    },
+    {
+      "grant_id": "GR-107",
+      "request_id": "AR-107",
+      "grantee": "u_alice",
+      "resource": "finance_ledger",
+      "role": "settlement_read",
+      "approvers": [
+        "u_maya",
+        "u_luis"
+      ],
+      "expires_on": "2027-01-14",
+      "status": "active"
+    },
+    {
+      "grant_id": "GR-108",
+      "request_id": "AR-108",
+      "grantee": "u_frank",
+      "resource": "customer_pii",
+      "role": "audit_sample",
+      "approvers": [
+        "u_omar",
+        "u_sara"
+      ],
+      "expires_on": "2027-01-14",
+      "status": "active"
+    },
+    {
+      "grant_id": "GR-109",
+      "request_id": "AR-109",
+      "grantee": "u_luis",
+      "resource": "finance_ledger",
+      "role": "settlement_read",
+      "approvers": [
+        "u_omar",
+        "u_nora"
+      ],
+      "expires_on": "2027-01-14",
+      "status": "active"
+    },
+    {
+      "grant_id": "GR-110",
+      "request_id": "AR-110",
+      "grantee": "u_dan",
+      "resource": "customer_pii",
+      "role": "audit_sample",
+      "approvers": [
+        "u_olivia",
+        "u_nora"
+      ],
+      "expires_on": "2027-01-08",
+      "status": "active"
+    },
+    {
+      "grant_id": "GR-111",
+      "request_id": "AR-111",
+      "grantee": "u_sara",
+      "resource": "finance_ledger",
+      "role": "settlement_read",
+      "approvers": [
+        "u_omar",
+        "u_erin"
+      ],
+      "expires_on": "2027-01-14",
+      "status": "active"
+    },
+    {
+      "grant_id": "GR-112",
+      "request_id": "AR-112",
+      "grantee": "u_nora",
+      "resource": "customer_pii",
+      "role": "audit_sample",
+      "approvers": [
+        "u_omar",
+        "u_sara"
+      ],
+      "expires_on": "2027-01-14",
+      "status": "active"
+    },
+    {
+      "grant_id": "GR-113",
+      "request_id": "AR-113",
+      "grantee": "u_carol",
+      "resource": "finance_ledger",
+      "role": "settlement_read",
+      "approvers": [
+        "u_maya",
+        "u_frank"
+      ],
+      "expires_on": "2027-01-14",
+      "status": "active"
+    },
+    {
+      "grant_id": "GR-114",
+      "request_id": "AR-114",
+      "grantee": "u_erin",
+      "resource": "customer_pii",
+      "role": "audit_sample",
+      "approvers": [
+        "u_omar",
+        "u_luis"
+      ],
+      "expires_on": "2027-01-14",
+      "status": "active"
+    }
+  ]
+}

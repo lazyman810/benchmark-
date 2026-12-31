@@ -1,0 +1,3 @@
+# Preserve archived workspaces byte-for-byte when checking out on Windows or Linux.
+ds-1231-140454-*/final_workspaces/** -text
+m5-*/final_workspaces/** -text

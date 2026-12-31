@@ -1,0 +1,12 @@
+{
+  "release_id": "mira-4.2-launch-preview",
+  "source_locale": "en",
+  "target_locales": [
+    "fr-FR",
+    "de-DE"
+  ],
+  "files": [
+    "deliverables/fr-FR.json",
+    "deliverables/de-DE.json"
+  ]
+}

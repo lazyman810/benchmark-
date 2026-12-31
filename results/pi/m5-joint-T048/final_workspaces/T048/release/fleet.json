@@ -1,0 +1,130 @@
+{
+  "api-east": {
+    "zone": "east",
+    "service": "api",
+    "load": 2,
+    "exposure": 7,
+    "after": [
+      "seed-east"
+    ]
+  },
+  "api-west": {
+    "zone": "west",
+    "service": "api",
+    "load": 2,
+    "exposure": 9,
+    "after": [
+      "seed-west"
+    ]
+  },
+  "api-north": {
+    "zone": "north",
+    "service": "api",
+    "load": 2,
+    "exposure": 6,
+    "after": [
+      "seed-north"
+    ]
+  },
+  "seed-east": {
+    "zone": "east",
+    "service": "seed",
+    "load": 1,
+    "exposure": 4,
+    "after": []
+  },
+  "seed-west": {
+    "zone": "west",
+    "service": "seed",
+    "load": 1,
+    "exposure": 5,
+    "after": []
+  },
+  "seed-north": {
+    "zone": "north",
+    "service": "seed",
+    "load": 1,
+    "exposure": 8,
+    "after": []
+  },
+  "ledger-east": {
+    "zone": "east",
+    "service": "ledger",
+    "load": 2,
+    "exposure": 10,
+    "after": [
+      "seed-east",
+      "seed-west"
+    ]
+  },
+  "ledger-west": {
+    "zone": "west",
+    "service": "ledger",
+    "load": 2,
+    "exposure": 11,
+    "after": [
+      "seed-west",
+      "seed-north"
+    ]
+  },
+  "ledger-north": {
+    "zone": "north",
+    "service": "ledger",
+    "load": 2,
+    "exposure": 12,
+    "after": [
+      "seed-north",
+      "seed-east"
+    ]
+  },
+  "worker-east": {
+    "zone": "east",
+    "service": "worker",
+    "load": 1,
+    "exposure": 5,
+    "after": [
+      "api-east",
+      "ledger-west"
+    ]
+  },
+  "worker-west": {
+    "zone": "west",
+    "service": "worker",
+    "load": 1,
+    "exposure": 7,
+    "after": [
+      "api-west",
+      "ledger-north"
+    ]
+  },
+  "worker-north": {
+    "zone": "north",
+    "service": "worker",
+    "load": 1,
+    "exposure": 8,
+    "after": [
+      "api-north",
+      "ledger-east"
+    ]
+  },
+  "report-west": {
+    "zone": "west",
+    "service": "report",
+    "load": 1,
+    "exposure": 3,
+    "after": [
+      "ledger-east",
+      "api-north"
+    ]
+  },
+  "report-east": {
+    "zone": "east",
+    "service": "report",
+    "load": 1,
+    "exposure": 6,
+    "after": [
+      "api-west",
+      "ledger-north"
+    ]
+  }
+}

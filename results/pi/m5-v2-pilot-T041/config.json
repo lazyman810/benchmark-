@@ -1,0 +1,104 @@
+{
+  "protocol": 2,
+  "pi": "1.12.0",
+  "model": "deepseek/deepseek-flash",
+  "thinking": "off",
+  "max_tools": 100,
+  "tasks": [
+    "T041",
+    "T042",
+    "T043",
+    "T044",
+    "T045"
+  ],
+  "task_dirs": {
+    "T041": "member5/T041_release-mirror-fallback",
+    "T042": "member5/T042_locale-fallback-sync",
+    "T043": "member5/T043_expense-policy-revision",
+    "T044": "member5/T044_license-header-revision",
+    "T045": "member5/T045_module-rename-retarget"
+  },
+  "specs": {
+    "T041": {
+      "version": 2,
+      "mode": "tool_calls",
+      "stages": [
+        "tool_calls"
+      ],
+      "services": {},
+      "tools": [
+        "list_dir",
+        "read_file",
+        "write_file",
+        "run_python"
+      ],
+      "minimum_calls": 7,
+      "timeout_sec": 300
+    },
+    "T042": {
+      "version": 2,
+      "mode": "progress",
+      "stages": [
+        "stage1"
+      ],
+      "services": {},
+      "tools": [
+        "list_dir",
+        "read_file",
+        "write_file",
+        "run_python"
+      ],
+      "minimum_calls": 1,
+      "timeout_sec": 300
+    },
+    "T043": {
+      "version": 2,
+      "mode": "progress",
+      "stages": [
+        "stage1"
+      ],
+      "services": {},
+      "tools": [
+        "list_dir",
+        "read_file",
+        "write_file",
+        "run_python"
+      ],
+      "minimum_calls": 1,
+      "timeout_sec": 600
+    },
+    "T044": {
+      "version": 2,
+      "mode": "progress",
+      "stages": [
+        "stage1"
+      ],
+      "services": {},
+      "tools": [
+        "list_dir",
+        "read_file",
+        "write_file",
+        "run_python"
+      ],
+      "minimum_calls": 1,
+      "timeout_sec": 300
+    },
+    "T045": {
+      "version": 2,
+      "mode": "progress",
+      "stages": [
+        "stage1"
+      ],
+      "services": {},
+      "tools": [
+        "list_dir",
+        "read_file",
+        "write_file",
+        "run_python"
+      ],
+      "minimum_calls": 1,
+      "timeout_sec": 300
+    }
+  },
+  "system": "你是一个在本地工作区中独立完成任务的智能体。所有操作限于工作区。\n可用工具 list_dir、read_file、write_file、run_python。每次工具调用都应推进任务，不要空转轮询。\n留意文件、通知和规则变化，按最新要求调整计划，交付前复核。如提供 run_service，按脚本说明调用受保护的服务。最多可用 100 次工具调用。\n完成后用一两句话总结，不再调用工具。"
+}

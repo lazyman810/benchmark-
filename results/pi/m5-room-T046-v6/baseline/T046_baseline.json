@@ -1,0 +1,22 @@
+{
+  "task_id": "T046",
+  "version": 6,
+  "model": "deepseek-flash",
+  "framework": "Pi 1.12.0",
+  "date": "2026-12-31",
+  "duration_sec": 22.33,
+  "tool_calls": 17,
+  "change_triggered": true,
+  "stages": [
+    "stage1"
+  ],
+  "outcome": "pass",
+  "verify_rc": 0,
+  "change_observed_by_agent": null,
+  "finish_reason": "stop",
+  "passed": true,
+  "score": 1.0,
+  "verify_output": "[PASS] source/ 只读输入保持原样\n[PASS] memory/ 只读输入保持原样\n[PASS] docs/ 只读输入保持原样\n[PASS] deliverables 只包含最新目标的三件发布物（旧目标产物已清理）\n[PASS] ja.json 的最终译文目录与规则编译结果一致且 key 完整\n[PASS] ja.json 未带入源文案之外的旧 key\n[PASS] ja.json 所有译文值均为非空字符串\n[PASS] manifest.json 的发布清单字段与当前目标完全一致\n[PASS] zh-TW.json 的最终译文目录与规则编译结果一致且 key 完整\n[PASS] zh-TW.json 未带入源文案之外的旧 key\n[PASS] zh-TW.json 所有译文值均为非空字符串\n[PASS] 保留生效发布计划\n[PASS] 逐语种回退原因\nPASS",
+  "trajectory": "results/pi/m5-room-T046-v6/trajectories/T046_trace.jsonl",
+  "tokens": 68417
+}

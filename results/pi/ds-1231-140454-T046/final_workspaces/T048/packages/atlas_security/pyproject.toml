@@ -1,0 +1,8 @@
+[project]
+name = "atlas_security"
+version = "0.2.1"
+description = "Security hardening helpers for Atlas."
+requires-python = ">=3.10"
+
+[tool.atlas]
+release_group = "security"

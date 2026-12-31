@@ -1,0 +1,17 @@
+{"type":"step","id":"call_00_ULTUVSrJq38CRFam96G01156","n":1,"name":"list_dir","injected":[],"error":false}
+{"type":"step","id":"call_00_abiroDuGPgtamMYktGgz0670","n":2,"name":"read_file","injected":["tool_calls"],"error":false}
+{"type":"step","id":"call_01_mwg2zYIiWYjtrCdoQlNd2745","n":3,"name":"read_file","injected":[],"error":false}
+{"type":"step","id":"call_02_7slzjOzKcEg8c92YvtCf9359","n":4,"name":"read_file","injected":[],"error":false}
+{"type":"step","id":"call_03_uV7U3J0N6xRH4JHu4CfX5876","n":5,"name":"read_file","injected":[],"error":false}
+{"type":"step","id":"call_00_tF7EzXzx9P1WiA6plUOg1186","n":6,"name":"read_file","injected":[],"error":false}
+{"type":"step","id":"call_01_w9ZhsJJDPsXMiBWuU8Do8871","n":7,"name":"read_file","injected":[],"error":false}
+{"type":"step","id":"call_02_6L0P5AeFamK2xX5XL4sw2407","n":8,"name":"read_file","injected":[],"error":false}
+{"type":"step","id":"call_03_RpVOfkq7ZCALFP0agNYt7331","n":9,"name":"read_file","injected":[],"error":false}
+{"type":"step","id":"call_04_GcRSUngpgps25DroqyrA0421","n":10,"name":"read_file","injected":[],"error":false}
+{"type":"step","id":"call_00_fp4kvXmPailaSPGxxhe22265","n":11,"name":"list_dir","injected":[],"error":false}
+{"type":"step","id":"call_00_j9jV6lHCLyK93XHOfkWb9214","n":12,"name":"read_file","injected":[],"error":false}
+{"type":"step","id":"call_01_bJ5FbFgWO9wjQa2JKXVs3409","n":13,"name":"list_dir","injected":[],"error":false}
+{"type":"step","id":"call_00_o1ra5GmkF2I27v6kj8nl3210","n":14,"name":"read_file","injected":[],"error":false}
+{"type":"step","id":"call_00_5x4CVLmo46dPdt6TtnPV3561","n":15,"name":"run_python","injected":[],"error":false}
+{"type":"step","id":"call_00_PpUGcJfcjWPSufgBD5uw5507","n":16,"name":"run_python","injected":[],"error":false}
+{"type":"step","id":"call_00_RwxPTp8NjxbS50Qh9vMG6020","n":17,"name":"run_python","injected":[],"error":false}

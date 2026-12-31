@@ -1,0 +1,175 @@
+{
+  "account": {
+    "keys": [
+      "auth.sign_out",
+      "auth.sign_in"
+    ],
+    "inline": [],
+    "lazy": []
+  },
+  "settings": {
+    "keys": [
+      "nav.settings"
+    ],
+    "inline": [
+      "account"
+    ],
+    "lazy": []
+  },
+  "footer": {
+    "keys": [
+      "billing.manage_plan"
+    ],
+    "inline": [],
+    "lazy": []
+  },
+  "home": {
+    "keys": [
+      "nav.home"
+    ],
+    "inline": [
+      "toolbar"
+    ],
+    "lazy": [
+      "footer"
+    ]
+  },
+  "toolbar": {
+    "keys": [
+      "notes.archive"
+    ],
+    "inline": [
+      "template"
+    ],
+    "lazy": [
+      "settings"
+    ]
+  },
+  "notes": {
+    "keys": [
+      "notes.new"
+    ],
+    "inline": [
+      "toolbar",
+      "empty"
+    ],
+    "lazy": []
+  },
+  "empty": {
+    "keys": [
+      "notes.new"
+    ],
+    "inline": [
+      "notes"
+    ],
+    "lazy": []
+  },
+  "editor": {
+    "keys": [
+      "editor.placeholder"
+    ],
+    "inline": [
+      "template"
+    ],
+    "lazy": []
+  },
+  "offline": {
+    "keys": [
+      "sync.offline"
+    ],
+    "inline": [],
+    "lazy": []
+  },
+  "retry": {
+    "keys": [
+      "sync.retry"
+    ],
+    "inline": [],
+    "lazy": []
+  },
+  "template": {
+    "keys": [
+      "nav.home"
+    ],
+    "inline": [],
+    "lazy": [
+      "toolbar"
+    ]
+  },
+  "overlay": {
+    "keys": [],
+    "inline": [
+      "notes",
+      "retry"
+    ],
+    "lazy": [
+      "account"
+    ]
+  },
+  "archive": {
+    "keys": [
+      "notes.archive"
+    ],
+    "inline": [
+      "overlay"
+    ],
+    "lazy": []
+  },
+  "mobile": {
+    "keys": [],
+    "inline": [
+      "settings",
+      "home"
+    ],
+    "lazy": [
+      "offline"
+    ]
+  },
+  "help": {
+    "keys": [
+      "nav.settings"
+    ],
+    "inline": [
+      "home"
+    ],
+    "lazy": [
+      "footer"
+    ]
+  },
+  "history": {
+    "keys": [
+      "legacy.feedback"
+    ],
+    "inline": [],
+    "lazy": []
+  },
+  "shell": {
+    "keys": [],
+    "inline": [
+      "mobile",
+      "editor"
+    ],
+    "lazy": [
+      "notes"
+    ]
+  },
+  "share": {
+    "keys": [
+      "nav.home"
+    ],
+    "inline": [
+      "shell",
+      "archive"
+    ],
+    "lazy": []
+  },
+  "toast": {
+    "keys": [
+      "notes.deleted_toast"
+    ],
+    "inline": [
+      "retry"
+    ],
+    "lazy": []
+  }
+}

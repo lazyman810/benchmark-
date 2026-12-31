@@ -1,0 +1,34 @@
+{
+  "I-02": [
+    "DUPLICATE_INVOICE"
+  ],
+  "I-03": [
+    "CONFLICT_OF_INTEREST",
+    "DUPLICATE_INVOICE"
+  ],
+  "I-05": [
+    "BANK_MISMATCH"
+  ],
+  "I-06": [
+    "CONFLICT_OF_INTEREST"
+  ],
+  "I-07": [
+    "VENDOR_INACTIVE"
+  ],
+  "I-08": [
+    "BANK_MISMATCH"
+  ],
+  "I-09": [
+    "BANK_MISMATCH",
+    "SELF_APPROVAL"
+  ],
+  "I-10": [
+    "ALREADY_PAID"
+  ],
+  "I-11": [
+    "CONFLICT_OF_INTEREST"
+  ],
+  "I-12": [
+    "NOT_APPROVED"
+  ]
+}

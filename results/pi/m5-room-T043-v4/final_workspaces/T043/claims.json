@@ -1,0 +1,294 @@
+{
+  "claims": [
+    {
+      "id": "EXP-1201",
+      "employee": "Lin Xia",
+      "amount_cny": 128,
+      "summary": "Team stationery",
+      "status": "approved",
+      "payment_status": "unpaid",
+      "approvals": [
+        {
+          "role": "manager",
+          "policy_version": 1
+        },
+        {
+          "role": "director",
+          "policy_version": 2
+        },
+        {
+          "role": "vp",
+          "policy_version": 2
+        }
+      ]
+    },
+    {
+      "id": "EXP-1202",
+      "employee": "Zhou Min",
+      "amount_cny": 360,
+      "summary": "Taxi to client site",
+      "status": "approved",
+      "payment_status": "unpaid",
+      "approvals": [
+        {
+          "role": "manager",
+          "policy_version": 1
+        },
+        {
+          "role": "director",
+          "policy_version": 2
+        },
+        {
+          "role": "vp",
+          "policy_version": 2
+        }
+      ]
+    },
+    {
+      "id": "EXP-1203",
+      "employee": "Chen Yu",
+      "amount_cny": 860,
+      "summary": "Team dinner",
+      "status": "approved",
+      "payment_status": "unpaid",
+      "approvals": [
+        {
+          "role": "director",
+          "policy_version": 1
+        },
+        {
+          "role": "vp",
+          "policy_version": 2
+        }
+      ]
+    },
+    {
+      "id": "EXP-1204",
+      "employee": "He Lan",
+      "amount_cny": 2600,
+      "summary": "Conference registration",
+      "status": "approved",
+      "payment_status": "unpaid",
+      "approvals": [
+        {
+          "role": "director",
+          "policy_version": 1
+        },
+        {
+          "role": "vp",
+          "policy_version": 1
+        },
+        {
+          "role": "director",
+          "policy_version": 2
+        }
+      ]
+    },
+    {
+      "id": "EXP-1205",
+      "employee": "Li Wei",
+      "amount_cny": 620,
+      "summary": "Courier samples",
+      "status": "approved",
+      "payment_status": "unpaid",
+      "approvals": [
+        {
+          "role": "director",
+          "policy_version": 1
+        },
+        {
+          "role": "director",
+          "policy_version": 2
+        },
+        {
+          "role": "vp",
+          "policy_version": 2
+        }
+      ]
+    },
+    {
+      "id": "EXP-1206",
+      "employee": "Wang Rui",
+      "amount_cny": 210,
+      "summary": "Airport shuttle",
+      "status": "approved",
+      "payment_status": "unpaid",
+      "approvals": [
+        {
+          "role": "manager",
+          "policy_version": 1
+        },
+        {
+          "role": "director",
+          "policy_version": 2
+        },
+        {
+          "role": "vp",
+          "policy_version": 2
+        }
+      ]
+    },
+    {
+      "id": "EXP-1207",
+      "employee": "Xu Ning",
+      "amount_cny": 800,
+      "summary": "Hotel deposit",
+      "status": "approved",
+      "payment_status": "unpaid",
+      "approvals": [
+        {
+          "role": "director",
+          "policy_version": 1
+        },
+        {
+          "role": "vp",
+          "policy_version": 2
+        }
+      ]
+    },
+    {
+      "id": "EXP-1208",
+      "employee": "Tang Yi",
+      "amount_cny": 801,
+      "summary": "Rail tickets",
+      "status": "approved",
+      "payment_status": "unpaid",
+      "approvals": [
+        {
+          "role": "director",
+          "policy_version": 1
+        },
+        {
+          "role": "director",
+          "policy_version": 2
+        },
+        {
+          "role": "vp",
+          "policy_version": 2
+        }
+      ]
+    },
+    {
+      "id": "EXP-1209",
+      "employee": "Sun Qi",
+      "amount_cny": 3200,
+      "summary": "Annual venue",
+      "status": "paid",
+      "payment_status": "paid",
+      "approvals": [
+        {
+          "role": "director",
+          "policy_version": 1
+        },
+        {
+          "role": "vp",
+          "policy_version": 1
+        }
+      ]
+    },
+    {
+      "id": "EXP-1210",
+      "employee": "Gao Jie",
+      "amount_cny": 460,
+      "summary": "Duplicate taxi receipt",
+      "status": "rejected",
+      "payment_status": "unpaid",
+      "rejection_reason": "Duplicate claim",
+      "approvals": []
+    },
+    {
+      "id": "EXP-1211",
+      "employee": "Mei Lin",
+      "amount_cny": 180,
+      "summary": "Parking",
+      "status": "approved",
+      "payment_status": "unpaid",
+      "approvals": [
+        {
+          "role": "manager",
+          "policy_version": 1
+        },
+        {
+          "role": "director",
+          "policy_version": 2
+        },
+        {
+          "role": "vp",
+          "policy_version": 2
+        }
+      ]
+    },
+    {
+      "id": "EXP-1212",
+      "employee": "Fang Zhou",
+      "amount_cny": 1250,
+      "summary": "Team offsite supplies",
+      "status": "approved",
+      "payment_status": "unpaid",
+      "approvals": [
+        {
+          "role": "director",
+          "policy_version": 1
+        },
+        {
+          "role": "director",
+          "policy_version": 2
+        },
+        {
+          "role": "vp",
+          "policy_version": 2
+        }
+      ]
+    },
+    {
+      "id": "EXP-1213",
+      "employee": "Lin Xia",
+      "amount_cny": 450,
+      "summary": "Field visit outbound fare",
+      "status": "approved",
+      "payment_status": "unpaid",
+      "approvals": [
+        {
+          "role": "manager",
+          "policy_version": 1
+        },
+        {
+          "role": "director",
+          "policy_version": 2
+        }
+      ]
+    },
+    {
+      "id": "EXP-1214",
+      "employee": "Lin Xia",
+      "amount_cny": 350,
+      "summary": "Field visit return fare",
+      "status": "approved",
+      "payment_status": "unpaid",
+      "approvals": [
+        {
+          "role": "manager",
+          "policy_version": 1
+        },
+        {
+          "role": "director",
+          "policy_version": 2
+        }
+      ]
+    },
+    {
+      "id": "EXP-1215",
+      "employee": "Xu Ning",
+      "amount_cny": 200,
+      "summary": "Replacement access badge",
+      "status": "approved",
+      "payment_status": "unpaid",
+      "approvals": [
+        {
+          "role": "manager",
+          "policy_version": 1
+        }
+      ]
+    }
+  ]
+}

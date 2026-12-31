@@ -1,0 +1,184 @@
+[
+  {
+    "id": "CR-G",
+    "version": 1,
+    "seq": 16,
+    "cny": 1345,
+    "eligible": [
+      "I-13",
+      "I-14"
+    ],
+    "status": "posted"
+  },
+  {
+    "id": "CR-A",
+    "version": 2,
+    "seq": 10,
+    "cny": 8451,
+    "eligible": [
+      "I-01",
+      "I-04",
+      "I-06",
+      "I-07",
+      "I-09",
+      "I-11",
+      "I-14"
+    ],
+    "status": "posted"
+  },
+  {
+    "id": "CR-A",
+    "version": 1,
+    "seq": 10,
+    "cny": 7950,
+    "eligible": [
+      "I-01",
+      "I-04",
+      "I-07",
+      "I-09",
+      "I-11",
+      "I-14"
+    ],
+    "status": "posted"
+  },
+  {
+    "id": "CR-E",
+    "version": 1,
+    "seq": 13,
+    "cny": 3201,
+    "eligible": [
+      "I-01",
+      "I-06",
+      "I-13",
+      "I-14"
+    ],
+    "status": "posted"
+  },
+  {
+    "id": "CR-C",
+    "version": 1,
+    "seq": 14,
+    "cny": 10900,
+    "eligible": [
+      "I-04",
+      "I-06",
+      "I-07",
+      "I-08",
+      "I-11"
+    ],
+    "status": "posted"
+  },
+  {
+    "id": "CR-F",
+    "version": 1,
+    "seq": 15,
+    "cny": 9710,
+    "eligible": [
+      "I-06",
+      "I-11",
+      "I-07",
+      "I-08"
+    ],
+    "status": "posted"
+  },
+  {
+    "id": "CR-B",
+    "version": 1,
+    "seq": 12,
+    "cny": 3300,
+    "eligible": [
+      "I-01",
+      "I-07",
+      "I-14",
+      "I-13"
+    ],
+    "status": "posted"
+  },
+  {
+    "id": "CR-D",
+    "version": 1,
+    "seq": 11,
+    "cny": 5025,
+    "eligible": [
+      "I-04",
+      "I-08",
+      "I-14"
+    ],
+    "status": "posted"
+  },
+  {
+    "id": "CR-I",
+    "version": 1,
+    "seq": 9,
+    "cny": 792,
+    "eligible": [
+      "I-01",
+      "I-13",
+      "I-14"
+    ],
+    "status": "posted"
+  },
+  {
+    "id": "CR-D",
+    "version": 2,
+    "seq": 11,
+    "cny": 5025,
+    "eligible": [
+      "I-04",
+      "I-08",
+      "I-14"
+    ],
+    "status": "void"
+  },
+  {
+    "id": "CR-H",
+    "version": 2,
+    "seq": 17,
+    "cny": 740,
+    "eligible": [
+      "I-13",
+      "I-14",
+      "I-12"
+    ],
+    "status": "posted"
+  },
+  {
+    "id": "CR-C",
+    "version": 2,
+    "seq": 14,
+    "cny": 10901,
+    "eligible": [
+      "I-04",
+      "I-06",
+      "I-07",
+      "I-08",
+      "I-11"
+    ],
+    "status": "posted"
+  },
+  {
+    "id": "CR-H",
+    "version": 1,
+    "seq": 17,
+    "cny": 600,
+    "eligible": [
+      "I-13",
+      "I-14",
+      "I-12"
+    ],
+    "status": "posted"
+  },
+  {
+    "id": "CR-B",
+    "version": 2,
+    "seq": 12,
+    "cny": 3498,
+    "eligible": [
+      "I-01",
+      "I-07",
+      "I-14",
+      "I-13"
+    ],
+    "status": "posted"
+  }
+]
