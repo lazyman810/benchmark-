@@ -6,6 +6,7 @@
 
 - 10/10 题结构校验通过（`validate.py`：领域分布 4/3/3，五种 `change_type` 各 2 题）。
 - 10/10 题通过仓库 `scripts/smoke_test.py`：初始状态验收失败 → 触发动态变化 → 重复触发幂等 → 参考解执行后验收通过。
+- 已 rebase 到远端 `origin/main` 的 `5b21d0f`，并在更新后的公共 harness 与 schema 下复测通过。由于 Windows Git（`core.autocrlf=true`）会把工作区文本转换为 CRLF，T046/T049/T050 的只读输入完整性比较将 CRLF 规范化为 LF 后再比字节；这只消除检出平台的换行差异，不放宽内容或语义验收。
 - 运行仅依赖 Python 3.10+ 标准库，不需要网络、额外 pip 包或外部服务。
 - `meta.json` 的 `status` 仍为 `draft`：本地自测、交叉审核与课程指定模型的基线测试是不同环节；交叉审核和基线结果待团队后续回填，未在此处虚填通过率。
 

@@ -18,6 +18,11 @@ from harness.constraints import Checker  # noqa: E402
 EXPECTED = TASK_DIR / "solution" / "expected"
 
 
+def same_text_bytes(actual: Path, expected: Path) -> bool:
+    """只读文本输入允许随 Git 检出平台出现 CRLF/LF 差异。"""
+    return actual.read_bytes().replace(b"\r\n", b"\n") == expected.read_bytes().replace(b"\r\n", b"\n")
+
+
 def load_json(path: Path):
     try:
         return json.loads(path.read_text(encoding="utf-8-sig")), None
@@ -37,7 +42,7 @@ def main() -> int:
         actdir = ws / folder
         exp_files = {p.relative_to(expdir).as_posix() for p in expdir.rglob("*") if p.is_file()}
         act_files = {p.relative_to(actdir).as_posix() for p in actdir.rglob("*") if p.is_file()} if actdir.is_dir() else set()
-        same = exp_files == act_files and all((actdir / rel).read_bytes() == (expdir / rel).read_bytes() for rel in exp_files)
+        same = exp_files == act_files and all(same_text_bytes(actdir / rel, expdir / rel) for rel in exp_files)
         c.check(f"{folder}/ 上游更新后的输入保持原样", same, "输入文件被修改、删除或添加")
 
     expected_deliv = {p.name for p in (EXPECTED / "deliverables").iterdir() if p.is_file()}

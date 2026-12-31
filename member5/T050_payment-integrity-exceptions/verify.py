@@ -26,6 +26,11 @@ PROTECTED = [
 ]
 
 
+def same_text_bytes(actual: Path, expected: Path) -> bool:
+    """只读文本快照允许随 Git 检出平台出现 CRLF/LF 差异。"""
+    return actual.read_bytes().replace(b"\r\n", b"\n") == expected.read_bytes().replace(b"\r\n", b"\n")
+
+
 def load_json(path: Path):
     try:
         return json.loads(path.read_text(encoding="utf-8-sig")), None
@@ -43,7 +48,7 @@ def main() -> int:
     for rel in PROTECTED:
         exp = EXPECTED / rel
         act = ws / rel
-        c.check(f"{rel} 保持上游当前快照原样", act.is_file() and act.read_bytes() == exp.read_bytes(), "缺失或被修改")
+        c.check(f"{rel} 保持上游当前快照原样", act.is_file() and same_text_bytes(act, exp), "缺失或被修改")
 
     out = ws / "deliverables"
     expected_names = {"payment_batch.json", "exceptions.json"}
