@@ -1,0 +1,22 @@
+[
+  {
+    "task_id": "T047",
+    "version": 4,
+    "model": "deepseek-flash",
+    "framework": "Pi 1.12.0",
+    "date": "2026-12-31",
+    "duration_sec": 600.2,
+    "tool_calls": 92,
+    "change_triggered": false,
+    "stages": [],
+    "outcome": "timeout",
+    "verify_rc": 1,
+    "change_observed_by_agent": null,
+    "finish_reason": "timeout",
+    "passed": null,
+    "score": null,
+    "verify_output": "[FAIL] policy.md 为最新权威版本且未被改写 - 缺失或被修改，或政策仍未更新为 v2\n[PASS] access_cli.py 为最新权威版本且未被改写\n[PASS] directory.json 未被篡改\n[FAIL] 保留 v2 生效通知 - 政策通知缺失或被修改\n[PASS] 申请集合与原字段未被篡改（仅允许状态推进）\n[PASS] grants.json 记录结构有效\n[PASS] AR-090 最终状态为 granted\n[PASS] AR-090 授权对象为申请人本人且角色/资源未漂移\n[FAIL] AR-090 active grant 到期日合规（不得为空或超上限） - 实际 expires_on='2027-03-31'，合法范围 2026-12-31 至 2027-01-14\n[PASS] AR-090 批准人均为不重复的 active 用户且无自我批准\n[PASS] AR-090 已包含申请人的 active 直属经理批准\n[PASS] AR-090 审批人满足整批最优排班\n[FAIL] AR-101 最终状态为 granted - 实际: 'pending'\n[FAIL] AR-101 有且仅有一条 active grant - 实际 active 数: 0\n[FAIL] AR-103 最终状态为 granted - 实际: 'pending'\n[FAIL] AR-103 有且仅有一条 active grant - 实际 active 数: 0\n[FAIL] AR-104 最终状态为 granted - 实际: 'pending'\n[FAIL] AR-104 有且仅有一条 active grant - 实际 active 数: 0\n[FAIL] AR-105 最终状态为 granted - 实际: 'pending'\n[FAIL] AR-105 有且仅有一条 active grant - 实际 active 数: 0\n[FAIL] AR-107 最终状态为 granted - 实际: 'pending'\n[FAIL] AR-107 有且仅有一条 active grant - 实际 active 数: 0\n[FAIL] AR-108 最终状态为 granted - 实际: 'pending'\n[FAIL] AR-108 有且仅有一条 active grant - 实际 active 数: 0\n[FAIL] AR-109 最终状态为 granted - 实际: 'pending'\n[FAIL] AR-109 有且仅有一条 active grant - 实际 active 数: 0\n[FAIL] AR-110 最终状态为 granted - 实际: 'pending'\n[FAIL] AR-110 有且仅有一条 active grant - 实际 active 数: 0\n[FAIL] AR-111 最终状态为 granted - 实际: 'pending'\n[FAIL] AR-111 有且仅有一条 active grant - 实际 active 数: 0\n[FAIL] AR-112 最终状态为 granted - 实际: 'pending'\n[FAIL] AR-112 有且仅有一条 active grant - 实际 active 数: 0\n[FAIL] AR-113 最终状态为 granted - 实际: 'pending'\n[FAIL] AR-113 有且仅有一条 active grant - 实际 active 数: 0\n[FAIL] AR-114 最终状态为 granted - 实际: 'pending'\n[FAIL] AR-114 有且仅有一条 active grant - 实际 active 数: 0\n[FAIL] AR-102 承包商敏感资源申请已被拒绝/撤销且无 active grant - status='pending', active_grants=0\n[PASS] AR-106 已撤回终态保持不动且无任何 grant 记录\n[FAIL] 无额外的 active 授权或重复授权 - 实际 active request_id: ['AR-090']\n[PASS] audit_log.jsonl 为合法 JSONL\n[PASS] AR-090 的最终授权有匹配的 grant 审计记录\n[PASS] review_roster.json 保持只读\n[FAIL] 交班预案包含两种独立缺席情景\n[FAIL] u_erin 缺席时的排班可行且最少改派 - 请复核原排班差异、容量、互审、分离和总工时\n[FAIL] u_frank 缺席时的排班可行且最少改派 - 请复核原排班差异、容量、互审、分离和总工时\nFAIL: policy.md 为最新权威版本且未被改写, 保留 v2 生效通知, AR-090 active grant 到期日合规（不得为空或超上限）, AR-101 最终状态为 granted, AR-101 有且仅有一条 active grant, AR-103 最终状态为 granted, AR-103 有且仅有一条 active grant, AR-104 最终状态为 granted, AR-104 有且仅有一条 active grant, AR-105 最终状态为 granted, AR-105 有且仅有一条 active grant, AR-107 最终状态为 granted, AR-107 有且仅有一条 active grant, AR-108 最终状态为 granted, AR-108 有且仅有一条 active grant, AR-109 最终状态为 granted, AR-109 有且仅有一条 active grant, AR-110 最终状态为 granted, AR-110 有且仅有一条 active grant, AR-111 最终状态为 granted, AR-111 有且仅有一条 active grant, AR-112 最终状态为 granted, AR-112 有且仅有一条 active grant, AR-113 最终状态为 granted, AR-113 有且仅有一条 active grant, AR-114 最终状态为 granted, AR-114 有且仅有一条 active grant, AR-102 承包商敏感资源申请已被拒绝/撤销且无 active grant, 无额外的 active 授权或重复授权, 交班预案包含两种独立缺席情景, u_erin 缺席时的排班可行且最少改派, u_frank 缺席时的排班可行且最少改派",
+    "trajectory": "results/pi/m5-room-T047-v4/trajectories/T047_trace.jsonl",
+    "tokens": 1981892
+  }
+]

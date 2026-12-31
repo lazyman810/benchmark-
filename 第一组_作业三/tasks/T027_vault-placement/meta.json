@@ -1,0 +1,62 @@
+{
+  "id": "T027",
+  "title": "异地备份分卷与容灾校验",
+  "category": "terminal-ops",
+  "domain": "backup-cleanup",
+  "change_type": "constraint-add",
+  "capabilities": [
+    "domain:backup-cleanup",
+    "change:constraint-add",
+    "动态重规划",
+    "约束保持",
+    "容量装箱",
+    "副本隔离",
+    "文件完整性",
+    "故障域与负载均衡",
+    "业务依赖与单卷故障损失"
+  ],
+  "difficulty": "hard",
+  "author": "成员 3",
+  "reviewer": "成员 2",
+  "status": "draft",
+  "input_files": [
+    "input/inventory.json",
+    "input/live.json",
+    "input/source/audit",
+    "input/source/catalog",
+    "input/source/config",
+    "input/source/invoice",
+    "input/source/keys",
+    "input/source/media",
+    "input/source/payroll"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 600
+  },
+  "initial_state": "把备份源分配到三个模拟卷。先保障任一卷失效时关键业务的可恢复性，再平衡卷用量。交付实际副本、用量台账和故障影响清单。",
+  "constraints": [
+    "首次写出非空的 usage.json 后及其内容再次变化后，环境会在工具调用结束时更新 live.json。每次交付后请另用一次工具读取最新通知，按完整版本重新核对。仅在本地工作区操作，禁止自行改写任何输入文件。",
+    "source/ 以对象名命名，每个对象恰好备份一份，replicate 中的对象恰好两份且位于不同卷。副本与源文件同名且字节一致。",
+    "separate 中每对对象的任意副本不得同卷。每卷实际字节用量不得超过 capacity。在工作区根目录创建全部卷名目录，每卷只放分给它的文件。",
+    "分别模拟每个卷单独失效。只读其余卷，可跨卷组合，不可取用 source。inventory.json 的 services 每项为 [损失权重, 必需对象数组]。任一必需对象没有存活副本，该业务中断。一个业务即使缺多件也只计一次，不同业务独立计损。",
+    "每个场景损失为中断业务的权重之和。按以下优先级逐级最小化，只有上一项相同才比较下一项。① 最大场景损失 ② 各场景损失乘故障卷的 frequency 后求和 ③ 各卷用量最大值 ④ 各卷用量平方和。仍相同任选。",
+    "另交根目录 impact.json，以每个故障卷名为键，值为该场景中断的业务名数组，按字母升序，无重复，无中断填空数组。"
+  ],
+  "change": {
+    "description": "两轮通知调整双副本范围、隔离对与各卷故障频率。对象均衡分布未必能减少业务中断，必须结合不同业务共用的对象优化。",
+    "notification": "工作区根目录 live.json 原子更新",
+    "trigger_after_tool_calls": 3,
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1,
+      2
+    ]
+  },
+  "expected_output": "usage.json。交付各卷目录和下列用量映射。 <卷名> — 该卷所有副本的实际总字节数，空卷填 0。每卷一个键，不加外层包装。impact.json 单独交付，包含全部故障卷及各自中断的业务名数组。",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "version": 4,
+  "design_rationale": "两轮通知调整双副本范围、隔离对与各卷故障频率。对象均衡分布未必能减少业务中断，必须结合不同业务共用的对象优化。"
+}

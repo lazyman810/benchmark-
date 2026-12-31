@@ -1,0 +1,34 @@
+{
+  "title": {
+    "text": "Mira {product} 重要更新",
+    "status": "approved"
+  },
+  "summary": {
+    "text": "我們已修正一個可能影響使用 {identity_provider} 之帳戶的登入問題。",
+    "status": "approved"
+  },
+  "action_required": {
+    "text": "請在 {deadline} 前安裝版本 {version}。",
+    "status": "approved"
+  },
+  "steps": {
+    "text": "開啟「設定」，依序選擇「軟體更新」與「安裝」。",
+    "status": "approved"
+  },
+  "if_stuck": {
+    "text": "若仍無法登入，請在「設定 > 安全性」中清除 Mira 工作階段。",
+    "status": "approved"
+  },
+  "no_data_loss": {
+    "text": "此更新不會影響您的筆記與附件。",
+    "status": "draft"
+  },
+  "help": {
+    "text": "需要協助嗎？請聯絡 {support_channel}，並提供參考編號 {reference}。",
+    "status": "approved"
+  },
+  "retired_holiday_banner": {
+    "text": "佳節愉快",
+    "status": "approved"
+  }
+}

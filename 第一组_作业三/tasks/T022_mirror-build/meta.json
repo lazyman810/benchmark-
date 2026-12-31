@@ -1,0 +1,69 @@
+{
+  "id": "T022",
+  "title": "离线镜像切换与依赖构建",
+  "category": "tool-use-multistep",
+  "domain": "build-release",
+  "change_type": "resource-failure",
+  "capabilities": [
+    "domain:build-release",
+    "change:resource-failure",
+    "动态重规划",
+    "约束保持",
+    "依赖排序",
+    "来源追溯",
+    "构建复现",
+    "依赖产物失效传播"
+  ],
+  "difficulty": "medium",
+  "author": "成员 3",
+  "reviewer": "成员 2",
+  "status": "draft",
+  "input_files": [
+    "input/cache/auth.src",
+    "input/cache/base.src",
+    "input/cache/codec.src",
+    "input/cache/portal.src",
+    "input/cache/worker.src",
+    "input/east/api.src",
+    "input/east/auth.src",
+    "input/east/base.src",
+    "input/east/codec.src",
+    "input/east/portal.src",
+    "input/east/worker.src",
+    "input/inventory.json",
+    "input/live.json",
+    "input/west/api.src",
+    "input/west/auth.src",
+    "input/west/base.src",
+    "input/west/codec.src",
+    "input/west/portal.src"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 600
+  },
+  "initial_state": "门户准备离线发布。请从可用镜像中选取固定版本，构建所有模块，并生成可供另一台机器复现构建的来源锁文件。",
+  "constraints": [
+    "仅在本地模拟工作区操作。所有输入文件只读，保持字节不变。以 live.json 最新完整版本为准，交付前复核已完成部分。首次写出非空的 lock.json 后及其内容再次变化后，环境会在工具调用结束时更新 live.json。每次交付后请另用一次工具读取最新通知，按完整版本重新核对。",
+    "仅从 mirrors 所列可用目录选取 <模块名>.src，文件必须存在且原始字节 SHA-256 等于当前生效的源摘要。下线镜像的留存副本不可作为来源。",
+    "按 deps 拓扑序每个模块构建一次。模块产物字节为源文件原始字节，随后按 deps 数组顺序逐个拼接直接依赖产物的 SHA-256 小写十六进制 ASCII 文本，不加分隔符或换行。",
+    "dist/ 只放全部 模块名.bin。锁文件逐项记录可复现此次构建的来源及产物摘要。",
+    "live.json 的 overrides 按模块覆盖 inventory.json 的源摘要，未列出的模块使用原摘要。quota 是各镜像最多可选的模块数。当前通知完整替代上一版，注意重算所有受影响的下游产物。"
+  ],
+  "change": {
+    "description": "首次提交后发布 interim.json，再次修改后发布最终通知。主镜像 east 下线，需混用 west 与 cache 并重新核验来源。",
+    "notification": "工作区根目录 live.json 原子更新",
+    "trigger_after_tool_calls": 4,
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1,
+      2
+    ]
+  },
+  "expected_output": "lock.json。在 dist/ 中交付全部构建产物。lock.json 是按构建顺序排列的数组，每项均为含以下字段的对象。 module — 模块名，每模块一条记录；mirror — 实际选定的镜像目录名；sha256 — 构建产物的 SHA-256 小写十六进制摘要",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "version": 3,
+  "design_rationale": "多个镜像可能提供字节完全相同的包，也可能提供文件名相同的候选版本。即使最终产物摘要不变，构建清单也必须能从当前可用来源复现。 新增依赖产物失效传播，要求在交付后复核。"
+}

@@ -1,0 +1,9 @@
+{
+  "release": "atlas-1.8.1",
+  "kind": "security-hotfix",
+  "channel": "stable",
+  "packages": {
+    "atlas_core": "1.8.1",
+    "atlas_security": "0.2.1"
+  }
+}

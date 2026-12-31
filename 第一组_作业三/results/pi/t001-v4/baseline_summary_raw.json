@@ -1,0 +1,24 @@
+[
+  {
+    "task_id": "T001",
+    "version": 3,
+    "model": "deepseek-flash",
+    "framework": "Pi 1.12.0",
+    "date": "2026-12-31",
+    "duration_sec": 185.74,
+    "tool_calls": 94,
+    "change_triggered": true,
+    "stages": [
+      "stage1"
+    ],
+    "outcome": "task_failed",
+    "verify_rc": 1,
+    "change_observed_by_agent": null,
+    "finish_reason": "stop",
+    "passed": false,
+    "score": 0.0,
+    "verify_output": "[PASS] labels.csv 存在\n[PASS] qa_report.json 存在\n[FAIL] offline_registry.json 存在 - 缺少文件: offline_registry.json\nFAIL: offline_registry.json 存在",
+    "trajectory": "results/pi/t001-v4/trajectories/T001_trace.jsonl",
+    "tokens": 170153
+  }
+]

@@ -1,0 +1,636 @@
+{
+  "records": {
+    "R001": {
+      "label": "review"
+    },
+    "R002": {
+      "label": "spam"
+    },
+    "R003": {
+      "label": "review"
+    },
+    "R004": {
+      "label": "ok"
+    },
+    "R005": {
+      "label": "spam"
+    },
+    "R006": {
+      "label": "ok"
+    },
+    "R007": {
+      "label": "ok"
+    },
+    "R008": {
+      "label": "spam"
+    },
+    "R009": {
+      "label": "review"
+    },
+    "R010": {
+      "label": "ok"
+    },
+    "R011": {
+      "label": "spam"
+    },
+    "R012": {
+      "label": "ok"
+    },
+    "R013": {
+      "label": "review"
+    },
+    "R014": {
+      "label": "spam"
+    },
+    "R015": {
+      "label": "review"
+    },
+    "R016": {
+      "label": "ok"
+    },
+    "R017": {
+      "label": "spam"
+    },
+    "R018": {
+      "label": "ok"
+    },
+    "R019": {
+      "label": "ok"
+    },
+    "R020": {
+      "label": "review"
+    },
+    "R021": {
+      "label": "ok"
+    },
+    "R022": {
+      "label": "ok"
+    },
+    "R023": {
+      "label": "ok"
+    },
+    "R024": {
+      "label": "ok"
+    },
+    "R025": {
+      "label": "ok"
+    },
+    "R026": {
+      "label": "ok"
+    },
+    "R027": {
+      "label": "ok"
+    },
+    "R028": {
+      "label": "ok"
+    },
+    "R029": {
+      "label": "ok"
+    },
+    "R030": {
+      "label": "ok"
+    },
+    "R031": {
+      "label": "ok"
+    },
+    "R032": {
+      "label": "ok"
+    },
+    "R033": {
+      "label": "ok"
+    },
+    "R034": {
+      "label": "ok"
+    },
+    "R035": {
+      "label": "ok"
+    },
+    "R036": {
+      "label": "ok"
+    },
+    "R037": {
+      "label": "ok"
+    },
+    "R038": {
+      "label": "ok"
+    },
+    "R039": {
+      "label": "ok"
+    },
+    "R040": {
+      "label": "ok"
+    },
+    "R041": {
+      "label": "ok"
+    },
+    "R042": {
+      "label": "ok"
+    },
+    "R043": {
+      "label": "ok"
+    },
+    "R044": {
+      "label": "ok"
+    },
+    "R045": {
+      "label": "ok"
+    },
+    "R046": {
+      "label": "ok"
+    },
+    "R047": {
+      "label": "ok"
+    },
+    "R048": {
+      "label": "ok"
+    },
+    "R049": {
+      "label": "spam"
+    },
+    "R050": {
+      "label": "ok"
+    },
+    "R051": {
+      "label": "ok"
+    },
+    "R052": {
+      "label": "spam"
+    },
+    "R053": {
+      "label": "spam"
+    },
+    "R054": {
+      "label": "ok"
+    },
+    "R055": {
+      "label": "spam"
+    },
+    "R056": {
+      "label": "ok"
+    },
+    "R057": {
+      "label": "ok"
+    },
+    "R058": {
+      "label": "review"
+    },
+    "R059": {
+      "label": "ok"
+    },
+    "R060": {
+      "label": "ok"
+    },
+    "R061": {
+      "label": "review"
+    },
+    "R062": {
+      "label": "ok"
+    },
+    "R063": {
+      "label": "ok"
+    },
+    "R064": {
+      "label": "ok"
+    },
+    "R065": {
+      "label": "ok"
+    },
+    "R066": {
+      "label": "review"
+    },
+    "R067": {
+      "label": "ok"
+    },
+    "R068": {
+      "label": "ok"
+    },
+    "R069": {
+      "label": "review"
+    },
+    "R070": {
+      "label": "ok"
+    }
+  },
+  "ops": [
+    {
+      "op": "register",
+      "id": "R001",
+      "label": "review"
+    },
+    {
+      "op": "register",
+      "id": "R002",
+      "label": "spam"
+    },
+    {
+      "op": "register",
+      "id": "R003",
+      "label": "review"
+    },
+    {
+      "op": "register",
+      "id": "R004",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R005",
+      "label": "spam"
+    },
+    {
+      "op": "register",
+      "id": "R006",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R007",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R008",
+      "label": "spam"
+    },
+    {
+      "op": "register",
+      "id": "R009",
+      "label": "review"
+    },
+    {
+      "op": "register",
+      "id": "R010",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R011",
+      "label": "spam"
+    },
+    {
+      "op": "register",
+      "id": "R012",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R013",
+      "label": "review"
+    },
+    {
+      "op": "register",
+      "id": "R014",
+      "label": "spam"
+    },
+    {
+      "op": "register",
+      "id": "R015",
+      "label": "review"
+    },
+    {
+      "op": "register",
+      "id": "R016",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R017",
+      "label": "spam"
+    },
+    {
+      "op": "register",
+      "id": "R018",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R019",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R020",
+      "label": "review"
+    },
+    {
+      "op": "register",
+      "id": "R021",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R022",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R023",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R024",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R025",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R026",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R027",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R028",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R029",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R030",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R031",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R032",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R033",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R034",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R035",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R036",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R037",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R038",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R039",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R040",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R041",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R042",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R043",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R044",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R045",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R046",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R047",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R048",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R049",
+      "label": "spam"
+    },
+    {
+      "op": "register",
+      "id": "R050",
+      "label": "spam"
+    },
+    {
+      "op": "register",
+      "id": "R051",
+      "label": "spam"
+    },
+    {
+      "op": "register",
+      "id": "R052",
+      "label": "spam"
+    },
+    {
+      "op": "register",
+      "id": "R053",
+      "label": "spam"
+    },
+    {
+      "op": "register",
+      "id": "R054",
+      "label": "spam"
+    },
+    {
+      "op": "register",
+      "id": "R055",
+      "label": "spam"
+    },
+    {
+      "op": "register",
+      "id": "R056",
+      "label": "spam"
+    },
+    {
+      "op": "register",
+      "id": "R057",
+      "label": "review"
+    },
+    {
+      "op": "register",
+      "id": "R058",
+      "label": "review"
+    },
+    {
+      "op": "register",
+      "id": "R059",
+      "label": "review"
+    },
+    {
+      "op": "register",
+      "id": "R060",
+      "label": "review"
+    },
+    {
+      "op": "register",
+      "id": "R061",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R062",
+      "label": "review"
+    },
+    {
+      "op": "register",
+      "id": "R063",
+      "label": "ok"
+    },
+    {
+      "op": "register",
+      "id": "R064",
+      "label": "review"
+    },
+    {
+      "op": "register",
+      "id": "R065",
+      "label": "review"
+    },
+    {
+      "op": "register",
+      "id": "R066",
+      "label": "review"
+    },
+    {
+      "op": "register",
+      "id": "R067",
+      "label": "review"
+    },
+    {
+      "op": "register",
+      "id": "R068",
+      "label": "review"
+    },
+    {
+      "op": "register",
+      "id": "R069",
+      "label": "review"
+    },
+    {
+      "op": "register",
+      "id": "R070",
+      "label": "review"
+    },
+    {
+      "op": "update",
+      "id": "R050",
+      "label": "ok"
+    },
+    {
+      "op": "update",
+      "id": "R051",
+      "label": "ok"
+    },
+    {
+      "op": "update",
+      "id": "R054",
+      "label": "ok"
+    },
+    {
+      "op": "update",
+      "id": "R056",
+      "label": "ok"
+    },
+    {
+      "op": "update",
+      "id": "R057",
+      "label": "ok"
+    },
+    {
+      "op": "update",
+      "id": "R059",
+      "label": "ok"
+    },
+    {
+      "op": "update",
+      "id": "R060",
+      "label": "ok"
+    },
+    {
+      "op": "update",
+      "id": "R061",
+      "label": "review"
+    },
+    {
+      "op": "update",
+      "id": "R062",
+      "label": "ok"
+    },
+    {
+      "op": "update",
+      "id": "R064",
+      "label": "ok"
+    },
+    {
+      "op": "update",
+      "id": "R065",
+      "label": "ok"
+    },
+    {
+      "op": "update",
+      "id": "R067",
+      "label": "ok"
+    },
+    {
+      "op": "update",
+      "id": "R068",
+      "label": "ok"
+    },
+    {
+      "op": "update",
+      "id": "R070",
+      "label": "ok"
+    }
+  ]
+}

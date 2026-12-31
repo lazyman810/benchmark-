@@ -1,0 +1,14 @@
+{
+  "products": {
+    "store": [
+      "console",
+      "sync"
+    ],
+    "lab": [
+      "agent"
+    ]
+  },
+  "invalidate": {},
+  "applied": [],
+  "restore": []
+}

@@ -1,0 +1,11 @@
+{
+  "approval": [
+    "db"
+  ],
+  "probes": [
+    "local"
+  ],
+  "barriers": [],
+  "executed": [],
+  "reset": []
+}

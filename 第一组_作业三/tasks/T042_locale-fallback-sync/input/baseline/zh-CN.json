@@ -1,0 +1,13 @@
+{
+  "nav.home": "首页",
+  "nav.settings": "设置",
+  "auth.sign_in": "登录",
+  "auth.sign_out": "退出登录",
+  "notes.new": "新建笔记",
+  "notes.archive": "归档便签",
+  "notes.delete": "删除便签",
+  "notes.deleted_toast": "便签已移入回收站",
+  "editor.placeholder": "开始书写…",
+  "sync.offline": "当前离线",
+  "legacy.feedback": "旧版反馈"
+}

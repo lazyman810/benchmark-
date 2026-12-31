@@ -1,0 +1,12 @@
+{"action": "grant", "approvers": ["u_omar"], "expires_on": "2027-03-31", "grant_id": "GR-090", "request_id": "AR-090"}
+{"action": "grant", "approvers": ["u_maya"], "expires_on": "2027-03-31", "grant_id": "GR-101", "request_id": "AR-101"}
+{"action": "grant", "approvers": ["u_olivia"], "expires_on": "2027-02-28", "grant_id": "GR-102", "request_id": "AR-102"}
+{"action": "grant", "approvers": ["u_maya"], "expires_on": "2027-02-15", "grant_id": "GR-103", "request_id": "AR-103"}
+{"action": "grant", "approvers": ["u_olivia"], "expires_on": "2027-01-10", "grant_id": "GR-104", "request_id": "AR-104"}
+{"action": "grant", "approvers": ["u_omar"], "expires_on": "2027-01-20", "grant_id": "GR-105", "request_id": "AR-105"}
+{"action": "revoke", "grant_id": "GR-102", "reason": "policy v2 C: contractor must not hold active grant on sensitive resource finance_ledger", "request_id": "AR-102"}
+{"action": "grant", "approvers": ["u_omar"], "expires_on": "2027-01-14", "grant_id": "GR-090", "request_id": "AR-090"}
+{"action": "grant", "approvers": ["u_maya"], "expires_on": "2027-01-14", "grant_id": "GR-101", "request_id": "AR-101"}
+{"action": "grant", "approvers": ["u_olivia"], "expires_on": "2027-01-10", "grant_id": "GR-104", "request_id": "AR-104"}
+{"action": "grant", "approvers": ["u_maya", "u_erin"], "expires_on": "2027-01-14", "grant_id": "GR-103", "request_id": "AR-103"}
+{"action": "grant", "approvers": ["u_omar", "u_frank"], "expires_on": "2027-01-14", "grant_id": "GR-105", "request_id": "AR-105"}

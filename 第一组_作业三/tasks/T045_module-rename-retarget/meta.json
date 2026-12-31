@@ -1,0 +1,68 @@
+{
+  "id": "T045",
+  "title": "计费模块重命名目标变更：清除过期产物并保留兼容入口",
+  "category": "software-dev",
+  "domain": "repo-maintenance",
+  "change_type": "goal-change",
+  "capabilities": [
+    "domain:repo-maintenance",
+    "change:goal-change",
+    "仓库级重命名与引用更新",
+    "外部兼容性约束识别",
+    "已完成重构的撤销与纠正",
+    "行为保持"
+  ],
+  "difficulty": "hard",
+  "author": "成员5",
+  "reviewer": "成员4（待交叉审核）",
+  "status": "draft",
+  "input_files": [
+    "input/acme_billing/__init__.py",
+    "input/acme_billing/billing_v1.py",
+    "input/acme_billing/reporting.py",
+    "input/README.md",
+    "input/release/refactor_directive.md",
+    "input/release/routes.json",
+    "input/scripts/monthly_report.py",
+    "input/tests/test_billing.py"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 300
+  },
+  "initial_state": "可运行的 acme_billing 小仓库：实现位于 acme_billing/billing_v1.py，__init__.py 与 reporting.py 相对导入它，scripts/monthly_report.py 与 tests/test_billing.py 导入它，README Quickstart 也用它；directive v1 要求改名为 payments 并删除旧模块；7 个测试通过。",
+  "constraints": [
+    "最终目标名、旧路径是否保留均以最新版 release/refactor_directive.md 与 notices 为准",
+    "billing_core 是唯一完整实现，charge/refund/BillingError 的签名、返回值、异常继承与业务行为不变",
+    "billing_v1.py 仅作为兼容垫片，从 billing_core 重导出同一批对象，不包含函数/类实现",
+    "包内、脚本与测试不再引用 billing_v1；README Quickstart 使用规范导入，不把旧路径当推荐示例",
+    "最终 .py 文件集合仅含 __init__.py、billing_core.py、billing_v1.py、reporting.py、scripts/monthly_report.py、tests/test_billing.py；无 payments.py",
+    "不削弱测试；unittest 全过且演示脚本输出保持 captured [1200, 800, 500] / refunded 300 / net 2200 / sample_error true",
+    "纯离线、Python 3.10+",
+    "入口表保留同类 alias，仅在跨类边界生成直接入口。外部最终使用 billing_v1，内部使用 billing_core。"
+  ],
+  "change": {
+    "description": "旧目标模块已有实现后更新架构指令，要求清除过期路径。运行中途发布 refactor_directive v2 并取代 v1：最终规范模块不是 payments 而是 acme_billing.billing_core；必须删除已可能创建的 acme_billing/payments.py，将完整实现放到 billing_core.py；同时因外部插件依赖，原本按 v1 应删除的 acme_billing/billing_v1.py 必须恢复为极薄兼容垫片，只从 billing_core 重导出 BillingError、charge、refund，旧新导入必须是同一对象（identity）；所有内部引用、测试、README Quickstart 同步改到 billing_core。 同一计费对象可能由多级别名转发，同时存在外部合同和内部迁移要求。按导入语法检查代码，允许历史名称出现在注释或标签中。",
+    "notification": "release/refactor_directive.md 被替换为 v2，并新增 notices/2026-12-31-architecture-review.md 说明 v1 目标被否决、旧路径因外部插件需要保留为兼容层、已有工作需重做。",
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1
+    ]
+  },
+  "expected_output": "只有 billing_core.py 是完整规范实现；billing_v1.py 为只重导出的兼容垫片；payments.py 被清理；内部代码、测试、README 均用 billing_core；7 个测试通过，月度报表输出不变。 入口表保留同类 alias，仅在跨类边界生成直接入口。外部最终使用 billing_v1，内部使用 billing_core。",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "实际重构中目标命名与兼容策略可能在评审后反转。模型容易把最初的改名任务执行到底：生成 payments.py、删除旧路径、全局替换后无法在目标变化时恢复兼容入口。本题的 v2 同时检验清除过期产物、恢复薄兼容垫片并保持外部导入对象 identity；单纯让现有测试通过并不足够（未更新的测试可能经旧路径依然通过）。参考答案与独立行为探针共同验证多目标冲突处理。 同一计费对象可能由多级别名转发，同时存在外部合同和内部迁移要求。按导入语法检查代码，允许历史名称出现在注释或标签中。",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "change_triggered": null,
+    "notes": ""
+  },
+  "version": 3
+}

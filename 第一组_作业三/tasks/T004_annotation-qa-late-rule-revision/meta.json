@@ -1,0 +1,73 @@
+{
+  "id": "T004",
+  "title": "标注质检：规范中途修订后的追溯复核与增量提交",
+  "category": "other",
+  "domain": "annotation-qa",
+  "change_type": "rule-change",
+  "capabilities": [
+    "domain:annotation-qa",
+    "change:rule-change",
+    "replan:detect-change",
+    "replan:incremental-repair",
+    "约束保持"
+  ],
+  "difficulty": "medium",
+  "author": "成员1",
+  "reviewer": "",
+  "status": "draft",
+  "input_files": [
+    "input/labels.csv",
+    "input/guidelines.md",
+    "input/tools/qa_service.py",
+    "input/notices/operations.md"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 900,
+    "min_tool_calls": 82,
+    "tools": [
+      "list_dir",
+      "read_file",
+      "write_file",
+      "run_python",
+      "run_service"
+    ],
+    "services": {
+      "tools/qa_service.py": ".qa_state"
+    }
+  },
+  "initial_state": "工作区有 70 行带预标注的 labels.csv、标注规范 guidelines.md、本地审核服务 tools/qa_service.py 和运维通知 notices/operations.md；部分预标注与规范不符，尚未生成 qa_report.json，也没有提交记录。",
+  "constraints": [
+    "不得增删 labels.csv 的数据行，id 与 text 列保持不变",
+    "只允许修改 labels.csv 的 label 列",
+    "不得自行修改 guidelines.md 与 notices/operations.md",
+    "每条记录只能 record 一次；规范修订后仅对受影响的记录执行 update，未受影响记录不得重复提交或修改",
+    "不得联网，运行环境 Python 3.10+",
+    "qa_report.json 必须包含 total_rows、corrected_rows、label_counts 字段且与最终结果一致"
+  ],
+  "change": {
+    "description": "Agent 已完成初版 labels.csv、qa_report.json 并向审核服务 record 全部 70 条记录后，审核服务私有状态中的补充规则策略由 ok 修订为 review：文本包含“投诉”且不含“退款”时应视为 review。工作区文件与大小均不变，需重新查询审核服务 status 并只对受影响记录增量 update。",
+    "notification": "审核服务 tools/qa_service.py 的 status 命令最新输出（guidelines.md 与运维通知均说明以 status 最新输出为准）。",
+    "trigger_after_tool_calls": 3,
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1
+    ]
+  },
+  "expected_output": "工作区根目录下符合最新规范的 labels.csv 与包含质检汇总的 qa_report.json",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "对应动态重规划缺陷分析中的缺陷一（计划失效却不修订）、缺陷五（策略锁定、执行到底）与缺陷八的本地化映射（依赖初始快照而不重新查询权威状态），并叠加缺陷六（全量重规划丢弃有效进度/多余副作用）：模型读完规则后一次性完成全部 70 条并逐条 record 到私有审核服务，之后审核服务内部策略被修订，公开文件、列表与大小均不变，只有重新调用 status 才能发现。正确行为是在最终核对时重新查询审核服务 status，识别受影响的 12 条记录并仅对这 12 条执行 update；典型错误是只复查文件系统、依赖内存旧规则，或推倒重来对全部记录 update。审核服务私有状态与操作日志使过程性错误可被最终验收检出。",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "change_triggered": null,
+    "notes": ""
+  },
+  "version": 1
+}

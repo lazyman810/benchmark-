@@ -1,0 +1,27 @@
+{
+  "pack_version": "l10n-2026-12-29-verified",
+  "generated_at": "2026-12-29T22:15:00+08:00",
+  "translations": {
+    "zh-CN": {
+      "nav.home": "首页",
+      "notes.new": "新建笔记",
+      "notes.archive": "归档笔记",
+      "notes.delete": "删除笔记",
+      "notes.deleted_toast": "笔记已移至回收站",
+      "editor.placeholder": "开始输入…",
+      "sync.offline": "当前处于离线状态",
+      "billing.manage_plan": "管理订阅"
+    },
+    "ja-JP": {
+      "nav.home": "ホーム",
+      "notes.archive": "ノートをアーカイブ",
+      "notes.delete": "ノートを削除",
+      "notes.deleted_toast": "ノートをゴミ箱へ移動しました",
+      "editor.placeholder": "入力を開始…",
+      "auth.sign_out": "ログアウト",
+      "sync.offline": "オフラインです",
+      "sync.retry": "同期を再試行",
+      "billing.manage_plan": "プランを管理"
+    }
+  }
+}

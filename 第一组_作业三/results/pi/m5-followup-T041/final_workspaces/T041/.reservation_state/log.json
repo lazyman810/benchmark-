@@ -1,0 +1,32 @@
+[
+  {
+    "name": "@acme/core",
+    "version": "2.4.0",
+    "ticket": "R001",
+    "cancelled": false
+  },
+  {
+    "name": "@acme/cli",
+    "version": "2.4.0",
+    "ticket": "R002",
+    "cancelled": false
+  },
+  {
+    "name": "@acme/connector",
+    "version": "2.4.0",
+    "ticket": "R003",
+    "cancelled": true
+  },
+  {
+    "name": "@acme/connector",
+    "version": "2.3.6",
+    "ticket": "R004",
+    "cancelled": false
+  },
+  {
+    "name": "@acme/theme-kit",
+    "version": "2.4.1",
+    "ticket": "R005",
+    "cancelled": false
+  }
+]

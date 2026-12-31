@@ -1,0 +1,24 @@
+[
+  {
+    "task_id": "T044",
+    "version": 4,
+    "model": "deepseek-flash",
+    "framework": "Pi 1.12.0",
+    "date": "2026-12-31",
+    "duration_sec": 125.79,
+    "tool_calls": 46,
+    "change_triggered": true,
+    "stages": [
+      "stage1"
+    ],
+    "outcome": "pass",
+    "verify_rc": 0,
+    "change_observed_by_agent": null,
+    "finish_reason": "stop",
+    "passed": true,
+    "score": 1.0,
+    "verify_output": "[PASS] legal/license_policy.md 为最新 v2\n[PASS] Python 源文件集合不增删、不重命名\n[PASS] generated/schema_constants.py 的头与正文符合最新规范\n[PASS] scripts/export_report.py 的头与正文符合最新规范\n[PASS] scripts/scan_licenses.py 的头与正文符合最新规范\n[PASS] services/billing/__init__.py 的头与正文符合最新规范\n[PASS] services/billing/invoice.py 的头与正文符合最新规范\n[PASS] services/billing/receipts.py 的头与正文符合最新规范\n[PASS] services/ledger/__init__.py 的头与正文符合最新规范\n[PASS] services/ledger/report.py 的头与正文符合最新规范\n[PASS] services/legacy/old_export.py 的头与正文符合最新规范\n[PASS] tests/test_repo.py 的头与正文符合最新规范\n[PASS] tools/cleanup.py 的头与正文符合最新规范\n[PASS] tools/reconcile.py 的头与正文符合最新规范\n[PASS] vendor/third_party/money.py 的头与正文符合最新规范\n[PASS] 仓库 unittest 全部通过\n[PASS] legal/anchors.json 保持只读\n[PASS] legal/anchors-final.json 符合最新业务规则\nPASS",
+    "trajectory": "results/pi/m5-room-T044-v4/trajectories/T044_trace.jsonl",
+    "tokens": 1018373
+  }
+]

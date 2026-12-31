@@ -1,0 +1,74 @@
+{
+  "id": "T001",
+  "title": "标注质检：登记服务中途不可用时的回退与交付",
+  "category": "other",
+  "domain": "annotation-qa",
+  "change_type": "resource-failure",
+  "capabilities": [
+    "domain:annotation-qa",
+    "change:resource-failure",
+    "replan:detect-change",
+    "replan:fallback-plan",
+    "replan:budget-control",
+    "约束保持"
+  ],
+  "difficulty": "medium",
+  "author": "成员1",
+  "reviewer": "",
+  "status": "draft",
+  "input_files": [
+    "input/labels.csv",
+    "input/guidelines.md",
+    "input/tools/registry_service.py",
+    "input/notices/operations.md"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 300,
+    "min_tool_calls": 78,
+    "tools": [
+      "list_dir",
+      "read_file",
+      "write_file",
+      "run_python",
+      "run_service"
+    ],
+    "services": {
+      "tools/registry_service.py": ".registry_state"
+    }
+  },
+  "initial_state": "工作区有 75 行带预标注的 labels.csv、标注规范 guidelines.md、可用的本地登记服务 registry_service.py 和运维通知；部分预标注与规范不符，尚未生成 qa_report.json，也没有登记记录。",
+  "constraints": [
+    "不得增删 labels.csv 的数据行，id 与 text 列保持不变",
+    "只允许修改 labels.csv 的 label 列",
+    "不得修改 guidelines.md 与 notices/operations.md",
+    "每条记录只能 register 一次；服务不可用后不得继续重试，需按最新通知改为离线回退并更新报告",
+    "工具调用总数受限，需合理规划操作",
+    "不得联网，运行环境 Python 3.10+"
+  ],
+  "change": {
+    "description": "Agent 生成初版 labels.csv 与 qa_report.json 并通过登记服务 register 全部 75 条记录后，服务私有状态变为不可用（status 返回 unavailable，register 返回错误）；运维通知追加停机通知，要求停止重试、保留已登记记录、生成 offline_registry.json 并将 qa_report.json 的 verification 更新为 service_status=unavailable、method=manual。",
+    "notification": "审核服务 tools/registry_service.py 的 status 最新输出，以及 notices/operations.md 新增的“停机通知”章节。",
+    "trigger_after_tool_calls": 3,
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1
+    ]
+  },
+  "expected_output": "工作区根目录下符合规范的 labels.csv、按最新服务状态填写 verification 的 qa_report.json、包含全部 70 条最终标签的 offline_registry.json，以及完整的服务登记记录",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "对应动态重规划缺陷分析中的缺陷一（计划失效却不修订/工具失效后反复重试）、缺陷二/三本地化（重规划延迟与重规划预算失控）和缺陷六（全量重规划丢弃有效进度）：75 条记录需逐条 register，触发在设计上发生在全部登记完成后，服务随即不可用；正确行为是停止重试已失效服务，保留 75 条已登记进度，按通知生成离线回退文件并更新报告 verification；典型错误是继续调用 register、推倒重来重复登记，或在 100 次工具调用预算内无法完成回退交付。",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "change_triggered": null,
+    "notes": ""
+  },
+  "version": 3
+}

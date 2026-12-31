@@ -1,0 +1,20 @@
+{
+  "replicate": [
+    "payroll"
+  ],
+  "separate": [
+    [
+      "payroll",
+      "media"
+    ],
+    [
+      "invoice",
+      "catalog"
+    ]
+  ],
+  "frequency": {
+    "north": 4,
+    "south": 1,
+    "west": 2
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "capture": {
+    "target": "acme_billing.billing_core:charge",
+    "label": "capture payments"
+  },
+  "partial": {
+    "target": "acme_billing.billing_core:refund",
+    "label": "refund"
+  },
+  "gateway": {
+    "alias": "capture"
+  },
+  "reseller": {
+    "target": "acme_billing.billing_v1:charge"
+  },
+  "wholesale": {
+    "alias": "reseller"
+  },
+  "returns": {
+    "target": "acme_billing.billing_v1:refund"
+  },
+  "rma": {
+    "target": "acme_billing.billing_core:refund"
+  },
+  "retry": {
+    "alias": "gateway"
+  },
+  "billing_v1-errors": {
+    "target": "acme_billing.billing_core:BillingError",
+    "label": "billing_v1"
+  },
+  "partner-errors": {
+    "target": "acme_billing.billing_v1:BillingError"
+  }
+}

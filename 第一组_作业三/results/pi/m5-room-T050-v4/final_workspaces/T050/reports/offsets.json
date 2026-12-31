@@ -1,0 +1,77 @@
+{
+  "credits": [
+    {
+      "id": "CR-I",
+      "version": 1,
+      "applied": {
+        "I-01": 529,
+        "I-13": 114,
+        "I-14": 149
+      },
+      "unused": 0
+    },
+    {
+      "id": "CR-A",
+      "version": 2,
+      "applied": {
+        "I-01": 4700,
+        "I-04": 2100,
+        "I-14": 1651
+      },
+      "unused": 0
+    },
+    {
+      "id": "CR-B",
+      "version": 2,
+      "applied": {
+        "I-13": 984,
+        "I-14": 1800
+      },
+      "unused": 714
+    },
+    {
+      "id": "CR-E",
+      "version": 1,
+      "applied": {
+        "I-01": 730,
+        "I-13": 400
+      },
+      "unused": 2071
+    },
+    {
+      "id": "CR-C",
+      "version": 2,
+      "applied": {
+        "I-04": 7250
+      },
+      "unused": 3651
+    },
+    {
+      "id": "CR-F",
+      "version": 1,
+      "applied": {},
+      "unused": 9710
+    },
+    {
+      "id": "CR-G",
+      "version": 1,
+      "applied": {
+        "I-13": 1262
+      },
+      "unused": 83
+    },
+    {
+      "id": "CR-H",
+      "version": 2,
+      "applied": {},
+      "unused": 740
+    }
+  ],
+  "net": {
+    "I-01": 6841,
+    "I-04": 38650,
+    "I-13": 0,
+    "I-14": 0
+  },
+  "net_total": 45491
+}

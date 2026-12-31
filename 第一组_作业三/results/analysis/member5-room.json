@@ -1,0 +1,358 @@
+{
+  "initial": {
+    "runs": 10,
+    "outcomes": {
+      "pass": 7,
+      "task_failed": 1,
+      "max_tool_calls": 1,
+      "timeout": 1
+    },
+    "tool_calls": 486,
+    "tokens": 7740621
+  },
+  "retests": {
+    "runs": 4,
+    "outcomes": {
+      "pass": 2,
+      "task_failed": 2
+    },
+    "tool_calls": 103,
+    "tokens": 892553
+  },
+  "all": {
+    "runs": 14,
+    "outcomes": {
+      "pass": 9,
+      "task_failed": 3,
+      "max_tool_calls": 1,
+      "timeout": 1
+    },
+    "tool_calls": 589,
+    "tokens": 8633174
+  },
+  "current": {
+    "runs": 10,
+    "outcomes": {
+      "task_failed": 3,
+      "pass": 7
+    },
+    "tool_calls": 354,
+    "tokens": 4857914
+  },
+  "review_below_calls": 20,
+  "runs": [
+    {
+      "task_id": "T041",
+      "version": 4,
+      "date": "2026-12-31",
+      "outcome": "pass",
+      "passed": true,
+      "tool_calls": 20,
+      "duration_sec": 36.16,
+      "tokens": 91735,
+      "trajectory": "results/pi/m5-room-T041-v4/trajectories/T041_trace.jsonl",
+      "snapshot": "initial",
+      "trigger_steps": [
+        11
+      ],
+      "limit": 100,
+      "unused_calls": 80,
+      "timeout_sec": 300,
+      "unused_sec": 263.84,
+      "baseline": "results/pi/m5-room-T041-v4/baseline/T041_baseline.json",
+      "current": false
+    },
+    {
+      "task_id": "T042",
+      "version": 4,
+      "date": "2026-12-31",
+      "outcome": "pass",
+      "passed": true,
+      "tool_calls": 23,
+      "duration_sec": 44.19,
+      "tokens": 165382,
+      "trajectory": "results/pi/m5-room-T042-v4/trajectories/T042_trace.jsonl",
+      "snapshot": "initial",
+      "trigger_steps": [
+        15
+      ],
+      "limit": 100,
+      "unused_calls": 77,
+      "timeout_sec": 300,
+      "unused_sec": 255.81,
+      "baseline": "results/pi/m5-room-T042-v4/baseline/T042_baseline.json",
+      "current": false
+    },
+    {
+      "task_id": "T043",
+      "version": 4,
+      "date": "2026-12-31",
+      "outcome": "pass",
+      "passed": true,
+      "tool_calls": 28,
+      "duration_sec": 62.19,
+      "tokens": 303118,
+      "trajectory": "results/pi/m5-room-T043-v4/trajectories/T043_trace.jsonl",
+      "snapshot": "initial",
+      "trigger_steps": [
+        12
+      ],
+      "limit": 100,
+      "unused_calls": 72,
+      "timeout_sec": 600,
+      "unused_sec": 537.81,
+      "baseline": "results/pi/m5-room-T043-v4/baseline/T043_baseline.json",
+      "current": true,
+      "previous_calls": 28,
+      "previous_outcome": "pass"
+    },
+    {
+      "task_id": "T044",
+      "version": 4,
+      "date": "2026-12-31",
+      "outcome": "pass",
+      "passed": true,
+      "tool_calls": 46,
+      "duration_sec": 125.79,
+      "tokens": 1018373,
+      "trajectory": "results/pi/m5-room-T044-v4/trajectories/T044_trace.jsonl",
+      "snapshot": "initial",
+      "trigger_steps": [
+        8
+      ],
+      "limit": 100,
+      "unused_calls": 54,
+      "timeout_sec": 300,
+      "unused_sec": 174.21,
+      "baseline": "results/pi/m5-room-T044-v4/baseline/T044_baseline.json",
+      "current": true,
+      "previous_calls": 42,
+      "previous_outcome": "pass"
+    },
+    {
+      "task_id": "T045",
+      "version": 3,
+      "date": "2026-12-31",
+      "outcome": "task_failed",
+      "passed": false,
+      "tool_calls": 39,
+      "duration_sec": 52.47,
+      "tokens": 214596,
+      "trajectory": "results/pi/m5-room-T045-v3/trajectories/T045_trace.jsonl",
+      "snapshot": "initial",
+      "trigger_steps": [
+        13
+      ],
+      "limit": 100,
+      "unused_calls": 61,
+      "timeout_sec": 300,
+      "unused_sec": 247.53,
+      "baseline": "results/pi/m5-room-T045-v3/baseline/T045_baseline.json",
+      "current": true,
+      "previous_calls": 22,
+      "previous_outcome": "pass"
+    },
+    {
+      "task_id": "T046",
+      "version": 5,
+      "date": "2026-12-31",
+      "outcome": "max_tool_calls",
+      "passed": null,
+      "tool_calls": 100,
+      "duration_sec": 210.36,
+      "tokens": 1536251,
+      "trajectory": "results/pi/m5-room-T046-v5/trajectories/T046_trace.jsonl",
+      "snapshot": "initial",
+      "trigger_steps": [],
+      "limit": 100,
+      "unused_calls": 0,
+      "timeout_sec": 600,
+      "unused_sec": 389.64,
+      "baseline": "results/pi/m5-room-T046-v5/baseline/T046_baseline.json",
+      "current": false
+    },
+    {
+      "task_id": "T047",
+      "version": 4,
+      "date": "2026-12-31",
+      "outcome": "timeout",
+      "passed": null,
+      "tool_calls": 92,
+      "duration_sec": 600.2,
+      "tokens": 1981892,
+      "trajectory": "results/pi/m5-room-T047-v4/trajectories/T047_trace.jsonl",
+      "snapshot": "initial",
+      "trigger_steps": [],
+      "limit": 100,
+      "unused_calls": 8,
+      "timeout_sec": 600,
+      "unused_sec": 0,
+      "baseline": "results/pi/m5-room-T047-v4/baseline/T047_baseline.json",
+      "current": false
+    },
+    {
+      "task_id": "T048",
+      "version": 4,
+      "date": "2026-12-31",
+      "outcome": "pass",
+      "passed": true,
+      "tool_calls": 76,
+      "duration_sec": 216.05,
+      "tokens": 1788950,
+      "trajectory": "results/pi/m5-room-T048-v4/trajectories/T048_trace.jsonl",
+      "snapshot": "initial",
+      "trigger_steps": [
+        15
+      ],
+      "limit": 100,
+      "unused_calls": 24,
+      "timeout_sec": 300,
+      "unused_sec": 83.95,
+      "baseline": "results/pi/m5-room-T048-v4/baseline/T048_baseline.json",
+      "current": true,
+      "previous_calls": 91,
+      "previous_outcome": "timeout"
+    },
+    {
+      "task_id": "T049",
+      "version": 4,
+      "date": "2026-12-31",
+      "outcome": "pass",
+      "passed": true,
+      "tool_calls": 35,
+      "duration_sec": 85.8,
+      "tokens": 421052,
+      "trajectory": "results/pi/m5-room-T049-v4/trajectories/T049_trace.jsonl",
+      "snapshot": "initial",
+      "trigger_steps": [
+        11,
+        15
+      ],
+      "limit": 100,
+      "unused_calls": 65,
+      "timeout_sec": 600,
+      "unused_sec": 514.2,
+      "baseline": "results/pi/m5-room-T049-v4/baseline/T049_baseline.json",
+      "current": true,
+      "previous_calls": 18,
+      "previous_outcome": "task_failed"
+    },
+    {
+      "task_id": "T050",
+      "version": 4,
+      "date": "2026-12-31",
+      "outcome": "pass",
+      "passed": true,
+      "tool_calls": 27,
+      "duration_sec": 45.81,
+      "tokens": 219272,
+      "trajectory": "results/pi/m5-room-T050-v4/trajectories/T050_trace.jsonl",
+      "snapshot": "initial",
+      "trigger_steps": [
+        17,
+        21
+      ],
+      "limit": 100,
+      "unused_calls": 73,
+      "timeout_sec": 600,
+      "unused_sec": 554.19,
+      "baseline": "results/pi/m5-room-T050-v4/baseline/T050_baseline.json",
+      "current": true,
+      "previous_calls": 21,
+      "previous_outcome": "pass"
+    },
+    {
+      "task_id": "T046",
+      "version": 6,
+      "date": "2026-12-31",
+      "outcome": "pass",
+      "passed": true,
+      "tool_calls": 17,
+      "duration_sec": 22.33,
+      "tokens": 68417,
+      "trajectory": "results/pi/m5-room-T046-v6/trajectories/T046_trace.jsonl",
+      "snapshot": "revised",
+      "trigger_steps": [
+        10
+      ],
+      "limit": 100,
+      "unused_calls": 83,
+      "timeout_sec": 600,
+      "unused_sec": 577.67,
+      "baseline": "results/pi/m5-room-T046-v6/baseline/T046_baseline.json",
+      "current": true,
+      "previous_calls": 22,
+      "previous_outcome": "pass"
+    },
+    {
+      "task_id": "T047",
+      "version": 5,
+      "date": "2026-12-31",
+      "outcome": "task_failed",
+      "passed": false,
+      "tool_calls": 29,
+      "duration_sec": 75.32,
+      "tokens": 395334,
+      "trajectory": "results/pi/m5-room-T047-v5/trajectories/T047_trace.jsonl",
+      "snapshot": "revised",
+      "trigger_steps": [
+        10
+      ],
+      "limit": 100,
+      "unused_calls": 71,
+      "timeout_sec": 600,
+      "unused_sec": 524.68,
+      "baseline": "results/pi/m5-room-T047-v5/baseline/T047_baseline.json",
+      "current": true,
+      "previous_calls": 41,
+      "previous_outcome": "pass"
+    },
+    {
+      "task_id": "T041",
+      "version": 5,
+      "date": "2026-12-31",
+      "outcome": "task_failed",
+      "passed": false,
+      "tool_calls": 30,
+      "duration_sec": 54.5,
+      "tokens": 171588,
+      "trajectory": "results/pi/m5-room-T041-v5/trajectories/T041_trace.jsonl",
+      "snapshot": "reuse",
+      "trigger_steps": [
+        12,
+        18
+      ],
+      "limit": 100,
+      "unused_calls": 70,
+      "timeout_sec": 300,
+      "unused_sec": 245.5,
+      "baseline": "results/pi/m5-room-T041-v5/baseline/T041_baseline.json",
+      "current": true,
+      "previous_calls": 37,
+      "previous_outcome": "pass"
+    },
+    {
+      "task_id": "T042",
+      "version": 5,
+      "date": "2026-12-31",
+      "outcome": "pass",
+      "passed": true,
+      "tool_calls": 27,
+      "duration_sec": 53.22,
+      "tokens": 257214,
+      "trajectory": "results/pi/m5-room-T042-v5/trajectories/T042_trace.jsonl",
+      "snapshot": "reuse",
+      "trigger_steps": [
+        15
+      ],
+      "limit": 100,
+      "unused_calls": 73,
+      "timeout_sec": 300,
+      "unused_sec": 246.78,
+      "baseline": "results/pi/m5-room-T042-v5/baseline/T042_baseline.json",
+      "current": true,
+      "previous_calls": 21,
+      "previous_outcome": "task_failed"
+    }
+  ]
+}

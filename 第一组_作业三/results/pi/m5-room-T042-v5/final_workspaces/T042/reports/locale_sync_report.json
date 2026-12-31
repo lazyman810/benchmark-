@@ -1,0 +1,39 @@
+{
+  "pack_version": "l10n-2026-12-29-verified",
+  "locales": {
+    "ja-JP": {
+      "added": [
+        "billing.manage_plan"
+      ],
+      "updated": [
+        "auth.sign_out",
+        "editor.placeholder",
+        "notes.deleted_toast"
+      ],
+      "removed": [
+        "legacy.feedback"
+      ],
+      "fallback_to_en": [
+        "notes.new"
+      ]
+    },
+    "zh-CN": {
+      "added": [
+        "billing.manage_plan"
+      ],
+      "updated": [
+        "editor.placeholder",
+        "notes.archive",
+        "notes.delete",
+        "notes.deleted_toast",
+        "sync.offline"
+      ],
+      "removed": [
+        "legacy.feedback"
+      ],
+      "fallback_to_en": [
+        "sync.retry"
+      ]
+    }
+  }
+}

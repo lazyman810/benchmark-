@@ -1,0 +1,5 @@
+payment_id,vendor_id,invoice_no,amount_cny,paid_on,status,note
+PAY-2611-01,V-107,MR/7008,8300,2026-11-29,settled,AC repair paid
+PAY-2611-02,V-104,PL-5520,24200,2026-12-29,voided,Reversed duplicate debit
+PAY-2611-03,V-101,NW-2026-1105,9500,2026-11-28,settled,November paper
+PAY-2611-04,V-104,PL-5410,18000,2026-11-27,settled,November freight

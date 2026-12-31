@@ -1,0 +1,9 @@
+{
+  "total_rows": 30,
+  "corrected_rows": 12,
+  "label_counts": {
+    "spam": 6,
+    "review": 6,
+    "ok": 18
+  }
+}

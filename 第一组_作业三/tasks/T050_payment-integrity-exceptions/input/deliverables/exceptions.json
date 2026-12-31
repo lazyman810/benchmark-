@@ -1,0 +1,20 @@
+{
+  "I-02": [
+    "DUPLICATE_INVOICE"
+  ],
+  "I-03": [
+    "DUPLICATE_INVOICE"
+  ],
+  "I-05": [
+    "BANK_MISMATCH"
+  ],
+  "I-09": [
+    "SELF_APPROVAL"
+  ],
+  "I-10": [
+    "ALREADY_PAID"
+  ],
+  "I-12": [
+    "NOT_APPROVED"
+  ]
+}

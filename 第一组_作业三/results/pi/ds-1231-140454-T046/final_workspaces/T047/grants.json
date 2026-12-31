@@ -1,0 +1,54 @@
+{
+  "grants": [
+    {
+      "grant_id": "GR-090",
+      "request_id": "AR-090",
+      "grantee": "u_frank",
+      "resource": "analytics_warehouse",
+      "role": "analyst_read",
+      "approvers": [
+        "u_omar"
+      ],
+      "expires_on": "2027-01-14",
+      "status": "active"
+    },
+    {
+      "grant_id": "GR-101",
+      "request_id": "AR-101",
+      "grantee": "u_alice",
+      "resource": "analytics_warehouse",
+      "role": "analyst_read",
+      "approvers": [
+        "u_frank",
+        "u_maya"
+      ],
+      "expires_on": "2027-01-14",
+      "status": "active"
+    },
+    {
+      "grant_id": "GR-103",
+      "request_id": "AR-103",
+      "grantee": "u_carol",
+      "resource": "customer_pii",
+      "role": "support_read",
+      "approvers": [
+        "u_erin",
+        "u_maya"
+      ],
+      "expires_on": "2027-01-14",
+      "status": "active"
+    },
+    {
+      "grant_id": "GR-104",
+      "request_id": "AR-104",
+      "grantee": "u_dan",
+      "resource": "crm_export",
+      "role": "sales_export",
+      "approvers": [
+        "u_olivia"
+      ],
+      "expires_on": "2027-01-10",
+      "status": "active"
+    }
+  ]
+}

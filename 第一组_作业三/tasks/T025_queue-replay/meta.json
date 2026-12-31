@@ -1,0 +1,56 @@
+{
+  "id": "T025",
+  "title": "积压队列回放与账户对账",
+  "category": "tool-use-multistep",
+  "domain": "incident-response",
+  "change_type": "goal-change",
+  "capabilities": [
+    "domain:incident-response",
+    "change:goal-change",
+    "动态重规划",
+    "约束保持",
+    "检查点恢复",
+    "事件去重",
+    "账实核对",
+    "冲正与幂等回放",
+    "不可逆流水补偿"
+  ],
+  "difficulty": "hard",
+  "author": "成员 3",
+  "reviewer": "成员 2",
+  "status": "draft",
+  "input_files": [
+    "input/inventory.json",
+    "input/journal.json",
+    "input/live.json"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 600
+  },
+  "initial_state": "消费进程刚刚恢复。请从已提交的检查点出发，为已部分落账的批次准备补偿与续跑明细，交付逐笔明细、账户余额和新的检查点。",
+  "constraints": [
+    "仅在本地模拟工作区操作。所有输入文件只读，保持字节不变。以 live.json 最新完整版本为准，交付前复核已完成部分。首次写出非空的 batch.json 后及其内容再次变化后，环境会在工具调用结束时更新 live.json。每次交付后请另用一次工具读取最新通知，按完整版本重新核对。",
+    "journal.json 按到达顺序列出 [事件ID, 队列, 偏移, 账户, 有符号金额]。同 ID 重投只算一笔，账户与金额以首次出现为准。inventory.json 的 balances 已包含 posted（含提前入账），posted 数组按入账先后排列。",
+    "每版 live.json 的 committed 是原始余额之后实际入账的完整操作历史，与草稿无关。普通 ID 表示入账，rev/原ID 表示以相反金额冲正并从当前有效入账序列中删除。依次重放，entries 必须保留全部 committed 对应的明细前缀，包含后来被冲正的行。posted 本身不写入前缀。",
+    "目标有效 ID 集合为原 posted 与本次消费范围内事件的并集，再剔除当前 void。消费范围为 target 指定队列中偏移大于原 checkpoint 且不超过 target 的记录。检查点只在最终提交时推进，未指定的队列保留原值，重复与撤销项均推进偏移。",
+    "从实际有效序列继续。先按入账逆序冲正所有不在目标集合的有效 ID，再按原 posted 顺序补回缺失的目标 posted，最后按范围内记录的到达顺序补齐其余目标 ID。已有效的不重复入账。补回使用原 ID，不加前缀。",
+    "每步都将有符号变动加到对应账户，记录 [操作ID, 账户, 此步后该账户余额]。输出全部账户最终余额。"
+  ],
+  "change": {
+    "description": "部分订单已经入账，中途缩短范围并冲正，最后恢复部分订单同时撤销提前入账及退款",
+    "notification": "工作区根目录 live.json 原子更新",
+    "trigger_after_tool_calls": 4,
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1,
+      2
+    ]
+  },
+  "expected_output": "batch.json。顶层为 JSON 对象。 entries — 包含已执行历史和新增操作的三元组数组，每项为 [事件ID, 账户, 入账后余额]；balances — 全部账户 → 最终余额；checkpoint — 全部队列 → 最终提交偏移",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "version": 4,
+  "design_rationale": "部分订单已经入账，中途缩短范围并冲正，最后恢复部分订单同时撤销提前入账及退款。不可逆流水补偿要求区分历史事实和当前目标，避免直接覆盖旧计划。"
+}

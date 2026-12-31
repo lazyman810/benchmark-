@@ -1,0 +1,4 @@
+batch_id,hour,temperature
+B001,10,20.0
+B001,10,21.0
+B001,10,22.0

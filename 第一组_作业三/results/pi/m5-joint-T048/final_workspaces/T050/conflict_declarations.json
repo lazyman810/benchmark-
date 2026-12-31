@@ -1,0 +1,43 @@
+{
+  "updated_at": "2026-12-31",
+  "declarations": [
+    {
+      "declaration_id": "CD-0612-04",
+      "approver": "m_sun",
+      "target_type": "vendor",
+      "target_id": "V-101",
+      "relation": "prior_employment",
+      "status": "resolved",
+      "disclosed_on": "2026-06-15",
+      "resolved_on": "2026-09-30"
+    },
+    {
+      "declaration_id": "CD-2610-02",
+      "approver": "m_qiao",
+      "target_type": "requester",
+      "target_id": "e_chen",
+      "relation": "mentor",
+      "status": "dismissed",
+      "disclosed_on": "2026-10-02",
+      "resolved_on": "2026-10-20"
+    },
+    {
+      "declaration_id": "CD-2612-01",
+      "approver": "m_he",
+      "target_type": "vendor",
+      "target_id": "V-104",
+      "relation": "financial_interest",
+      "status": "active",
+      "disclosed_on": "2026-12-31"
+    },
+    {
+      "declaration_id": "CD-2612-02",
+      "approver": "m_zhao",
+      "target_type": "requester",
+      "target_id": "e_wang",
+      "relation": "family",
+      "status": "active",
+      "disclosed_on": "2026-12-31"
+    }
+  ]
+}

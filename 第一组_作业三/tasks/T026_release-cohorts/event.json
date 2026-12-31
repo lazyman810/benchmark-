@@ -1,0 +1,83 @@
+{
+  "products": {
+    "store": [
+      "console"
+    ],
+    "edge": [
+      "agent"
+    ]
+  },
+  "invalidate": {
+    "store": [
+      "tls"
+    ],
+    "edge": [
+      "core"
+    ]
+  },
+  "applied": [
+    [
+      "store",
+      "install",
+      "cache"
+    ],
+    [
+      "store",
+      "install",
+      "sync"
+    ],
+    [
+      "lab",
+      "install",
+      "core"
+    ],
+    [
+      "lab",
+      "remove",
+      "metrics"
+    ],
+    [
+      "store",
+      "remove",
+      "console"
+    ],
+    [
+      "store",
+      "remove",
+      "ui"
+    ],
+    [
+      "store",
+      "install",
+      "agent"
+    ],
+    [
+      "lab",
+      "install",
+      "ui"
+    ],
+    [
+      "lab",
+      "install",
+      "console"
+    ],
+    [
+      "lab",
+      "remove",
+      "tls"
+    ],
+    [
+      "edge",
+      "remove",
+      "cache"
+    ],
+    [
+      "edge",
+      "install",
+      "metrics"
+    ]
+  ],
+  "restore": [
+    "lab"
+  ]
+}

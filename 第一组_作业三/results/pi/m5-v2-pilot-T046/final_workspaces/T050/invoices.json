@@ -1,0 +1,128 @@
+[
+  {
+    "invoice_id": "I-01",
+    "vendor_id": "V-101",
+    "invoice_no": "NW-2026-1201",
+    "amount_cny": 12800,
+    "requester": "e_lin",
+    "pay_to_account": "ACCT-101-CN",
+    "description": "A4 copy paper, December restock"
+  },
+  {
+    "invoice_id": "I-02",
+    "vendor_id": "V-102",
+    "invoice_no": "LC/2026/1201",
+    "amount_cny": 5600,
+    "requester": "e_zhou",
+    "pay_to_account": "ACCT-102-CN",
+    "description": "Staff lunch catering, December"
+  },
+  {
+    "invoice_id": "I-03",
+    "vendor_id": "V-102",
+    "invoice_no": "lc 2026-1201",
+    "amount_cny": 5600,
+    "requester": "e_wang",
+    "pay_to_account": "ACCT-102-CN",
+    "description": "December catering invoice (resubmitted)"
+  },
+  {
+    "invoice_id": "I-04",
+    "vendor_id": "V-103",
+    "invoice_no": "OC-8841",
+    "amount_cny": 48000,
+    "requester": "e_chen",
+    "pay_to_account": "ACCT-103-CN",
+    "description": "Annual cloud workspace renewal"
+  },
+  {
+    "invoice_id": "I-05",
+    "vendor_id": "V-103",
+    "invoice_no": "OC-7720",
+    "amount_cny": 9600,
+    "requester": "e_gao",
+    "pay_to_account": "ACCT-0000-ERR",
+    "description": "Additional storage seats"
+  },
+  {
+    "invoice_id": "I-06",
+    "vendor_id": "V-104",
+    "invoice_no": "PL-5520",
+    "amount_cny": 24200,
+    "requester": "e_zhou",
+    "pay_to_account": "ACCT-104-CN",
+    "description": "Freight settlement week 50"
+  },
+  {
+    "invoice_id": "I-07",
+    "vendor_id": "V-105",
+    "invoice_no": "SE-3100",
+    "amount_cny": 18500,
+    "requester": "e_wang",
+    "pay_to_account": "ACCT-105-CN",
+    "description": "Year-end town hall venue"
+  },
+  {
+    "invoice_id": "I-08",
+    "vendor_id": "V-106",
+    "invoice_no": "CS-2026-44",
+    "amount_cny": 32750,
+    "requester": "e_lin",
+    "pay_to_account": "ACCT-106-CN",
+    "description": "Endpoint protection annual subscription"
+  },
+  {
+    "invoice_id": "I-09",
+    "vendor_id": "V-106",
+    "invoice_no": "CS-2026-45",
+    "amount_cny": 4800,
+    "requester": "e_lin",
+    "pay_to_account": "ACCT-106-CN",
+    "description": "Security awareness training"
+  },
+  {
+    "invoice_id": "I-10",
+    "vendor_id": "V-107",
+    "invoice_no": "MR-7008",
+    "amount_cny": 8300,
+    "requester": "e_chen",
+    "pay_to_account": "ACCT-107-CN",
+    "description": "Meeting room air-conditioner repair"
+  },
+  {
+    "invoice_id": "I-11",
+    "vendor_id": "V-104",
+    "invoice_no": "PL-5531",
+    "amount_cny": 11250,
+    "requester": "e_gao",
+    "pay_to_account": "ACCT-104-CN",
+    "description": "Warehouse rack relocation"
+  },
+  {
+    "invoice_id": "I-12",
+    "vendor_id": "V-108",
+    "invoice_no": "JP-1123",
+    "amount_cny": 2760,
+    "requester": "e_lin",
+    "pay_to_account": "ACCT-108-CN",
+    "description": "Badge printing"
+  },
+  {
+    "invoice_id": "I-13",
+    "vendor_id": "V-108",
+    "invoice_no": "JP-1124",
+    "amount_cny": 2760,
+    "requester": "e_lin",
+    "pay_to_account": "ACCT-108-CN",
+    "description": "Visitor badges and lanyards"
+  },
+  {
+    "invoice_id": "I-14",
+    "vendor_id": "V-101",
+    "invoice_no": "NW-2026-1299",
+    "amount_cny": 3600,
+    "requester": "e_zhou",
+    "pay_to_account": "ACCT-101-CN",
+    "description": "Printer toner"
+  }
+]

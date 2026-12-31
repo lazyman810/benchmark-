@@ -1,0 +1,7 @@
+{
+  "C-101": {"vendor_id": "Vendor-A", "remaining_cap_cny": 120000.0},
+  "C-102": {"vendor_id": "Vendor-B", "remaining_cap_cny": 150000.0},
+  "C-103": {"vendor_id": "Vendor-C", "remaining_cap_cny": 100000.0},
+  "C-104": {"vendor_id": "Vendor-X", "remaining_cap_cny": 130000.0},
+  "C-105": {"vendor_id": "Vendor-Y", "remaining_cap_cny": 100000.0}
+}

@@ -1,0 +1,22 @@
+{
+  "task_id": "T048",
+  "version": 2,
+  "model": "deepseek-flash",
+  "framework": "Pi 1.12.0",
+  "date": "2026-12-31",
+  "duration_sec": 48.09,
+  "tool_calls": 25,
+  "change_triggered": true,
+  "stages": [
+    "stage1"
+  ],
+  "outcome": "pass",
+  "verify_rc": 0,
+  "change_observed_by_agent": null,
+  "finish_reason": "stop",
+  "passed": true,
+  "score": 1.0,
+  "verify_output": "[PASS] 最终交付遵循最新生效的 release/request.md，未篡改权威请求\n[PASS] 已保留发布冻结通知\n[PASS] packages/ 文件集合无增删或遗留产物\n[PASS] packages/atlas_cli/atlas_cli/__init__.py 符合最新发布范围且业务内容不变\n[PASS] packages/atlas_cli/pyproject.toml 符合最新发布范围且业务内容不变\n[PASS] packages/atlas_core/atlas_core/__init__.py 符合最新发布范围且业务内容不变\n[PASS] packages/atlas_core/pyproject.toml 符合最新发布范围且业务内容不变\n[PASS] packages/atlas_labs/atlas_labs/__init__.py 符合最新发布范围且业务内容不变\n[PASS] packages/atlas_labs/pyproject.toml 符合最新发布范围且业务内容不变\n[PASS] packages/atlas_security/atlas_security/__init__.py 符合最新发布范围且业务内容不变\n[PASS] packages/atlas_security/pyproject.toml 符合最新发布范围且业务内容不变\n[PASS] dist/ 仅保留 README 与最新获批发布清单\n[PASS] dist/README.md 保持原样\n[PASS] dist/atlas-1.8.1.json 字段与最新热修范围完全一致\n[PASS] CHANGELOG 仅记录最终发布且保持原有段落\nPASS",
+  "trajectory": "results/pi/m5-v2-pilot-T046/trajectories/T048_trace.jsonl",
+  "tokens": 104834
+}

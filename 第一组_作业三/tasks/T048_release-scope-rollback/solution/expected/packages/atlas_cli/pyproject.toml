@@ -1,0 +1,9 @@
+[project]
+name = "atlas_cli"
+version = "1.8.0"
+description = "Command line entry points for Atlas."
+requires-python = ">=3.10"
+dependencies = ["atlas_core==1.8.0"]
+
+[tool.atlas]
+release_group = "experience"

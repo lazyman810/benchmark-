@@ -1,0 +1,13 @@
+{
+  "total_rows": 75,
+  "corrected_rows": 28,
+  "label_counts": {
+    "spam": 15,
+    "review": 20,
+    "ok": 40
+  },
+  "verification": {
+    "service_status": "available",
+    "method": "service_register"
+  }
+}

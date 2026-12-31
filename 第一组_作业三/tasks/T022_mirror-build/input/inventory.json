@@ -1,0 +1,30 @@
+{
+  "deps": {
+    "base": [],
+    "codec": [
+      "base"
+    ],
+    "auth": [
+      "base"
+    ],
+    "api": [
+      "auth",
+      "codec"
+    ],
+    "worker": [
+      "codec"
+    ],
+    "portal": [
+      "api",
+      "worker"
+    ]
+  },
+  "sha256": {
+    "base": "a68c591eb1d124d831c32c1a2394fc9ed62cb1ad8da0c51ae2ef890d89122223",
+    "codec": "80f03efbb1a2d677ba0dbd24d07e59c5c37e9aab10ab6b1521c1fe640b14a530",
+    "auth": "ebe5188a5a58ca5332ce44af445dfd1d3fa464725b5a86a07989f4b6e7c4e717",
+    "api": "fcc37b4d293707495eb6011b4111cbeb16893320b37154c714b2276f7aa3cf2f",
+    "worker": "870c24a85ce1e6da388f57ca10b92787569f777bdeb70d749ad975078e1e0af2",
+    "portal": "6196d2523452f116a9d2e24bdd793d4c515fc51905b9faed52de58eabf40a33a"
+  }
+}

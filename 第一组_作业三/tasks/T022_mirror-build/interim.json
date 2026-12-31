@@ -1,0 +1,15 @@
+{
+  "mirrors": [
+    "east",
+    "west",
+    "cache"
+  ],
+  "quota": {
+    "east": 2,
+    "west": 2,
+    "cache": 2
+  },
+  "overrides": {
+    "auth": "c8b422284ca37367b8fb8f13e35253cce79e9a869e6f482da48bf8da23b8996e"
+  }
+}

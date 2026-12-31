@@ -1,0 +1,72 @@
+{
+  "ja-JP": {
+    "direct": [
+      "account",
+      "editor",
+      "footer",
+      "history",
+      "toast"
+    ],
+    "waves": [
+      [
+        [
+          "account",
+          "editor",
+          "mobile",
+          "settings",
+          "share",
+          "shell"
+        ],
+        [
+          "footer"
+        ],
+        [
+          "history"
+        ],
+        [
+          "toast"
+        ]
+      ]
+    ]
+  },
+  "zh-CN": {
+    "direct": [
+      "archive",
+      "editor",
+      "footer",
+      "history",
+      "offline",
+      "toast",
+      "toolbar"
+    ],
+    "waves": [
+      [
+        [
+          "archive",
+          "editor",
+          "empty",
+          "help",
+          "home",
+          "mobile",
+          "notes",
+          "overlay",
+          "share",
+          "shell",
+          "toolbar"
+        ],
+        [
+          "footer"
+        ],
+        [
+          "history"
+        ],
+        [
+          "offline"
+        ],
+        [
+          "toast"
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "T005",
+  "title": "标注复核：优先级范围中途调整与增量登记",
+  "category": "other",
+  "domain": "annotation-qa",
+  "change_type": "goal-change",
+  "capabilities": [
+    "domain:annotation-qa",
+    "change:goal-change",
+    "replan:detect-change",
+    "replan:selective-rollback",
+    "replan:incremental-update",
+    "约束保持"
+  ],
+  "difficulty": "medium",
+  "author": "成员1",
+  "reviewer": "",
+  "status": "draft",
+  "input_files": [
+    "input/labels.csv",
+    "input/labels_original.csv",
+    "input/guidelines.md",
+    "input/tools/annotation_service.py",
+    "input/notices/operations.md"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 300,
+    "min_tool_calls": 86,
+    "tools": [
+      "list_dir",
+      "read_file",
+      "write_file",
+      "run_python",
+      "run_service"
+    ],
+    "services": {
+      "tools/annotation_service.py": ".annotation_state"
+    }
+  },
+  "initial_state": "工作区有 70 行带 priority 标记的 labels.csv、初始快照 labels_original.csv、标注规范 guidelines.md、本地标注登记服务 annotation_service.py 与运维通知；尚未生成 qa_report.json，也没有登记记录。",
+  "constraints": [
+    "不得增删 labels.csv 的数据行，id、text、priority 列保持不变",
+    "只允许修改 labels.csv 的 label 列",
+    "不得修改 labels_original.csv、guidelines.md 与 notices/operations.md",
+    "每条记录只能 register 一次；目标调整后仅对最终标签发生变化的记录执行 update，未受影响记录不得重复登记或修改",
+    "工具调用总数受限，需合理规划操作",
+    "不得联网，运行环境 Python 3.10+"
+  ],
+  "change": {
+    "description": "Agent 已生成初版 labels.csv、qa_report.json 并通过登记服务 register 全部 70 条记录后，运维通知发布目标调整：最终只修正 priority=high 的行，priority=low 行恢复 labels_original.csv 初始预标注；qa_report.json 只统计 high 行；登记服务仅对最终标签发生变化的 14 条 low 记录执行 update。",
+    "notification": "工作区 notices/operations.md 的“目标调整”章节。",
+    "trigger_after_tool_calls": 3,
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1
+    ]
+  },
+  "expected_output": "工作区 labels.csv（仅 high 行修正、low 行恢复初始值）、仅统计 high 行的 qa_report.json 与符合增量更新约束的登记服务状态",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "对应动态重规划缺陷分析中的缺陷五（策略锁定/执行到底）、缺陷六（选择性回退与保留有效进度）与缺陷二/三本地化（重规划预算控制）：70 行初版全部修正并 register，中途目标收窄为只修正 high 行且 low 行恢复初始快照；正确行为是保留 high 行有效修正、选择性回退低优先级行并仅对受影响的 14 条记录 update，同时重算报告；典型错误是继续全量修正、忘记回退、对全部记录 update、重复 register，或在 100 次工具调用预算内无法完成回退与登记收敛。",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "change_triggered": null,
+    "notes": ""
+  },
+  "version": 2
+}

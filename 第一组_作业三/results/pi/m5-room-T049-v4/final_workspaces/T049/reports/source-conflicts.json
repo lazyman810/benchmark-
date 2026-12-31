@@ -1,0 +1,18 @@
+{
+  "source_revision": "billing-2026.12-r2",
+  "by_locale": {
+    "de": [
+      "cancel",
+      "failed_payment",
+      "price_change",
+      "receipt",
+      "title"
+    ],
+    "ja": [
+      "cancel",
+      "failed_payment",
+      "price_change",
+      "title"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Your invoice is ready",
+  "greeting": "Hallo {name},",
+  "summary": "Ihr Tarif {plan} wird am {date} für {amount} verlängert.",
+  "payment_method": "We will charge the card ending in {last4}.",
+  "receipt": "Download your receipt from Invoices.",
+  "failed_payment": "If the payment fails, we will retry within 5 days.",
+  "price_change": "Your monthly price will change on {effective_date}.",
+  "tax": "Die Steuern werden anhand Ihrer Rechnungsadresse berechnet.",
+  "cancel": "You can cancel at any time before your renewal date from Account Settings.",
+  "help": "Questions? Visit {help_center}."
+}

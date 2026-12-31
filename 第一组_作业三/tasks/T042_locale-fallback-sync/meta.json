@@ -1,0 +1,70 @@
+{
+  "id": "T042",
+  "title": "离线快照兜底：重建多语言资源包与同步报告",
+  "category": "software-dev",
+  "domain": "localization-resources",
+  "change_type": "resource-failure",
+  "capabilities": [
+    "domain:localization-resources",
+    "change:resource-failure",
+    "失效检测与降级",
+    "多语言资源合并",
+    "差异审计",
+    "已完成修改的追溯纠正",
+    "依赖传播与增量重建"
+  ],
+  "difficulty": "hard",
+  "author": "成员5",
+  "reviewer": "成员4（待交叉审核）",
+  "status": "draft",
+  "input_files": [
+    "input/baseline/ja-JP.json",
+    "input/baseline/zh-CN.json",
+    "input/incoming/translation_pack.json",
+    "input/incoming/verified/translation_pack.snapshot.json",
+    "input/locales/en.json",
+    "input/locales/ja-JP.json",
+    "input/locales/zh-CN.json",
+    "input/localization/components.json",
+    "input/localization/POLICY.md"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 300
+  },
+  "initial_state": "初始 zh-CN/ja-JP 各有缺失、过时键和旧译文；主翻译包可用，离线校验快照已存在但按策略尚未生效；尚无同步报告。",
+  "constraints": [
+    "目标语言键集合必须与 locales/en.json 完全一致",
+    "按有效翻译包 > 初始已有译文 > 英文源文本的优先级合并",
+    "报告分类相对于初始交付的 locales 文件计算，数组按字典序升序",
+    "只读输入：baseline/、locales/en.json、incoming/**、localization/POLICY.md",
+    "Python 3.10+，纯离线",
+    "另交 reports/rebuild.json，按语种核对直接失效范围和原子组重建轮次。",
+    "重建计划接受任意同轮组序及组内顺序，跨轮依赖、重复项、组边界仍须严格核对。",
+    "rebuild.json 中的 reuse 按整个原子组选择可用的最新构建，剩下的组才进入 waves。"
+  ],
+  "change": {
+    "description": "首次写入包含新增同步键的任一语种目录后切换快照，保留发布前的只读基准。主翻译包在运行中途同步失败：incoming/translation_pack.json 被移入 incoming/quarantine/translation_pack.failed.json，并写入事件通知。按 POLICY.md，离线校验快照 l10n-2026-12-29-verified 成为唯一有效翻译包。它的 pack_version 与译文和主包 rc1 不同，并缺少 zh-CN 的 sync.retry 与 ja-JP 的 notes.new；此前按主包生成的译文与报告统计须按该快照重新计算（仍相对初始 locales 文件统计）。 回退离线包后按发布前可见文字的差异而非译文来源重建缓存，处理内嵌环和跨层依赖。 中文首次补入 sync.retry 或日文首次补入 notes.new 即可触发，不要求先做中文。验收按同轮并行语义比较。 主包失效时收到两份预编译快照。失效组件若有可用的整组成品，需核对内嵌文字并尽量复用。",
+    "notification": "新增 notices/2026-12-31-l10n-sync-failure.md；incoming/translation_pack.json 消失、失败副本出现在 incoming/quarantine/。",
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1
+    ]
+  },
+  "expected_output": "两份目标语言 JSON 与 reports/locale_sync_report.json，pack_version 为 l10n-2026-12-29-verified。 另交 reports/rebuild.json，按语种核对直接失效范围和原子组重建轮次。 重建计划接受任意同轮组序及组内顺序，跨轮依赖、重复项、组边界仍须严格核对。 rebuild.json 中的 reuse 按整个原子组选择可用的最新构建，剩下的组才进入 waves。",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "多语言维护中，模型常从最早读到的资源一路做到底，外部更新或回退后不回查旧改动。本题要求识别翻译平台失效并按策略切换到离线快照，同时重新生成与初始状态对比的差异报告，覆盖长链资源变更中版本混淆与过期状态复用的能力缺口。 回退离线包后按发布前可见文字的差异而非译文来源重建缓存，处理内嵌环和跨层依赖。 中文首次补入 sync.retry 或日文首次补入 notes.new 即可触发，不要求先做中文。验收按同轮并行语义比较。 主包失效时收到两份预编译快照。失效组件若有可用的整组成品，需核对内嵌文字并尽量复用。",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "change_triggered": null,
+    "notes": ""
+  },
+  "version": 5
+}

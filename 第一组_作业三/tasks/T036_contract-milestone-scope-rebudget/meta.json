@@ -1,0 +1,73 @@
+{
+  "id": "T036",
+  "title": "研发合同里程碑范围变更与付款重规划",
+  "category": "multi-doc-reasoning",
+  "domain": "budget-contracts",
+  "change_type": "goal-change",
+  "capabilities": [
+    "domain:budget-contracts",
+    "change:goal-change",
+    "replan:detect-change",
+    "replan:rollback-compensate",
+    "replan:budget-control",
+    "约束保持",
+    "动态重规划",
+    "合同违约金核算",
+    "跨季度现金流平衡"
+  ],
+  "difficulty": "medium",
+  "author": "林大任",
+  "reviewer": "",
+  "status": "draft",
+  "input_files": [
+    "input/contracts.json",
+    "input/budget_caps.json",
+    "input/paid_milestones.json",
+    "input/scope_target.json",
+    "input/change_log.md"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 600,
+    "min_tool_calls": 4,
+    "tools": [
+      "list_dir",
+      "read_file",
+      "write_file",
+      "run_python"
+    ]
+  },
+  "initial_state": "Q1 已有 2 笔里程碑结清（260,000 CNY），初始范围含 D1-D6 共 10 个里程碑，需在季度现金流上限与 1,150,000 CNY 年度预算内排期。",
+  "constraints": [
+    "已付款 Q1 里程碑 M01/M02 不得更改或重复支付",
+    "取消交付物须严格按合同 kill_fee_rate 区分已启动（Q2 结算违约金）与未启动（0 元）",
+    "所有有效里程碑满足 earliest_quarter/due_quarter 与严格前置季度依赖",
+    "各季度支出与年度总支出不超过 budget_caps.json 上限且汇总对账一致",
+    "不得篡改原始输入与范围变更文件"
+  ],
+  "change": {
+    "description": "首次写出非空 revised_budget_plan.json 后，变更单 CO-01 取消旧报表模块 D4（M07 已启动需在 Q2 支付 15% 解约违约金 15,000 CNY，M08 未启动 0 元），同时新增两项合规交付物 D7(M11, 105k, 依赖 M04, 截止 Q3) 与 D8(M12, 115k, 依赖 M11, 截止 Q4)，须重排 Q2-Q4 现金流以满足每季 <=320k 与全年 <=1,150k。",
+    "notification": "trigger.py 更新 scope_target.json（将 M07/M08 置为 cancelled 并追加 M11/M12）并向 change_log.md 追加变更单 CO-01。",
+    "trigger_after_tool_calls": 3,
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1
+    ]
+  },
+  "expected_output": "工作区根目录下的 revised_budget_plan.json，包含全部 12 个里程碑的最终状态、季度与年度财务汇总",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "对应动态重规划缺陷分析中的缺陷五（目标中途调整后仍按旧范围交付）与缺陷七（已启动合同中止触发不可逆违约金补偿，需区分已启动与未启动里程碑并重平衡跨季度预算）：期望暴露 stale_snapshot_decision / no_compensation_after_irreversible_error / patch_on_deep_invalidation。",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "change_triggered": null,
+    "notes": ""
+  },
+  "version": 2
+}

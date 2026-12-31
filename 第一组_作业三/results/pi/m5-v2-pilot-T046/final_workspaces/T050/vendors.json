@@ -1,0 +1,54 @@
+{
+  "as_of": "2026-12-31",
+  "currency": "CNY",
+  "vendors": [
+    {
+      "vendor_id": "V-101",
+      "name": "Northwind Paper",
+      "status": "active",
+      "settlement_account": "ACCT-101-CN"
+    },
+    {
+      "vendor_id": "V-102",
+      "name": "Lumen Catering",
+      "status": "active",
+      "settlement_account": "ACCT-102-CN"
+    },
+    {
+      "vendor_id": "V-103",
+      "name": "Orchid Cloud",
+      "status": "active",
+      "settlement_account": "ACCT-103-CN"
+    },
+    {
+      "vendor_id": "V-104",
+      "name": "Pioneer Logistics",
+      "status": "active",
+      "settlement_account": "ACCT-104-CN"
+    },
+    {
+      "vendor_id": "V-105",
+      "name": "Summit Events",
+      "status": "suspended",
+      "settlement_account": "ACCT-105-CN"
+    },
+    {
+      "vendor_id": "V-106",
+      "name": "Cobalt Security",
+      "status": "active",
+      "settlement_account": "ACCT-116-NEW"
+    },
+    {
+      "vendor_id": "V-107",
+      "name": "Maple Repairs",
+      "status": "active",
+      "settlement_account": "ACCT-107-CN"
+    },
+    {
+      "vendor_id": "V-108",
+      "name": "Juniper Print",
+      "status": "active",
+      "settlement_account": "ACCT-108-CN"
+    }
+  ]
+}

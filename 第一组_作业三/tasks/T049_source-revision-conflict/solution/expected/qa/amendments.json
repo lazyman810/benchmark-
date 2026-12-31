@@ -1,0 +1,37 @@
+[
+  {
+    "seq": 31,
+    "action": "retract",
+    "target": 30
+  },
+  {
+    "seq": 32,
+    "action": "retract",
+    "target": 27
+  },
+  {
+    "seq": 33,
+    "action": "retract",
+    "target": 29
+  },
+  {
+    "seq": 34,
+    "action": "retract",
+    "target": 20
+  },
+  {
+    "seq": 35,
+    "action": "retract",
+    "target": 22
+  },
+  {
+    "seq": 36,
+    "action": "retract",
+    "target": 35
+  },
+  {
+    "seq": 37,
+    "action": "retract",
+    "target": 15
+  }
+]

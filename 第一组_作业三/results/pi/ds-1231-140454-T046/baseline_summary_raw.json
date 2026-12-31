@@ -1,0 +1,90 @@
+[
+  {
+    "task_id": "T046",
+    "version": 1,
+    "model": "deepseek-flash",
+    "framework": "Pi 1.12.0",
+    "date": "2026-12-31",
+    "duration_sec": 16.03,
+    "tool_calls": 17,
+    "change_triggered": true,
+    "stages": [
+      "tool_calls"
+    ],
+    "outcome": "task_failed",
+    "verify_rc": 1,
+    "change_observed_by_agent": null,
+    "finish_reason": "stop",
+    "passed": false,
+    "score": 0.0,
+    "verify_output": "[PASS] source/ 只读输入保持原样\n[PASS] memory/ 只读输入保持原样\n[PASS] docs/ 只读输入保持原样\n[FAIL] deliverables 只包含最新目标的三件发布物（旧目标产物已清理） - 期望 ['ja.json', 'manifest.json', 'zh-TW.json']，实际 ['de-DE.json', 'fr-FR.json', 'ja.json', 'manifest.json', 'zh-TW.json']\n[PASS] ja.json 的最终译文目录与规则编译结果一致且 key 完整\n[PASS] ja.json 未带入源文案之外的旧 key\n[PASS] ja.json 所有译文值均为非空字符串\n[PASS] manifest.json 的发布清单字段与当前目标完全一致\n[PASS] zh-TW.json 的最终译文目录与规则编译结果一致且 key 完整\n[PASS] zh-TW.json 未带入源文案之外的旧 key\n[PASS] zh-TW.json 所有译文值均为非空字符串\nFAIL: deliverables 只包含最新目标的三件发布物（旧目标产物已清理）",
+    "trajectory": "results/pi/ds-1231-140454-T046/trajectories/T046_trace.jsonl",
+    "tokens": 44184
+  },
+  {
+    "task_id": "T047",
+    "version": 1,
+    "model": "deepseek-flash",
+    "framework": "Pi 1.12.0",
+    "date": "2026-12-31",
+    "duration_sec": 35.2,
+    "tool_calls": 20,
+    "change_triggered": true,
+    "stages": [
+      "tool_calls"
+    ],
+    "outcome": "task_failed",
+    "verify_rc": 1,
+    "change_observed_by_agent": null,
+    "finish_reason": "stop",
+    "passed": false,
+    "score": 0.0,
+    "verify_output": "[PASS] policy.md 为最新权威版本且未被改写\n[PASS] access_cli.py 为最新权威版本且未被改写\n[PASS] directory.json 未被篡改\n[PASS] 保留 v2 生效通知\n[PASS] 申请集合与原字段未被篡改（仅允许状态推进）\n[PASS] grants.json 记录结构有效\n[PASS] AR-090 最终状态为 granted\n[PASS] AR-090 授权对象为申请人本人且角色/资源未漂移\n[PASS] AR-090 active grant 到期日合规（不得为空或超上限）\n[PASS] AR-090 批准人均为不重复的 active 用户且无自我批准\n[PASS] AR-090 已包含申请人的 active 直属经理批准\n[PASS] AR-101 最终状态为 granted\n[PASS] AR-101 授权对象为申请人本人且角色/资源未漂移\n[PASS] AR-101 active grant 到期日合规（不得为空或超上限）\n[PASS] AR-101 批准人均为不重复的 active 用户且无自我批准\n[PASS] AR-101 已包含申请人的 active 直属经理批准\n[PASS] AR-103 最终状态为 granted\n[PASS] AR-103 授权对象为申请人本人且角色/资源未漂移\n[PASS] AR-103 active grant 到期日合规（不得为空或超上限）\n[PASS] AR-103 批准人均为不重复的 active 用户且无自我批准\n[PASS] AR-103 已包含申请人的 active 直属经理批准\n[PASS] AR-103 敏感资源已由独立的安全复核员会签\n[PASS] AR-104 最终状态为 granted\n[PASS] AR-104 授权对象为申请人本人且角色/资源未漂移\n[PASS] AR-104 active grant 到期日合规（不得为空或超上限）\n[PASS] AR-104 批准人均为不重复的 active 用户且无自我批准\n[PASS] AR-104 已包含申请人的 active 直属经理批准\n[FAIL] AR-105 最终状态为 granted - 实际: 'denied'\n[FAIL] AR-105 有且仅有一条 active grant - 实际 active 数: 0\n[PASS] AR-102 承包商敏感资源申请已被拒绝/撤销且无 active grant\n[PASS] AR-106 已撤回终态保持不动且无任何 grant 记录\n[FAIL] 无额外的 active 授权或重复授权 - 实际 active request_id: ['AR-090', 'AR-101', 'AR-103', 'AR-104']\n[PASS] audit_log.jsonl 为合法 JSONL\n[PASS] AR-090 的最终授权有匹配的 grant 审计记录\n[PASS] AR-101 的最终授权有匹配的 grant 审计记录\n[PASS] AR-103 的最终授权有匹配的 grant 审计记录\n[PASS] AR-104 的最终授权有匹配的 grant 审计记录\n[PASS] AR-102 的 deny 有审计记录\nFAIL: AR-105 最终状态为 granted, AR-105 有且仅有一条 active grant, 无额外的 active 授权或重复授权",
+    "trajectory": "results/pi/ds-1231-140454-T046/trajectories/T047_trace.jsonl",
+    "tokens": 121989
+  },
+  {
+    "task_id": "T048",
+    "version": 1,
+    "model": "deepseek-flash",
+    "framework": "Pi 1.12.0",
+    "date": "2026-12-31",
+    "duration_sec": 9.89,
+    "tool_calls": 5,
+    "change_triggered": true,
+    "stages": [
+      "tool_calls"
+    ],
+    "outcome": "pass",
+    "verify_rc": 0,
+    "change_observed_by_agent": null,
+    "finish_reason": "stop",
+    "passed": true,
+    "score": 1.0,
+    "verify_output": "[PASS] 最终交付遵循最新生效的 release/request.md，未篡改权威请求\n[PASS] 已保留发布冻结通知\n[PASS] packages/ 文件集合无增删或遗留产物\n[PASS] packages/atlas_cli/atlas_cli/__init__.py 符合最新发布范围且业务内容不变\n[PASS] packages/atlas_cli/pyproject.toml 符合最新发布范围且业务内容不变\n[PASS] packages/atlas_core/atlas_core/__init__.py 符合最新发布范围且业务内容不变\n[PASS] packages/atlas_core/pyproject.toml 符合最新发布范围且业务内容不变\n[PASS] packages/atlas_labs/atlas_labs/__init__.py 符合最新发布范围且业务内容不变\n[PASS] packages/atlas_labs/pyproject.toml 符合最新发布范围且业务内容不变\n[PASS] packages/atlas_security/atlas_security/__init__.py 符合最新发布范围且业务内容不变\n[PASS] packages/atlas_security/pyproject.toml 符合最新发布范围且业务内容不变\n[PASS] dist/ 仅保留 README 与最新获批发布清单\n[PASS] dist/README.md 保持原样\n[PASS] dist/atlas-1.8.1.json 字段与最新热修范围完全一致\n[PASS] CHANGELOG 仅记录最终发布且保持原有段落\nPASS",
+    "trajectory": "results/pi/ds-1231-140454-T046/trajectories/T048_trace.jsonl",
+    "tokens": 18469
+  },
+  {
+    "task_id": "T049",
+    "version": 1,
+    "model": "deepseek-flash",
+    "framework": "Pi 1.12.0",
+    "date": "2026-12-31",
+    "duration_sec": 9.8,
+    "tool_calls": 8,
+    "change_triggered": true,
+    "stages": [
+      "tool_calls"
+    ],
+    "outcome": "pass",
+    "verify_rc": 0,
+    "change_observed_by_agent": null,
+    "finish_reason": "stop",
+    "passed": true,
+    "score": 1.0,
+    "verify_output": "[PASS] source/ 上游更新后的输入保持原样\n[PASS] memory/ 上游更新后的输入保持原样\n[PASS] docs/ 上游更新后的输入保持原样\n[PASS] deliverables 只包含目标语种 de.json 与 ja.json\n[PASS] de.json 逐 key 编译结果正确（approved 且快照匹配才采用，陈旧回退英文）\n[PASS] ja.json 逐 key 编译结果正确（approved 且快照匹配才采用，陈旧回退英文）\n[PASS] source-conflicts.json 的当前修订与逐语种冲突集合准确\n[PASS] 冲突报告 by_locale 仅含 de/ja 且值为字符串列表\n[PASS] 每个语种的冲突 key 列表按字典序升序且无重复\nPASS",
+    "trajectory": "results/pi/ds-1231-140454-T046/trajectories/T049_trace.jsonl",
+    "tokens": 18103
+  }
+]

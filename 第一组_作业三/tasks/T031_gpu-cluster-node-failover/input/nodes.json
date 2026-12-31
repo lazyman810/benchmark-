@@ -1,0 +1,9 @@
+{
+  "horizon_slots": 8,
+  "nodes": [
+    {"id": "gpu-a1", "tier": "A100", "gpus": 4, "status": "online"},
+    {"id": "gpu-a2", "tier": "A100", "gpus": 4, "status": "online"},
+    {"id": "gpu-b1", "tier": "H100", "gpus": 4, "status": "online"},
+    {"id": "gpu-b2", "tier": "H100", "gpus": 4, "status": "online"}
+  ]
+}

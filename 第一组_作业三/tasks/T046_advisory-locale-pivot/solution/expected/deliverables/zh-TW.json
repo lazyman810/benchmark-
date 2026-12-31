@@ -1,0 +1,10 @@
+{
+  "eyebrow": "SECURITY ADVISORY",
+  "title": "Mira {product} 重要更新",
+  "summary": "We fixed a sign-in issue that could affect accounts using {identity_provider}.",
+  "action_required": "Please install version {version} before {deadline}.",
+  "steps": "Open Settings, choose Software Update, and select Install.",
+  "if_stuck": "若仍無法登入，請在「設定 > 安全性」中清除 Mira 工作階段。",
+  "no_data_loss": "Your notes and attachments are not affected by this update.",
+  "help": "需要協助嗎？請聯絡 {support_channel}，並提供參考編號 {reference}。"
+}

@@ -1,0 +1,36 @@
+{
+  "release": "atlas-1.8.1",
+  "exposure": 435,
+  "waves": [
+    [
+      "seed-east"
+    ],
+    [
+      "api-east",
+      "seed-north"
+    ],
+    [
+      "ledger-north",
+      "seed-west"
+    ],
+    [
+      "api-west",
+      "ledger-east"
+    ],
+    [
+      "api-north",
+      "worker-west"
+    ],
+    [
+      "ledger-west",
+      "report-east",
+      "worker-north"
+    ],
+    [
+      "worker-east"
+    ],
+    [
+      "report-west"
+    ]
+  ]
+}

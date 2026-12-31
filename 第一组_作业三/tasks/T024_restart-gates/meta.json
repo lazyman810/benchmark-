@@ -1,0 +1,56 @@
+{
+  "id": "T024",
+  "title": "故障服务恢复与放行门禁",
+  "category": "tool-use-multistep",
+  "domain": "incident-response",
+  "change_type": "rule-change",
+  "capabilities": [
+    "domain:incident-response",
+    "change:rule-change",
+    "动态重规划",
+    "约束保持",
+    "审批校验",
+    "依赖就绪",
+    "指令重放",
+    "跨服务同步屏障",
+    "历史探活复用与失效"
+  ],
+  "difficulty": "hard",
+  "author": "成员 3",
+  "reviewer": "成员 2",
+  "status": "draft",
+  "input_files": [
+    "input/inventory.json",
+    "input/live.json"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 600
+  },
+  "initial_state": "多个服务在演练中停机。请为值班员准备可重放的恢复指令，确保每个服务在放行流量前完成所有检查，并提交最终状态。",
+  "constraints": [
+    "仅在本地模拟工作区操作。所有输入文件只读，保持字节不变。以 live.json 最新完整版本为准，交付前复核已完成部分。首次写出非空的 recovery.json 后及其内容再次变化后，环境会在工具调用结束时更新 live.json。每次交付后请另用一次工具读取最新通知，按完整版本重新核对。",
+    "每版 live.json 的 executed 是值班员已执行的完整指令历史，与草稿无关。commands 必须原样保留这段前缀，只追加尚需执行的指令。历史按当时规则有效，不能追溯撤销或补审批。",
+    "healthy 中服务已就绪，禁止操作。其余服务各 start 一次，按当前 probes 数组顺序完成探活后各 open 一次。open 后才算 ready。start 时 deps 的直接依赖必须已 ready。任意时刻已 start 且未 open 的服务至多两个。",
+    "只对尚未 start 且位于 approval 的服务，在 start 紧前插入一次由 owner 指定团队签发的 approve。其他新增审批一律禁止。",
+    "对已启动服务，按历史顺序扫描其 probe。只在探针恰为当前 probes 中下一个待完成项时推进一项，其他历史探针跳过。reset 中服务的全部历史探活失效，启动和审批仍然有效。只追加缺少的探活，不得重启。",
+    "barriers 每组服务必须全部完成当前版本要求的探活，组内任一服务才能 open。不同服务可交错。最终全部 ready。",
+    "允许的指令为 [\"approve\",服务,团队]、[\"start\",服务]、[\"probe\",服务,探针]、[\"open\",服务]。"
+  ],
+  "change": {
+    "description": "数据库先完成本地探活，随后队列启动，最终数据库探活凭据作废且探针顺序再次改变",
+    "notification": "工作区根目录 live.json 原子更新",
+    "trigger_after_tool_calls": 3,
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1,
+      2
+    ]
+  },
+  "expected_output": "recovery.json。顶层为 JSON 对象。 commands — 按重放顺序排列的指令数组，每条指令为字符串数组；state — 全部服务名 → 字符串 ready",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "version": 4,
+  "design_rationale": "数据库先完成本地探活，随后队列启动，最终数据库探活凭据作废且探针顺序再次改变。历史探活复用与失效要求区分历史事实和当前目标，避免直接覆盖旧计划。"
+}

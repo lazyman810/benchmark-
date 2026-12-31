@@ -1,0 +1,14 @@
+{
+  "nav.home": "Home",
+  "nav.settings": "Settings",
+  "auth.sign_in": "Sign in",
+  "auth.sign_out": "Sign out",
+  "notes.new": "New note",
+  "notes.archive": "Archive note",
+  "notes.delete": "Delete note",
+  "notes.deleted_toast": "Note moved to trash",
+  "editor.placeholder": "Start writing…",
+  "sync.offline": "You are offline",
+  "sync.retry": "Retry sync",
+  "billing.manage_plan": "Manage plan"
+}

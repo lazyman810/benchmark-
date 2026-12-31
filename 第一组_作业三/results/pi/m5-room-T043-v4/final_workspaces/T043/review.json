@@ -1,0 +1,111 @@
+{
+  "EXP-1201": {
+    "basis_cny": 1318,
+    "required": [
+      "director",
+      "vp"
+    ],
+    "renewed": []
+  },
+  "EXP-1202": {
+    "basis_cny": 1318,
+    "required": [
+      "director",
+      "vp"
+    ],
+    "renewed": []
+  },
+  "EXP-1203": {
+    "basis_cny": 860,
+    "required": [
+      "director",
+      "vp"
+    ],
+    "renewed": []
+  },
+  "EXP-1204": {
+    "basis_cny": 2600,
+    "required": [
+      "director",
+      "vp"
+    ],
+    "renewed": [
+      "director"
+    ]
+  },
+  "EXP-1205": {
+    "basis_cny": 1318,
+    "required": [
+      "director",
+      "vp"
+    ],
+    "renewed": [
+      "director"
+    ]
+  },
+  "EXP-1206": {
+    "basis_cny": 1318,
+    "required": [
+      "director",
+      "vp"
+    ],
+    "renewed": []
+  },
+  "EXP-1207": {
+    "basis_cny": 980,
+    "required": [
+      "director",
+      "vp"
+    ],
+    "renewed": []
+  },
+  "EXP-1208": {
+    "basis_cny": 801,
+    "required": [
+      "director",
+      "vp"
+    ],
+    "renewed": [
+      "director"
+    ]
+  },
+  "EXP-1211": {
+    "basis_cny": 980,
+    "required": [
+      "director",
+      "vp"
+    ],
+    "renewed": []
+  },
+  "EXP-1212": {
+    "basis_cny": 1250,
+    "required": [
+      "director",
+      "vp"
+    ],
+    "renewed": [
+      "director"
+    ]
+  },
+  "EXP-1213": {
+    "basis_cny": 800,
+    "required": [
+      "director"
+    ],
+    "renewed": []
+  },
+  "EXP-1214": {
+    "basis_cny": 800,
+    "required": [
+      "director"
+    ],
+    "renewed": []
+  },
+  "EXP-1215": {
+    "basis_cny": 200,
+    "required": [
+      "manager"
+    ],
+    "renewed": []
+  }
+}

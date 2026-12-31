@@ -1,0 +1,53 @@
+{
+  "id": "T029",
+  "title": "兼容性冲突与发布回滚清单",
+  "category": "tool-use-multistep",
+  "domain": "build-release",
+  "change_type": "conflict-reveal",
+  "capabilities": [
+    "domain:build-release",
+    "change:conflict-reveal",
+    "动态重规划",
+    "约束保持",
+    "兼容性求解",
+    "最小变更",
+    "回滚一致性",
+    "跨包联动与下载去重"
+  ],
+  "difficulty": "hard",
+  "author": "成员 3",
+  "reviewer": "成员 2",
+  "status": "draft",
+  "input_files": [
+    "input/inventory.json",
+    "input/live.json"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 600
+  },
+  "initial_state": "桌面端准备升级渲染引擎。请在满足兼容性要求的前提下，使改动的包数最少，并为发布和回滚各准备一份有序操作清单。",
+  "constraints": [
+    "仅在本地模拟工作区操作。所有输入文件只读，保持字节不变。以 live.json 最新完整版本为准，交付前复核已完成部分。首次写出非空的 transaction.json 后及其内容再次变化后，环境会在工具调用结束时更新 live.json。每次交付后请另用一次工具读取最新通知，按完整版本重新核对。",
+    "current 为已安装版本。versions 的第一层键为包名，第二层键为可选版本号字符串，值是依赖包到可接受版本数组的映射。每包锁定一个整数版本，满足所有选中版本的依赖和 pin。",
+    "incompatible 为实测不兼容组合列表，每项中的键值不能在最终版本锁中全部同时命中。满足上述条件时，改变版本的包数必须最少，平局按下载量决定。",
+    "仅对变更包各操作一次，按最终依赖关系先依赖后使用者（两者都变更时）。事务整体原子提交，只检查最终兼容性。回滚按升级逆序交换新旧版本。",
+    "改动包数最少的方案中，最小化下载总量。只取变更包目标版本对应的 inventory.json 中 chunks 列表，跨包按块名去重后将 sizes 相加。不需另交下载清单。仍平局任选。"
+  ],
+  "change": {
+    "description": "首次提交后发布 interim.json，再次修改后发布最终通知。实测 ABI 结果推翻声明的部分兼容关系，原最小升级路径不可用，需重新选择联动包。",
+    "notification": "工作区根目录 live.json 原子更新",
+    "trigger_after_tool_calls": 3,
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1,
+      2
+    ]
+  },
+  "expected_output": "transaction.json。顶层为 JSON 对象。 lock — 全部包名 → 选定的整数版本；upgrade — 升级操作数组，每项为 [包名, 旧版, 新版]；rollback — 回滚操作数组，每项为 [包名, 新版, 旧版]",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "version": 3,
+  "design_rationale": "声明的版本区间可能允许实测失败的组合。新的冲突会沿依赖链传递，要求在可行版本锁中最小化变更包数，并同步重写回滚操作。 新增跨包联动与下载去重，要求在交付后复核。"
+}

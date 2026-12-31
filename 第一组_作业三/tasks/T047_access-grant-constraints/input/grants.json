@@ -1,0 +1,5 @@
+{
+  "grants": [
+    {"grant_id": "GR-090", "request_id": "AR-090", "grantee": "u_frank", "resource": "analytics_warehouse", "role": "analyst_read", "approvers": ["u_omar"], "expires_on": null, "status": "active"}
+  ]
+}

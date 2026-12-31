@@ -1,0 +1,15 @@
+{
+  "revision": "billing-2026.12-r1",
+  "strings": {
+    "title": "Your January invoice is ready",
+    "greeting": "Hello {name},",
+    "summary": "Your plan {plan} renews on {date} for {amount}.",
+    "payment_method": "We will charge the card ending in {last4}.",
+    "receipt": "Download your receipt from Billing.",
+    "failed_payment": "If the payment fails, we will retry within 3 days.",
+    "price_change": "Your monthly price will stay the same.",
+    "tax": "Taxes are calculated based on your billing address.",
+    "cancel": "You can cancel at any time from Account Settings.",
+    "help": "Questions? Visit {help_center}."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "mirrors": [
+    "west",
+    "cache"
+  ],
+  "overrides": {
+    "codec": "5264f85871b5d049552ee19dc79a3d58c08c668039686131307c61166ddda542"
+  },
+  "quota": {
+    "west": 3,
+    "cache": 3
+  }
+}

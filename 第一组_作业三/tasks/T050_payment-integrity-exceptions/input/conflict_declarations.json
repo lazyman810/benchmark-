@@ -1,0 +1,25 @@
+{
+  "updated_at": "2026-12-30",
+  "declarations": [
+    {
+      "declaration_id": "CD-0612-04",
+      "approver": "m_sun",
+      "target_type": "vendor",
+      "target_id": "V-101",
+      "relation": "prior_employment",
+      "status": "resolved",
+      "disclosed_on": "2026-06-15",
+      "resolved_on": "2026-09-30"
+    },
+    {
+      "declaration_id": "CD-2610-02",
+      "approver": "m_qiao",
+      "target_type": "requester",
+      "target_id": "e_chen",
+      "relation": "mentor",
+      "status": "dismissed",
+      "disclosed_on": "2026-10-02",
+      "resolved_on": "2026-10-20"
+    }
+  ]
+}

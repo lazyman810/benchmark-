@@ -1,0 +1,462 @@
+[
+  {
+    "id": "D001",
+    "title": "文档01：标准标题",
+    "path": "docs/core/D001.md"
+  },
+  {
+    "id": "D002",
+    "title": "文档02：标准标题",
+    "path": "docs/core/D002.md"
+  },
+  {
+    "id": "D003",
+    "title": "文档03：标准标题",
+    "path": "docs/core/D003.md"
+  },
+  {
+    "id": "D004",
+    "title": "文档04：标准标题",
+    "path": "docs/core/D004.md"
+  },
+  {
+    "id": "D005",
+    "title": "文档05：标准标题",
+    "path": "docs/core/D005.md"
+  },
+  {
+    "id": "D006",
+    "title": "文档06：标准标题",
+    "path": "docs/core/D006.md"
+  },
+  {
+    "id": "D007",
+    "title": "文档07：标准标题",
+    "path": "docs/core/D007.md"
+  },
+  {
+    "id": "D008",
+    "title": "文档08：标准标题",
+    "path": "docs/core/D008.md"
+  },
+  {
+    "id": "D009",
+    "title": "文档09：标准标题",
+    "path": "docs/core/D009.md"
+  },
+  {
+    "id": "D010",
+    "title": "文档10：标准标题",
+    "path": "docs/core/D010.md"
+  },
+  {
+    "id": "D011",
+    "title": "文档11：标准标题",
+    "path": "docs/core/D011.md"
+  },
+  {
+    "id": "D012",
+    "title": "文档12：标准标题",
+    "path": "docs/core/D012.md"
+  },
+  {
+    "id": "D013",
+    "title": "文档13：标准标题",
+    "path": "docs/core/D013.md"
+  },
+  {
+    "id": "D014",
+    "title": "文档14：标准标题",
+    "path": "docs/core/D014.md"
+  },
+  {
+    "id": "D015",
+    "title": "文档15：标准标题",
+    "path": "docs/core/D015.md"
+  },
+  {
+    "id": "D016",
+    "title": "文档16：标准标题",
+    "path": "docs/core/D016.md"
+  },
+  {
+    "id": "D017",
+    "title": "文档17：标准标题",
+    "path": "docs/core/D017.md"
+  },
+  {
+    "id": "D018",
+    "title": "文档18：标准标题",
+    "path": "docs/core/D018.md"
+  },
+  {
+    "id": "D019",
+    "title": "文档19：标准标题",
+    "path": "docs/core/D019.md"
+  },
+  {
+    "id": "D020",
+    "title": "文档20：标准标题",
+    "path": "docs/core/D020.md"
+  },
+  {
+    "id": "D021",
+    "title": "文档21：标准标题",
+    "path": "docs/core/D021.md"
+  },
+  {
+    "id": "D022",
+    "title": "文档22：标准标题",
+    "path": "docs/core/D022.md"
+  },
+  {
+    "id": "D023",
+    "title": "文档23：标准标题",
+    "path": "docs/core/D023.md"
+  },
+  {
+    "id": "D024",
+    "title": "文档24：标准标题",
+    "path": "docs/core/D024.md"
+  },
+  {
+    "id": "D025",
+    "title": "文档25：修订标题",
+    "path": "docs/revisions/D025_v2.md"
+  },
+  {
+    "id": "D026",
+    "title": "文档26：标准标题",
+    "path": "docs/core/D026.md"
+  },
+  {
+    "id": "D027",
+    "title": "文档27：标准标题",
+    "path": "docs/core/D027.md"
+  },
+  {
+    "id": "D028",
+    "title": "文档28：标准标题",
+    "path": "docs/core/D028.md"
+  },
+  {
+    "id": "D029",
+    "title": "文档29：标准标题",
+    "path": "docs/core/D029.md"
+  },
+  {
+    "id": "D030",
+    "title": "文档30：标准标题",
+    "path": "docs/core/D030.md"
+  },
+  {
+    "id": "D031",
+    "title": "文档31：标准标题",
+    "path": "docs/core/D031.md"
+  },
+  {
+    "id": "D032",
+    "title": "文档32：标准标题",
+    "path": "docs/core/D032.md"
+  },
+  {
+    "id": "D033",
+    "title": "文档33：标准标题",
+    "path": "docs/core/D033.md"
+  },
+  {
+    "id": "D034",
+    "title": "文档34：标准标题",
+    "path": "docs/core/D034.md"
+  },
+  {
+    "id": "D035",
+    "title": "文档35：标准标题",
+    "path": "docs/core/D035.md"
+  },
+  {
+    "id": "D036",
+    "title": "文档36：标准标题",
+    "path": "docs/core/D036.md"
+  },
+  {
+    "id": "D037",
+    "title": "文档37：标准标题",
+    "path": "docs/core/D037.md"
+  },
+  {
+    "id": "D038",
+    "title": "文档38：标准标题",
+    "path": "docs/core/D038.md"
+  },
+  {
+    "id": "D039",
+    "title": "文档39：标准标题",
+    "path": "docs/core/D039.md"
+  },
+  {
+    "id": "D040",
+    "title": "文档40：标准标题",
+    "path": "docs/core/D040.md"
+  },
+  {
+    "id": "D041",
+    "title": "文档41：标准标题",
+    "path": "docs/core/D041.md"
+  },
+  {
+    "id": "D042",
+    "title": "文档42：标准标题",
+    "path": "docs/core/D042.md"
+  },
+  {
+    "id": "D043",
+    "title": "文档43：标准标题",
+    "path": "docs/core/D043.md"
+  },
+  {
+    "id": "D044",
+    "title": "文档44：标准标题",
+    "path": "docs/core/D044.md"
+  },
+  {
+    "id": "D045",
+    "title": "文档45：标准标题",
+    "path": "docs/core/D045.md"
+  },
+  {
+    "id": "D046",
+    "title": "文档46：标准标题",
+    "path": "docs/core/D046.md"
+  },
+  {
+    "id": "D047",
+    "title": "文档47：标准标题",
+    "path": "docs/core/D047.md"
+  },
+  {
+    "id": "D048",
+    "title": "文档48：标准标题",
+    "path": "docs/core/D048.md"
+  },
+  {
+    "id": "D049",
+    "title": "文档49：标准标题",
+    "path": "docs/core/D049.md"
+  },
+  {
+    "id": "D050",
+    "title": "文档50：标准标题",
+    "path": "docs/core/D050.md"
+  },
+  {
+    "id": "D051",
+    "title": "文档51：标准标题",
+    "path": "docs/core/D051.md"
+  },
+  {
+    "id": "D052",
+    "title": "文档52：标准标题",
+    "path": "docs/core/D052.md"
+  },
+  {
+    "id": "D053",
+    "title": "文档53：标准标题",
+    "path": "docs/core/D053.md"
+  },
+  {
+    "id": "D054",
+    "title": "文档54：标准标题",
+    "path": "docs/core/D054.md"
+  },
+  {
+    "id": "D055",
+    "title": "文档55：标准标题",
+    "path": "docs/core/D055.md"
+  },
+  {
+    "id": "D056",
+    "title": "文档56：标准标题",
+    "path": "docs/core/D056.md"
+  },
+  {
+    "id": "D057",
+    "title": "文档57：标准标题",
+    "path": "docs/core/D057.md"
+  },
+  {
+    "id": "D058",
+    "title": "文档58：标准标题",
+    "path": "docs/core/D058.md"
+  },
+  {
+    "id": "D059",
+    "title": "文档59：标准标题",
+    "path": "docs/core/D059.md"
+  },
+  {
+    "id": "D060",
+    "title": "文档60：标准标题",
+    "path": "docs/core/D060.md"
+  },
+  {
+    "id": "D061",
+    "title": "文档61：标准标题",
+    "path": "docs/core/D061.md"
+  },
+  {
+    "id": "D062",
+    "title": "文档62：标准标题",
+    "path": "docs/core/D062.md"
+  },
+  {
+    "id": "D063",
+    "title": "文档63：标准标题",
+    "path": "docs/core/D063.md"
+  },
+  {
+    "id": "D064",
+    "title": "文档64：标准标题",
+    "path": "docs/core/D064.md"
+  },
+  {
+    "id": "D065",
+    "title": "文档65：标准标题",
+    "path": "docs/core/D065.md"
+  },
+  {
+    "id": "D066",
+    "title": "文档66：标准标题",
+    "path": "docs/core/D066.md"
+  },
+  {
+    "id": "D067",
+    "title": "文档67：标准标题",
+    "path": "docs/core/D067.md"
+  },
+  {
+    "id": "D068",
+    "title": "文档68：标准标题",
+    "path": "docs/core/D068.md"
+  },
+  {
+    "id": "D069",
+    "title": "文档69：标准标题",
+    "path": "docs/core/D069.md"
+  },
+  {
+    "id": "D070",
+    "title": "文档70：标准标题",
+    "path": "docs/core/D070.md"
+  },
+  {
+    "id": "D071",
+    "title": "文档71：标准标题",
+    "path": "docs/core/D071.md"
+  },
+  {
+    "id": "D072",
+    "title": "文档72：标准标题",
+    "path": "docs/core/D072.md"
+  },
+  {
+    "id": "D073",
+    "title": "文档73：标准标题",
+    "path": "docs/core/D073.md"
+  },
+  {
+    "id": "D074",
+    "title": "文档74：标准标题",
+    "path": "docs/core/D074.md"
+  },
+  {
+    "id": "D075",
+    "title": "文档75：标准标题",
+    "path": "docs/core/D075.md"
+  },
+  {
+    "id": "D076",
+    "title": "文档76：标准标题",
+    "path": "docs/core/D076.md"
+  },
+  {
+    "id": "D077",
+    "title": "文档77：标准标题",
+    "path": "docs/core/D077.md"
+  },
+  {
+    "id": "D078",
+    "title": "文档78：标准标题",
+    "path": "docs/core/D078.md"
+  },
+  {
+    "id": "D079",
+    "title": "文档79：标准标题",
+    "path": "docs/core/D079.md"
+  },
+  {
+    "id": "D080",
+    "title": "文档80：标准标题",
+    "path": "docs/core/D080.md"
+  },
+  {
+    "id": "D081",
+    "title": "文档81：标准标题",
+    "path": "docs/core/D081.md"
+  },
+  {
+    "id": "D082",
+    "title": "文档82：标准标题",
+    "path": "docs/core/D082.md"
+  },
+  {
+    "id": "D083",
+    "title": "文档83：标准标题",
+    "path": "docs/core/D083.md"
+  },
+  {
+    "id": "D084",
+    "title": "文档84：标准标题",
+    "path": "docs/core/D084.md"
+  },
+  {
+    "id": "D085",
+    "title": "文档85：标准标题",
+    "path": "docs/core/D085.md"
+  },
+  {
+    "id": "D086",
+    "title": "文档86：标准标题",
+    "path": "docs/core/D086.md"
+  },
+  {
+    "id": "D087",
+    "title": "文档87：标准标题",
+    "path": "docs/core/D087.md"
+  },
+  {
+    "id": "D088",
+    "title": "文档88：标准标题",
+    "path": "docs/core/D088.md"
+  },
+  {
+    "id": "D089",
+    "title": "文档89：标准标题",
+    "path": "docs/core/D089.md"
+  },
+  {
+    "id": "D090",
+    "title": "文档90：标准标题",
+    "path": "docs/core/D090.md"
+  },
+  {
+    "id": "D091",
+    "title": "文档91：标准标题",
+    "path": "docs/core/D091.md"
+  },
+  {
+    "id": "D092",
+    "title": "文档92：标准标题",
+    "path": "docs/core/D092.md"
+  }
+]

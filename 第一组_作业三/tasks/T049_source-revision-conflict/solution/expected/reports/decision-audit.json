@@ -1,0 +1,67 @@
+{
+  "inactive": [
+    3,
+    5,
+    7,
+    9,
+    10,
+    12,
+    14,
+    15,
+    17,
+    20,
+    26,
+    27,
+    29,
+    30,
+    35
+  ],
+  "winners": {
+    "de": {
+      "payment_method": 18,
+      "receipt": 1
+    },
+    "ja": {
+      "title": 21,
+      "summary": 8,
+      "help": 6,
+      "greeting": 4,
+      "receipt": 2
+    }
+  },
+  "blocked": {
+    "de": [
+      "payment_method"
+    ],
+    "ja": [
+      "greeting",
+      "summary"
+    ]
+  },
+  "changes": {
+    "de": {
+      "help": [
+        5,
+        null
+      ],
+      "payment_method": [
+        null,
+        18
+      ],
+      "summary": [
+        3,
+        null
+      ],
+      "tax": [
+        7,
+        null
+      ]
+    },
+    "ja": {
+      "greeting": [
+        null,
+        4
+      ]
+    }
+  }
+}

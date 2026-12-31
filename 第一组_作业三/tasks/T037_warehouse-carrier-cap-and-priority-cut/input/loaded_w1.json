@@ -1,0 +1,6 @@
+[
+  {"shipment_id": "SHP-01", "carrier": "FastShip", "wave": "W1", "cost_cny": 80.0},
+  {"shipment_id": "SHP-02", "carrier": "EcoFreight", "wave": "W1", "cost_cny": 55.0},
+  {"shipment_id": "SHP-03", "carrier": "EcoFreight", "wave": "W1", "cost_cny": 49.0},
+  {"shipment_id": "SHP-04", "carrier": "MetroVan", "wave": "W1", "cost_cny": 60.0}
+]
