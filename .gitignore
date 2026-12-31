@@ -10,3 +10,4 @@ Thumbs.db
 tmp/
 workspaces/
 *.tmp
+scripts/pi/node_modules/
