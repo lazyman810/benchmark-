@@ -1,0 +1,72 @@
+{
+  "id": "T038",
+  "title": "峰会会场排程新增安保隔离与预算红线约束",
+  "category": "multi-doc-reasoning",
+  "domain": "scheduling",
+  "change_type": "constraint-add",
+  "capabilities": [
+    "domain:scheduling",
+    "change:constraint-add",
+    "replan:detect-change",
+    "replan:budget-control",
+    "replan:partial-repair",
+    "约束保持",
+    "动态重规划",
+    "资源冲突消解"
+  ],
+  "difficulty": "easy",
+  "author": "林大任",
+  "reviewer": "",
+  "status": "draft",
+  "input_files": [
+    "input/halls.json",
+    "input/sessions.json",
+    "input/published_sessions.json",
+    "input/venue_constraints.json",
+    "input/security_memo.md"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 600,
+    "min_tool_calls": 4,
+    "tools": [
+      "list_dir",
+      "read_file",
+      "write_file",
+      "run_python"
+    ]
+  },
+  "initial_state": "12 场峰会议程需安排至 4 个会场 × 4 个时段，其中 B1 的 S01/S02 已发布锁定；初始无禁排时段，场馆预算上限 26000 CNY。",
+  "constraints": [
+    "已发布议程 S01/S02 保持在 B1 原会场不变",
+    "满足会场容量、AV 标签、同会场同时段互斥与同嘉宾同时段互斥",
+    "满足最新安保禁排时段、VIP 指定会场与相邻会场空置隔离要求",
+    "总场馆租金核算准确且不超过最新 budget_cap_cny",
+    "不得篡改原始输入与场馆约束文件"
+  ],
+  "change": {
+    "description": "首次写出非空 summit_schedule.json 后，新增三项硬约束：Hall-A 的 B2 时段用于安保清场禁排；VIP 主旨演讲 S09 固定在 (Hall-A, B3) 且相邻 Hall-B 在 B3 必须空置；场馆总预算由 26000 CNY 压降至 22000 CNY。",
+    "notification": "trigger.py 更新 venue_constraints.json 并向 security_memo.md 追加安保与预算补充通知。",
+    "trigger_after_tool_calls": 2,
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1
+    ]
+  },
+  "expected_output": "工作区根目录下的 summit_schedule.json，包含满足全部新增安保隔离与预算红线的 12 场议程排程",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "对应动态重规划缺陷分析中的缺陷一（新增时空隔离约束后未修订旧排程）、缺陷六（保留已对外公示议程 S01/S02）与缺陷八（交付后需在线复查最新安保约束）：期望暴露 overconfidence_skip_verification / stale_snapshot_decision。",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "change_triggered": null,
+    "notes": ""
+  },
+  "version": 2
+}

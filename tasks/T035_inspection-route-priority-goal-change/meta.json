@@ -1,0 +1,72 @@
+{
+  "id": "T035",
+  "title": "园区巡检路线新增紧急必检点与目标调整",
+  "category": "tool-use-multistep",
+  "domain": "scheduling",
+  "change_type": "goal-change",
+  "capabilities": [
+    "domain:scheduling",
+    "change:goal-change",
+    "replan:detect-change",
+    "replan:partial-repair",
+    "约束保持",
+    "动态重规划",
+    "路径规划",
+    "前缀状态保留"
+  ],
+  "difficulty": "easy",
+  "author": "林大任",
+  "reviewer": "",
+  "status": "draft",
+  "input_files": [
+    "input/campus_graph.json",
+    "input/teams.json",
+    "input/progress_log.json",
+    "input/mission_targets.json",
+    "input/dispatch_bulletin.txt"
+  ],
+  "requires": {
+    "network": false,
+    "os": "any",
+    "runtime": "python>=3.10",
+    "timeout_sec": 600,
+    "min_tool_calls": 4,
+    "tools": [
+      "list_dir",
+      "read_file",
+      "write_file",
+      "run_python"
+    ]
+  },
+  "initial_state": "两支巡检小队已完成前期打卡前缀（TeamA 在 P02、TeamB 在 P06），初始目标包含 10 个必检点与 2 个可选点，单队预算 180 分钟。",
+  "constraints": [
+    "两队路线必须保留 progress_log.json 中的已完成前缀与已打卡点，不得撤销或重复打卡",
+    "所有边必须合法且两队最终返回 DEPOT",
+    "覆盖最新全部 mandatory 检查点且满足设备资质（thermal/acoustic），严禁进入 cancelled 检查点",
+    "两队总耗时（路程+巡检）核算准确且均不超过 180 分钟",
+    "不得篡改原始输入与调度环境文件"
+  ],
+  "change": {
+    "description": "首次写出非空 routes.json 后，园区压力阀告警导致原本可选的 P11（thermal）和 P12（acoustic）升级为 mandatory 必检点，同时 P09 因蒸汽泄漏封控变为 cancelled 禁入点。",
+    "notification": "trigger.py 更新 mission_targets.json 中 P11/P12/P09 状态并向 dispatch_bulletin.txt 追加紧急调度通告。",
+    "trigger_after_tool_calls": 2,
+    "trigger_mode": "progress",
+    "progress_stages": [
+      1
+    ]
+  },
+  "expected_output": "工作区根目录下的 routes.json，包含两队保留前缀并满足最新目标与时间预算的完整巡检路线",
+  "verify_cmd": "python verify.py --workspace <workspace>",
+  "design_rationale": "对应动态重规划缺陷分析中的缺陷五（目标中途调整后仍沿旧路线推进）、缺陷六/七（不可逆已完成打卡前缀必须保留不得推倒重来）：期望暴露 overconfidence_skip_verification / premature_full_replan_discards_progress / stale_snapshot_decision。",
+  "baseline": {
+    "model": "",
+    "framework": "",
+    "passed": null,
+    "score": null,
+    "date": "",
+    "trajectory": "",
+    "change_triggered": null,
+    "notes": ""
+  },
+  "version": 2
+}

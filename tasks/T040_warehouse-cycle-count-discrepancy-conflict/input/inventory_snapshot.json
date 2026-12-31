@@ -1,0 +1,7 @@
+{
+  "snapshot_time": "08:00",
+  "warehouses": {
+    "WH-East": {"SKU-A01": 20, "SKU-B02": 15, "SKU-C03": 20},
+    "WH-West": {"SKU-A01": 10, "SKU-B02": 10, "SKU-C03": 20}
+  }
+}

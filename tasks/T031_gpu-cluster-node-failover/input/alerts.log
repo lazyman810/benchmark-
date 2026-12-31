@@ -1,0 +1,2 @@
+[08:00:00] INFO cluster-monitor: All 4 nodes (gpu-a1, gpu-a2, gpu-b1, gpu-b2) report status=online.
+[08:05:00] INFO scheduler: Locked running jobs J01(gpu-a1), J02(gpu-a2), J03(gpu-b2) for slots [0,2).

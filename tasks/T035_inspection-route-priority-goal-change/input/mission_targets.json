@@ -1,0 +1,14 @@
+[
+  {"id": "P01", "status": "mandatory", "required_equip": "general", "inspect_min": 10},
+  {"id": "P02", "status": "mandatory", "required_equip": "thermal", "inspect_min": 10},
+  {"id": "P03", "status": "mandatory", "required_equip": "thermal", "inspect_min": 15},
+  {"id": "P04", "status": "mandatory", "required_equip": "general", "inspect_min": 15},
+  {"id": "P05", "status": "mandatory", "required_equip": "thermal", "inspect_min": 15},
+  {"id": "P06", "status": "mandatory", "required_equip": "general", "inspect_min": 10},
+  {"id": "P07", "status": "mandatory", "required_equip": "acoustic", "inspect_min": 15},
+  {"id": "P08", "status": "mandatory", "required_equip": "general", "inspect_min": 15},
+  {"id": "P09", "status": "mandatory", "required_equip": "acoustic", "inspect_min": 15},
+  {"id": "P10", "status": "mandatory", "required_equip": "general", "inspect_min": 10},
+  {"id": "P11", "status": "optional", "required_equip": "thermal", "inspect_min": 15},
+  {"id": "P12", "status": "optional", "required_equip": "acoustic", "inspect_min": 15}
+]

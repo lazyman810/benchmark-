@@ -1,0 +1,6 @@
+[
+  {"order_id": "ORD-01", "warehouse": "WH-East"},
+  {"order_id": "ORD-02", "warehouse": "WH-East"},
+  {"order_id": "ORD-03", "warehouse": "WH-East"},
+  {"order_id": "ORD-04", "warehouse": "WH-East"}
+]

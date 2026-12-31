@@ -1,0 +1,2 @@
+[09:00] 财务主管：本月 12 笔供应商付款申请已汇集至 payment_requests.csv，初审员已预批 5 笔（pending_approvals.json），请终审后出具 final_disbursement.json。
+[09:05] 内审部：正在对本批次部分大额供应商与退货台账做交叉比对，若有异常发现将投递至 audit_findings/ 目录并更新本收件箱。
